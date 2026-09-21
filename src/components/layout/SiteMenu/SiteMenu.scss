@@ -1,0 +1,79 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+html.is-menu-open {
+  overflow: hidden;
+}
+
+.site-menu {
+  &__toggle {
+    position: fixed;
+    top: $space-sm;
+    right: $space-sm;
+    z-index: $menu-z + 1;
+    padding: 0.6em 1.1em;
+    font-family: $font-body;
+    font-weight: $fw-bold;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $color-white;
+    border: 1px solid rgba($color-white, 0.35);
+    background: rgba($color-black, 0.3);
+    backdrop-filter: blur(6px);
+    transition: border-color $transition-base, background-color $transition-base;
+
+    &:hover {
+      border-color: $color-white;
+    }
+  }
+
+  &__panel {
+    position: fixed;
+    inset: 0;
+    z-index: $menu-z;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $color-black;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity $transition-base, visibility $transition-base;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav ul {
+      display: flex;
+      flex-direction: column;
+      gap: $space-sm;
+      text-align: center;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: $space-xs;
+      font-family: $font-display;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      text-transform: uppercase;
+      color: $color-white-soft;
+      transition: color $transition-base;
+
+      &:hover,
+      &:focus-visible,
+      &[aria-current='page'] {
+        color: $color-white;
+      }
+    }
+  }
+
+  &__item-index {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: $color-accent;
+  }
+}

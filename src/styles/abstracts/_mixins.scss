@@ -1,0 +1,43 @@
+@use 'breakpoints' as *;
+@use 'variables' as *;
+
+// Media query mobile-first : @include from(md) { ... }
+@mixin from($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $bp-xl) { @content; }
+  }
+}
+
+// Retire visuellement un élément tout en le gardant accessible aux lecteurs d'écran
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// État de focus clavier visible et cohérent sur tout le site
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 1px solid $color-focus;
+    outline-offset: 4px;
+  }
+}
+
+// Désactive les animations pour les utilisateurs préférant un mouvement réduit
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

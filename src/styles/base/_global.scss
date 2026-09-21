@@ -1,0 +1,29 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+a,
+button {
+  @include focus-ring;
+}
+
+.sr-only {
+  @include visually-hidden;
+}
+
+// Lien d'évitement — accessibilité clavier
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: $space-sm;
+  z-index: 999;
+  padding: $space-xs $space-sm;
+  background: $color-white;
+  color: $color-black;
+  font-size: 0.85rem;
+  font-weight: $fw-bold;
+  transition: top $transition-base;
+
+  &:focus {
+    top: $space-sm;
+  }
+}

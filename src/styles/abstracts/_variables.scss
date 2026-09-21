@@ -1,0 +1,46 @@
+// ---------------------------------------------------------------------------
+// Palette temporaire — à remplacer par la charte graphique officielle MAHJO.
+// Tout le projet doit puiser ses couleurs ici, jamais de valeurs codées en dur.
+// ---------------------------------------------------------------------------
+$color-black: #0b0b0a;
+$color-black-soft: #121110;
+$color-white: #f4f1ea;
+$color-white-soft: #d8d3c8;
+$color-gray-500: #8a8578;
+$color-gray-700: #4a473e;
+$color-accent: #c97b4a; // accent — usage parcimonieux uniquement
+$color-red-open: #8c3226; // fond uni révélé derrière la porte du hero (expérimental)
+
+$color-overlay-strong: rgba(0, 0, 0, 0.65);
+$color-overlay-soft: rgba(0, 0, 0, 0.35);
+
+// Couleurs sémantiques (formulaires, focus, erreurs) — provisoires elles aussi
+$color-focus: $color-white;
+$color-error: #d84c3c;
+
+// ---------------------------------------------------------------------------
+// Typographie
+// ---------------------------------------------------------------------------
+$font-display: 'Fraunces', 'Georgia', serif; // titres expressifs
+$font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif; // contenus / UI
+
+$fw-regular: 400;
+$fw-bold: 700;
+$fw-black: 900;
+
+// ---------------------------------------------------------------------------
+// Échelle d'espacement
+// ---------------------------------------------------------------------------
+$space-xs: 0.5rem;
+$space-sm: 1rem;
+$space-md: 2rem;
+$space-lg: 3.5rem;
+$space-xl: 6rem;
+
+// ---------------------------------------------------------------------------
+// Divers
+// ---------------------------------------------------------------------------
+$header-z: 100;
+$menu-z: 200;
+$radius-sm: 2px;
+$transition-base: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
