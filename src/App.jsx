@@ -1,49 +1,55 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import { useLenis } from './hooks/useLenis'
-import { LenisContext } from './context/LenisContext'
-import SiteMenu from './components/layout/SiteMenu/SiteMenu'
+import SiteLogo from './components/layout/SiteLogo/SiteLogo'
 import Home from './pages/Home/Home'
-import Music from './pages/Music/Music'
 import About from './pages/About/About'
-import Videos from './pages/Videos/Videos'
-import Live from './pages/Live/Live'
-import Press from './pages/Press/Press'
-import Contact from './pages/Contact/Contact'
 
+/**
+ * Racine de l'application : met en place ce qui doit être disponible sur
+ * toutes les pages, puis délègue le contenu à React Router.
+ *
+ * - `useLenis()` : scroll fluide appliqué à tout le site (voir
+ *   hooks/useLenis.js). La homepage tient dans un écran et ne scrolle pas
+ *   pour l'instant : il sera utile dès que d'autres pages existeront.
+ * - `SiteLogo` : le petit logo fixe (photo de départ, pages secondaires),
+ *   rendu une fois ici, en dehors des routes.
+ * - `Routes` : la homepage et la page About (vide pour l'instant).
+ */
 function App() {
   const lenisRef = useLenis()
   const { pathname } = useLocation()
 
-  // Repositionne instantanément en haut de page à chaque changement de route
-  // et recalcule les ScrollTrigger (seule la homepage en possède pour l'instant).
+  // À chaque changement de route, on repart en haut de la nouvelle page
+  // instantanément (pas de scroll animé lors d'une navigation).
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true })
     } else {
       window.scrollTo(0, 0)
     }
-    ScrollTrigger.refresh()
   }, [pathname, lenisRef])
 
   return (
-    <LenisContext.Provider value={lenisRef}>
+    <>
+      {/* Lien d'évitement : premier élément focusable au clavier, permet de
+          sauter directement au contenu sans devoir tabuler sur le logo à
+          chaque page. Voir la classe .skip-link. */}
       <a className="skip-link" href="#main-content">
         Aller au contenu
       </a>
-      <SiteMenu />
+      <SiteLogo />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/music" element={<Music />} />
         <Route path="/about" element={<About />} />
-        <Route path="/videos" element={<Videos />} />
-        <Route path="/live" element={<Live />} />
-        <Route path="/press" element={<Press />} />
-        <Route path="/contact" element={<Contact />} />
+        {/* Toute autre adresse (par ex. l'ancienne /music, dont la page a
+            été supprimée) ramène à l'accueil, directement sur le contenu
+            (voir HeroPinned, `startOpen`). Pour ajouter une page : déclarer
+            sa route ci-dessus, avant celle-ci qui capte tout le reste. */}
+        <Route path="*" element={<Navigate to="/" replace state={{ startOpen: true }} />} />
       </Routes>
-    </LenisContext.Provider>
+    </>
   )
 }
 

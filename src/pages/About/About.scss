@@ -1,0 +1,63 @@
+@use '../../styles/abstracts/variables' as *;
+
+// Page About : deux sections l'une à la suite de l'autre (voir About.jsx).
+.about-page {
+  background: $color-red-open;
+}
+
+// --- 1. Introduction : la photo principale en fond de tout l'écran -----------
+.about {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: $color-red-open; // visible seulement le temps que la photo se charge
+
+  // `cover` remplit toute la section sans jamais déformer la photo : sur un
+  // écran plus étroit que 16:9 (mobile, portrait), ce sont les côtés qui sont
+  // recadrés. L'ancrage légèrement vers le haut (30 %) garde le visage dans
+  // le cadre plutôt que le buste.
+  &__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  // Dégradé de la couleur du site sur le bas de la photo : transparent en
+  // haut, plein en bas, où il se confond avec le fond rouge de la section
+  // "À propos" qui suit (même couleur). Plusieurs paliers plutôt qu'un simple
+  // aller-retour linéaire, pour une fusion plus douce. Il occupe ici sa
+  // position finale ; c'est hooks/useAboutFade.js qui le fait apparaître en
+  // fondu au scroll (et qui le laisse tel quel si les animations sont réduites).
+  &__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60%;
+    background: linear-gradient(
+      to bottom,
+      rgba($color-red-open, 0) 0%,
+      rgba($color-red-open, 0.3) 35%,
+      rgba($color-red-open, 0.75) 70%,
+      $color-red-open 100%
+    );
+    pointer-events: none;
+  }
+
+  // Léger dégradé sombre en haut : le menu HOME (blanc, fixé en haut) se
+  // détache ainsi du ciel clair de la photo.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 22%);
+    pointer-events: none;
+  }
+}
+
+// La section "À propos" qui suit cette scène a son propre fichier : voir
+// components/sections/AboutText.

@@ -1,16 +1,31 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
+// Anneau de focus clavier cohérent sur tous les liens/boutons du site (les
+// styles de focus plus spécifiques restent définis localement dans le
+// fichier du composant concerné).
 a,
 button {
   @include focus-ring;
 }
 
+// Curseur "main" sur tous les liens, y compris ceux qui n'ont pas encore de
+// destination (voir ConfigLink) : un <a> sans `href` n'en affiche pas un par
+// défaut, or l'utilisateur doit comprendre au survol que l'élément est
+// cliquable.
+a {
+  cursor: pointer;
+}
+
+// Classe utilitaire : cache visuellement un élément sans le retirer du
+// contenu lu par les lecteurs d'écran (ex. futurs titres de section).
 .sr-only {
   @include visually-hidden;
 }
 
-// Lien d'évitement — accessibilité clavier
+// Lien d'évitement (voir App.jsx) : premier élément focusable au clavier,
+// invisible jusqu'à ce qu'il reçoive le focus (Tab), pour sauter directement
+// au contenu principal sans devoir tabuler sur le logo et le bouton menu.
 .skip-link {
   position: absolute;
   top: -100%;

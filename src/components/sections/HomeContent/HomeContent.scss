@@ -1,0 +1,37 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Trois zones verticales sur toute la hauteur de l'écran : les zones haute et
+// basse prennent la place dont elles ont besoin, la zone centrale (STREAM)
+// absorbe tout l'espace restant et centre son contenu.
+.home-content {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  // Une seule colonne, pile de la largeur de l'écran : sans cela, elle
+  // s'élargirait à la taille de son plus grand contenu (le cadre photo) et
+  // déborderait sur mobile.
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(1.75rem, 6vh, 4rem) $space-md clamp(1.5rem, 5vh, 3rem);
+  overflow-y: auto; // filet de sécurité sur les écrans très peu hauts : le contenu reste atteignable
+
+  &__zone {
+    display: flex;
+    justify-content: center;
+
+    // La zone centrale prend l'espace restant (1fr) et son cadre
+    // (StreamVisual) s'adapte à la hauteur disponible. Elle ne descend jamais
+    // sous la hauteur minimale du cadre (plus ses marges) : sur un écran
+    // trop bas, c'est la page qui défile (overflow-y de .home-content),
+    // plutôt que le cadre qui déborde sur les zones voisines.
+    &--center {
+      align-items: center;
+      min-height: calc(#{$stream-frame-min-height} + 2 * #{$space-md});
+      padding: $space-md 0;
+    }
+
+    &--bottom {
+      align-items: flex-end;
+    }
+  }
+}

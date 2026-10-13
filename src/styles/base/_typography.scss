@@ -1,5 +1,8 @@
 @use '../abstracts/variables' as *;
-@use '../abstracts/mixins' as *;
+
+// Réglages de base partagés par toute l'application. Chaque composant garde
+// ses propres tailles/graisses pour ses éléments spécifiques ; ceci ne
+// couvre que ce qui doit rester cohérent partout par défaut.
 
 body {
   font-family: $font-body;
@@ -18,6 +21,9 @@ h3 {
   line-height: 1.05;
 }
 
+// Petit label tracké en capitales (ex. : "Sorties" au-dessus d'un titre de
+// section) — utilitaire prêt pour les futures pages éditoriales (About,
+// Press...), pas encore utilisé sur le hero actuel.
 .eyebrow {
   font-family: $font-body;
   font-weight: $fw-bold;

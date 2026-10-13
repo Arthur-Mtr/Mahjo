@@ -1,0 +1,52 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// En haut à gauche de la photo qu'il surmonte, au même endroit que le petit
+// logo de la homepage (voir SiteLogo). Positionné par rapport à sa section
+// (qui est `position: relative`), il en reste solidaire : immobile pendant que
+// la photo est épinglée, puis il défile avec elle quand elle est libérée.
+.page-menu {
+  position: absolute;
+  top: $space-sm;
+  left: $space-sm;
+  z-index: $top-bar-z;
+
+  ul {
+    display: flex;
+    gap: clamp(1.25rem, 3.5vw, 3rem);
+  }
+
+  // Même style que les liens de navigation de la homepage (voir HomeHeader) :
+  // capitales espacées, avec un fin trait qui se déploie au survol/focus.
+  &__link {
+    position: relative;
+    display: block;
+    padding: 0.35rem 0;
+    font-family: $font-display;
+    font-weight: $fw-regular;
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    margin-right: -0.22em; // retire l'espace laissé après la dernière lettre : le mot est centré pour de bon
+    color: $color-white;
+    transition: color $transition-base;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0.22em; // compense le letter-spacing final, pour un trait aligné sur le texte
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform $transition-base;
+    }
+
+    &:hover,
+    &:focus-visible {
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}

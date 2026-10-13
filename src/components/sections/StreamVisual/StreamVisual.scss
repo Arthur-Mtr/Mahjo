@@ -1,0 +1,88 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Cadre de la zone centrale : plus petit que la zone qui le contient. Sa
+// hauteur suit la place disponible (jusqu'à un maximum), sa largeur en
+// découle via le ratio 16/9, sans jamais dépasser celle de l'écran — la photo
+// est alors simplement recadrée (object-fit: cover), jamais déformée.
+//
+// Rayon des angles du cadre. Le filet intérieur en dérive (rayon moins son
+// décalage) pour que les deux courbes restent parallèles.
+$frame-radius: 1.25rem;
+$keyline-inset: 0.75rem;
+$keyline-inset-hover: 0.5rem;
+
+// Style : volontairement épuré — une ombre douce pour détacher le cadre du
+// fond, et un filet fin à l'intérieur de la photo (façon passe-partout de
+// galerie). Pas de bordure épaisse, pas de dégradé, pas de décor.
+.stream-visual {
+  position: relative;
+  height: 100%;
+  min-height: $stream-frame-min-height; // la zone qui le contient défile en dessous de cette hauteur (voir HomeContent)
+  max-height: 24rem;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden; // avec border-radius, découpe aussi les angles de la photo
+  border-radius: $frame-radius;
+  box-shadow: 0 1.75rem 3.5rem -1.25rem rgba(0, 0, 0, 0.5); // ombre douce, décalée vers le bas
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  // Voile sombre léger sur la photo, pour que le bouton (blanc, fin)
+  // reste bien lisible quelle que soit la zone de l'image derrière lui.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+  }
+
+  // Filet fin, décalé vers l'intérieur de la photo : il encadre le centre de
+  // la page sans l'alourdir. Passe au-dessus du voile, sous le bouton.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: $keyline-inset;
+    z-index: 1;
+    border: 1px solid rgba($color-white, 0.4);
+    border-radius: $frame-radius - $keyline-inset;
+    pointer-events: none;
+    transition:
+      inset 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.8s ease;
+  }
+
+  // Le bouton est centré par-dessus la photo et son voile.
+  &__button {
+    position: absolute;
+    inset: 0;
+    z-index: 2; // au-dessus du filet (::before) et du voile (::after)
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Au survol du cadre (souris uniquement, et seulement si l'utilisateur
+  // n'a pas demandé de réduire les animations) : la photo se rapproche très
+  // lentement et le filet se resserre légèrement, pour accompagner le bouton.
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover &__img {
+      transform: scale(1.05);
+    }
+
+    &:hover::before {
+      inset: $keyline-inset-hover;
+      border-radius: $frame-radius - $keyline-inset-hover;
+      border-color: rgba($color-white, 0.7);
+    }
+  }
+}

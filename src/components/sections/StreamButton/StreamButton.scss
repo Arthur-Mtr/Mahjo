@@ -1,0 +1,60 @@
+@use '../../../styles/abstracts/variables' as *;
+
+.stream-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem; // surface cliquable confortable (au moins 56px de haut)
+  padding: 0 2.25rem 0 2rem;
+  overflow: hidden; // contient le fond qui se déploie au survol
+  border: 1px solid rgba($color-white, 0.7);
+  font-family: $font-display;
+  font-weight: $fw-regular;
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  color: $color-white;
+  cursor: pointer;
+  transition: color $transition-base;
+
+  // Fond clair qui se déploie de gauche à droite au survol. Placé derrière
+  // le contenu (z-index négatif dans un contexte isolé) : le texte et
+  // l'icône restent au-dessus pendant tout le mouvement.
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $color-white;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__icon {
+    width: 0.6rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    transition: transform $transition-base;
+  }
+
+  &__label {
+    // Même compensation que le logo : retire l'espace laissé par le
+    // letter-spacing après la dernière lettre.
+    margin-right: -0.3em;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $color-red-open; // le texte passe au rouge pour rester lisible sur le fond clair
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .stream-button__icon {
+      transform: translateX(0.2rem);
+    }
+  }
+}

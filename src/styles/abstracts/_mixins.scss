@@ -2,6 +2,8 @@
 @use 'variables' as *;
 
 // Media query mobile-first : @include from(md) { ... }
+// Prêt pour les futures pages (Music, About...) — pas encore utilisé sur le
+// hero actuel, dont la mise en page ne change pas par palier d'écran.
 @mixin from($breakpoint) {
   @if $breakpoint == sm {
     @media (min-width: $bp-sm) { @content; }
@@ -14,7 +16,9 @@
   }
 }
 
-// Retire visuellement un élément tout en le gardant accessible aux lecteurs d'écran
+// Retire visuellement un élément tout en le gardant accessible aux lecteurs
+// d'écran (ex. : titres de section utiles au lecteur d'écran mais qu'on ne
+// veut pas afficher). Utilisée par .sr-only dans base/_global.scss.
 @mixin visually-hidden {
   position: absolute;
   width: 1px;
@@ -27,17 +31,12 @@
   border: 0;
 }
 
-// État de focus clavier visible et cohérent sur tout le site
+// État de focus clavier visible et cohérent sur tout le site. Appliquée
+// globalement à tous les liens/boutons dans base/_global.scss ; les styles de
+// focus plus spécifiques vivent dans le fichier de leur composant.
 @mixin focus-ring {
   &:focus-visible {
     outline: 1px solid $color-focus;
     outline-offset: 4px;
-  }
-}
-
-// Désactive les animations pour les utilisateurs préférant un mouvement réduit
-@mixin reduced-motion {
-  @media (prefers-reduced-motion: reduce) {
-    @content;
   }
 }

@@ -1,0 +1,85 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Zone supérieure : logo centré, puis navigation sur une seule ligne.
+.home-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+
+  // Le logo domine volontairement toute la page : bien plus grand et plus
+  // épais que les liens de navigation juste en dessous.
+  &__logo {
+    font-family: $font-display;
+    font-weight: $fw-bold;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    letter-spacing: 0.14em;
+    line-height: 1;
+    // Le letter-spacing ajoute un espace après la dernière lettre : on le
+    // retire à droite pour que le mot reste visuellement centré.
+    margin-right: -0.14em;
+    color: $color-white;
+
+    button {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      transition: opacity $transition-base;
+
+      &:hover,
+      &:focus-visible {
+        opacity: 0.75;
+      }
+    }
+  }
+
+  &__nav ul {
+    display: flex;
+    flex-wrap: wrap; // une seule ligne sur desktop ; passe à la ligne si l'écran est trop étroit
+    justify-content: center;
+    gap: $space-sm clamp(0.85rem, 3.5vw, 3rem);
+  }
+
+  &__link {
+    position: relative;
+    padding: 0.35rem 0;
+    font-family: $font-display;
+    font-weight: $fw-regular;
+    font-size: clamp(0.62rem, 1.4vw, 0.85rem);
+    letter-spacing: 0.22em;
+    color: $color-white-soft;
+    transition: color $transition-base;
+
+    // Sur petits écrans, un espacement de lettres plus serré permet aux cinq
+    // liens de tenir sur une seule ligne.
+    @media (max-width: 479px) {
+      letter-spacing: 0.12em;
+    }
+
+    // Fin trait qui se déploie sous le lien au survol/focus.
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0.22em; // compense le letter-spacing final, comme pour le logo
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform $transition-base;
+    }
+
+    // Réaction au survol identique pour tous les liens, y compris ceux qui
+    // n'ont pas encore de destination : avec le curseur "main" (voir
+    // base/_global.scss), c'est ce qui indique qu'ils sont cliquables.
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+@use 'sass:string';
+@use '../../../styles/abstracts/variables' as *;
+
+// Couleur de la coche, dérivée de la variable du projet (le "#" doit être
+// encodé en %23 pour être utilisé dans l'image SVG intégrée plus bas).
+$check-color: '%23' + string.slice('#{$color-red-open}', 2);
+
+// Zone inférieure, mise en avant : le formulaire est posé sur un panneau
+// sombre translucide à filet fin, qui le détache du fond rouge. Un titre
+// plus grand et un bouton d'envoi plein (blanc) en font le second point
+// d'attention de la page, après STREAM, sans entrer en concurrence avec lui.
+.newsletter {
+  width: 100%;
+  max-width: 31rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  // Rythme vertical régulier : un même espace entre chaque bloc, et des
+  // marges intérieures plus généreuses (un peu plus larges que hautes, comme
+  // le panneau lui-même). Plus serrées sur petit écran.
+  gap: 1.1rem;
+  padding: 1.9rem 2.1rem 1.6rem;
+  border: 1px solid rgba($color-white, 0.22);
+  border-radius: 1rem;
+  background: rgba($color-black, 0.28);
+  box-shadow: 0 1.25rem 2.5rem -1.5rem rgba(0, 0, 0, 0.5);
+  font-family: $font-body;
+  font-size: 0.8rem;
+  color: $color-white-soft;
+
+  @media (max-width: 479px) {
+    padding: 1.5rem 1.25rem 1.25rem;
+    gap: 1rem;
+  }
+
+  &__intro {
+    margin-bottom: 0.35rem; // un peu d'air supplémentaire entre le titre et le champ
+    text-align: center;
+    font-family: $font-display;
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-wrap: balance; // si le titre doit passer à la ligne, les deux lignes restent équilibrées
+    color: $color-white;
+  }
+
+  // Champ e-mail + bouton d'envoi, sur une même ligne encadrée.
+  &__row {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid rgba($color-white, 0.5);
+    border-radius: 0.6rem;
+    background: rgba($color-white, 0.06);
+    overflow: hidden; // le bouton plein épouse l'arrondi du champ
+    transition: border-color $transition-base, background-color $transition-base;
+
+    &:focus-within {
+      border-color: $color-white;
+      background: rgba($color-white, 0.1);
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0; // permet au champ de rétrécir sur les petits écrans
+    padding: 1rem 1.15rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    color: $color-white;
+
+    &::placeholder {
+      color: rgba($color-white, 0.6);
+    }
+
+    // L'encadré de la ligne (&__row) joue déjà le rôle d'indicateur de
+    // focus : pas d'anneau supplémentaire sur le champ lui-même.
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  // Bouton plein : blanc avec une flèche rouge — le seul aplat clair de la
+  // zone, pour désigner l'action à faire.
+  &__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem; // surface cliquable confortable
+    background: $color-white;
+    color: $color-red-open;
+    transition: background-color $transition-base;
+
+    svg {
+      width: 1.4rem;
+      height: 0.7rem;
+      transition: transform $transition-base;
+    }
+
+    &:hover:not(:disabled) {
+      background: $color-white-soft;
+    }
+
+    &:hover:not(:disabled) svg,
+    &:focus-visible svg {
+      transform: translateX(0.25rem);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: progress;
+    }
+  }
+
+  // Case de consentement : le <input> natif est masqué visuellement au
+  // profit d'une petite case carrée à filet fin, mais reste l'élément réel
+  // (focus clavier, clic sur le libellé, lecteurs d'écran).
+  &__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    cursor: pointer;
+
+    input {
+      appearance: none;
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      margin-top: 0.1rem;
+      border: 1px solid rgba($color-white, 0.7);
+      background: transparent;
+      cursor: pointer;
+      transition: background-color $transition-base;
+
+      // Coche dessinée en CSS, visible uniquement quand la case est cochée.
+      &:checked {
+        background: $color-white
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 L4 7.6 L8.5 2.4' fill='none' stroke='#{$check-color}' stroke-width='1.4'/%3E%3C/svg%3E")
+          center / 0.7rem no-repeat;
+      }
+
+      &:focus-visible {
+        outline: 1px solid $color-white;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  // Centré sous le consentement, pour fermer le panneau de façon symétrique
+  // (le titre, au-dessus, est lui aussi centré).
+  &__privacy {
+    align-self: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    color: $color-white-soft;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+    }
+  }
+
+  &__error {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: $color-error-soft;
+  }
+
+  // Message d'état (service indisponible...). Toujours présent dans le DOM
+  // pour que les lecteurs d'écran l'annoncent, mais sans hauteur tant qu'il
+  // est vide : la marge négative annule l'espace (gap) qui lui serait sinon
+  // réservé, pour ne pas laisser un vide sous le lien de confidentialité.
+  &__status {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: center;
+    color: $color-white;
+
+    &:empty {
+      margin-top: -1.1rem;
+    }
+
+    @media (max-width: 479px) {
+      &:empty {
+        margin-top: -1rem; // même valeur que le gap réduit sur petit écran
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Section "À propos" : elle suit la scène d'introduction de la page About
+// (voir pages/About). Même fond que la scène, pour une transition sans
+// coupure. Le contenu est centré dans un conteneur de largeur limitée : sur
+// un grand écran, les photos ne grandissent pas sans fin.
+.about-text {
+  padding: $page-top-space $space-lg $space-xl;
+  background: $color-red-open;
+  color: $color-white-soft;
+
+  &__container {
+    max-width: 66rem;
+    margin: 0 auto;
+  }
+
+  // Titre en haut à gauche de la section.
+  &__title {
+    margin-bottom: $space-md;
+    font-weight: $fw-bold;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.14em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: $color-white;
+  }
+
+  // Deux photos côte à côte, de même taille.
+  &__images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: $space-lg;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5; // format des photos actuelles : aucun recadrage ; sinon recadre sans jamais déformer
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  // Emplacement vide, en attendant les photos : un cadre en pointillés, clairement
+  // identifié comme provisoire.
+  &__image--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed rgba($color-white, 0.35);
+    background: rgba($color-white, 0.06);
+
+    span {
+      font-family: $font-body;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba($color-white, 0.6);
+    }
+  }
+
+  // Texte en deux colonnes, séparées par un fin trait vertical centré.
+  &__columns {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: $space-md;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba($color-white, 0.35);
+    }
+  }
+
+  &__column p {
+    margin-bottom: 1rem;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-align: justify;
+    hyphens: auto; // la page est en français (lang="fr") : coupe proprement les mots en fin de ligne
+
+    em {
+      font-family: $font-display;
+      font-style: italic;
+    }
+
+    strong {
+      font-weight: $fw-bold;
+      color: $color-white;
+    }
+  }
+
+  // Sur mobile : les photos restent côte à côte, mais les deux colonnes de
+  // texte s'empilent (trop étroites sinon), sans trait de séparation.
+  @media (max-width: 767px) {
+    padding-left: $space-md;
+    padding-right: $space-md;
+
+    &__images {
+      gap: 0.75rem;
+    }
+
+    &__columns {
+      grid-template-columns: minmax(0, 1fr);
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+}

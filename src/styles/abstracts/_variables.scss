@@ -1,46 +1,49 @@
-// ---------------------------------------------------------------------------
-// Palette temporaire — à remplacer par la charte graphique officielle MAHJO.
-// Tout le projet doit puiser ses couleurs ici, jamais de valeurs codées en dur.
-// ---------------------------------------------------------------------------
-$color-black: #0b0b0a;
-$color-black-soft: #121110;
-$color-white: #f4f1ea;
-$color-white-soft: #d8d3c8;
-$color-gray-500: #8a8578;
-$color-gray-700: #4a473e;
-$color-accent: #c97b4a; // accent — usage parcimonieux uniquement
-$color-red-open: #8c3226; // fond uni révélé derrière la porte du hero (expérimental)
+// =============================================================================
+// Design tokens — palette temporaire, à remplacer par la charte graphique
+// officielle MAHJO quand elle sera fournie. Tout le projet doit puiser ses
+// couleurs/espacements ici plutôt que d'écrire des valeurs en dur : le jour
+// où la charte change, il suffit de modifier ce fichier.
+// =============================================================================
 
-$color-overlay-strong: rgba(0, 0, 0, 0.65);
-$color-overlay-soft: rgba(0, 0, 0, 0.35);
+// --- Couleurs ---------------------------------------------------------------
+$color-black: #0b0b0a; // fond de page (visible derrière la photo)
+$color-white: #f4f1ea; // blanc cassé — texte sur fond sombre
+$color-white-soft: #d8d3c8; // variante atténuée (liens inactifs, notes)
+$color-red-open: #774144; // fond uni révélé derrière la porte du hero (couleur échantillonnée sur le visuel fourni)
 
-// Couleurs sémantiques (formulaires, focus, erreurs) — provisoires elles aussi
+$color-error-soft: #ffd9d0; // messages d'erreur : assez clair pour rester lisible sur le fond rouge
+
+// Focus clavier — voir le mixin focus-ring dans _mixins.scss
 $color-focus: $color-white;
-$color-error: #d84c3c;
 
-// ---------------------------------------------------------------------------
-// Typographie
-// ---------------------------------------------------------------------------
-$font-display: 'Fraunces', 'Georgia', serif; // titres expressifs
-$font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif; // contenus / UI
+// --- Typographie --------------------------------------------------------
+$font-display: 'Libre Baskerville', 'Georgia', serif; // titres, logo, liens du menu, numéros d'index
+$font-body: 'Work Sans', 'Helvetica Neue', Arial, sans-serif; // texte courant et petits libellés d'interface
 
+// Seules ces deux graisses sont chargées (voir main.jsx) : en utiliser une
+// autre obligerait à importer le fichier de police correspondant.
 $fw-regular: 400;
 $fw-bold: 700;
-$fw-black: 900;
 
-// ---------------------------------------------------------------------------
-// Échelle d'espacement
-// ---------------------------------------------------------------------------
+// --- Échelle d'espacement -------------------------------------------------
+// Utilisée pour tous les paddings/gaps/marges du projet, plutôt que des
+// valeurs ad hoc, pour garder un rythme vertical/horizontal cohérent.
 $space-xs: 0.5rem;
 $space-sm: 1rem;
 $space-md: 2rem;
 $space-lg: 3.5rem;
 $space-xl: 6rem;
 
-// ---------------------------------------------------------------------------
-// Divers
-// ---------------------------------------------------------------------------
-$header-z: 100;
-$menu-z: 200;
-$radius-sm: 2px;
-$transition-base: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+// Hauteur minimale du cadre photo central (StreamVisual) : en dessous, le
+// bouton STREAM ne tiendrait plus confortablement dedans. La zone qui le
+// contient (HomeContent) en dérive, pour que la page défile plutôt que de
+// laisser le cadre en recouvrir d'autres.
+$stream-frame-min-height: 12rem;
+
+// Espace réservé en haut des pages secondaires : laisse la place au menu HOME
+// (fixé en haut) avec une vraie respiration avant le contenu.
+$page-top-space: 7rem;
+
+// --- Divers -----------------------------------------------------------------
+$top-bar-z: 10; // éléments fixés en haut de l'écran (SiteLogo, PageMenu) : au-dessus du contenu des pages
+$transition-base: 0.4s cubic-bezier(0.22, 1, 0.36, 1); // easing partagé pour les transitions CSS (hover, focus...)

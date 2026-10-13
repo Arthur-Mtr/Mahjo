@@ -1,3 +1,7 @@
-@use 'base/reset';
-@use 'base/typography';
-@use 'base/global';
+// Point d'entrée SCSS unique, importé une fois dans main.jsx. Chaque
+// composant a par ailleurs son propre fichier .scss, importé directement
+// depuis son .jsx (ex. HeroPinned.jsx importe HeroPinned.scss) : ce fichier
+// ne réunit que les styles réellement globaux, appliqués à tout le site.
+@use 'base/reset'; // neutralise les styles par défaut du navigateur
+@use 'base/typography'; // police, taille et couleur de base du texte
+@use 'base/global'; // focus clavier, lien d'évitement, utilitaires partagés

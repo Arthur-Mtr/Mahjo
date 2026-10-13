@@ -1,3 +1,6 @@
+// Reset CSS standard : neutralise les styles par défaut du navigateur qui
+// varient d'un moteur à l'autre (marges, listes à puces, boutons stylés
+// nativement...) pour repartir d'une base identique partout.
 *,
 *::before,
 *::after {
