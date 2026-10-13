@@ -1,6 +1,8 @@
 @use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
 
-// Zone supérieure : logo centré, puis navigation sur une seule ligne.
+// Zone supérieure : logo centré, puis navigation sur une seule ligne (sur
+// desktop : logo à gauche et navigation en colonne, voir plus bas).
 .home-header {
   display: flex;
   flex-direction: column;
@@ -35,9 +37,76 @@
 
   &__nav ul {
     display: flex;
-    flex-wrap: wrap; // une seule ligne sur desktop ; passe à la ligne si l'écran est trop étroit
+    flex-wrap: wrap; // une seule ligne ; passe à la ligne si l'écran est trop étroit
     justify-content: center;
     gap: $space-sm clamp(0.85rem, 3.5vw, 3rem);
+  }
+
+  // Desktop : logo aligné à gauche, menu en colonne dessous (le centre de
+  // l'écran reste libre pour la photo de fond — voir HomeContent).
+  @include from(lg) {
+    align-items: flex-start;
+    gap: $space-lg;
+
+    &__logo {
+      font-size: clamp(2.6rem, 4.4vw, 4rem);
+      margin-right: 0;
+    }
+
+    &__nav ul {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: $space-xs 0;
+    }
+  }
+
+  // Bouton hamburger : trois traits fins, masqué hors téléphone.
+  &__burger {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 2.75rem; // zone de toucher confortable (44 px)
+    height: 2.75rem;
+    margin-right: -0.6rem; // aligne les traits (et non la zone de toucher) sur la marge de l'écran
+    transition: opacity $transition-base;
+
+    span {
+      display: block;
+      width: 1.5rem;
+      height: 1px;
+      background: $color-white;
+    }
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.75;
+    }
+  }
+
+  // Téléphone : logo à gauche, hamburger à droite, sur une même ligne. Le
+  // menu permanent est remplacé par le menu plein écran (voir .mobile-menu).
+  @media (max-width: 767px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: $space-sm;
+
+    &__logo {
+      font-size: 1.75rem;
+      margin-right: 0;
+    }
+
+    &__nav {
+      display: none;
+    }
+
+    &__burger {
+      display: flex;
+    }
   }
 
   &__link {
@@ -54,6 +123,13 @@
     // liens de tenir sur une seule ligne.
     @media (max-width: 479px) {
       letter-spacing: 0.12em;
+    }
+
+    // Desktop, menu en colonne : le lien ne prend que la largeur de son texte,
+    // pour que le trait du survol ne le dépasse pas.
+    @include from(lg) {
+      display: inline-block;
+      font-size: 0.85rem;
     }
 
     // Fin trait qui se déploie sous le lien au survol/focus.
@@ -81,5 +157,90 @@
         transform: scaleX(1);
       }
     }
+  }
+}
+
+// Menu plein écran du téléphone (ouvert par le hamburger de HomeHeader). Rendu
+// dans <body>, donc hors de `.home-header` : d'où ces règles à la racine. Même
+// rouge que le fond du site, qui recouvre entièrement la page.
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100; // au-dessus de tout, y compris du petit logo fixe (z-index $top-bar-z)
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-red-open;
+  animation: mobile-menu-in 0.35s ease-out both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  // Même emplacement que le hamburger, pour fermer au même endroit.
+  &__close {
+    position: absolute;
+    top: clamp(1.75rem, 6vh, 4rem);
+    right: $space-md;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.1rem -0.6rem 0 0;
+    transition: opacity $transition-base;
+
+    span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1.5rem;
+      height: 1px;
+      background: $color-white;
+
+      &:first-child {
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      &:last-child {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.75;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.6rem 1.25rem; // zone de toucher large
+    font-family: $font-display;
+    font-weight: $fw-regular;
+    font-size: 1.5rem;
+    letter-spacing: 0.22em;
+    margin-right: -0.22em; // retire l'espace laissé après la dernière lettre : le mot est centré pour de bon
+    color: $color-white-soft;
+    transition: color $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+    }
+  }
+}
+
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }

@@ -1,9 +1,48 @@
 @use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
 
-// Trois zones verticales sur toute la hauteur de l'écran : les zones haute et
-// basse prennent la place dont elles ont besoin, la zone centrale (STREAM)
-// absorbe tout l'espace restant et centre son contenu.
+// Photo de fond : plein écran, derrière le contenu. Légèrement plus haute que
+// l'écran (-2rem en haut et en bas) : à l'apparition, la classe `hero-open__item`
+// la décale de quelques pixels (voir HeroPinned), ce qui ne doit jamais
+// découvrir un bord. La section parente masque ce qui dépasse.
+.home-content__backdrop {
+  position: absolute;
+  inset: -2rem 0;
+  pointer-events: none;
+
+  // Dégradé fixe de la couleur du site sur le bas de la photo : transparent en
+  // haut, plein en bas, où il se confond avec le fond rouge. Plusieurs paliers
+  // plutôt qu'un simple aller-retour linéaire, pour une fusion plus douce.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60%;
+    background: linear-gradient(
+      to bottom,
+      rgba($color-red-open, 0) 0%,
+      rgba($color-red-open, 0.3) 35%,
+      rgba($color-red-open, 0.75) 70%,
+      $color-red-open 100%
+    );
+  }
+}
+
+.home-content__backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%; // garde le visage dans le cadre plutôt que le buste
+}
+
+// Sur mobile et tablette : trois zones verticales sur toute la hauteur de
+// l'écran. Les zones haute et basse prennent la place dont elles ont besoin,
+// la zone centrale (STREAM) absorbe tout l'espace restant et centre son
+// contenu. Sur desktop, la disposition change (voir plus bas).
 .home-content {
+  position: relative; // au-dessus du fond (positionné), qui le précède dans le DOM
   width: 100%;
   height: 100%;
   display: grid;
@@ -32,6 +71,102 @@
 
     &--bottom {
       align-items: flex-end;
+    }
+  }
+
+  // --- Téléphone : la photo en haut, le contenu en bas -----------------------
+  //
+  //   | logo            ☰ |
+  //   |                   |
+  //   |  (photo de fond   |
+  //   |   bien visible)   |
+  //   |                   |
+  //   | bandeau STREAM    |
+  //   | newsletter        |
+  //
+  // Le menu est replié derrière le hamburger (voir HomeHeader), STREAM devient
+  // un bandeau bas et la newsletter se compacte : la rangée du milieu (`1fr`),
+  // vide, laisse voir le visage de la photo de fond.
+  @media (max-width: 767px) {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    row-gap: $space-sm;
+    padding: clamp(1.25rem, 4vh, 2rem) $space-md clamp(1.25rem, 3vh, 2rem);
+
+    &__zone {
+      &--top {
+        grid-row: 1;
+      }
+
+      &--center {
+        grid-row: 3;
+        min-height: 0;
+        padding: 0;
+      }
+
+      &--bottom {
+        grid-row: 4;
+      }
+    }
+
+    .stream-visual {
+      width: 100%;
+      height: 9rem;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: auto;
+    }
+  }
+
+  // --- Desktop : trois colonnes, centre libre pour la photo ------------------
+  //
+  //   | logo + menu | (photo de fond visible) |  cadre STREAM  |
+  //   |  (vertical) |                         |   newsletter   |
+  //
+  // Le menu occupe la colonne de gauche, en haut. La colonne de droite
+  // empile le cadre STREAM puis la newsletter, le tout centré verticalement
+  // (les deux rangées extrêmes, `1fr`, se partagent l'espace restant).
+  @include from(lg) {
+    grid-template-columns: minmax(14rem, 24rem) minmax(0, 1fr) clamp(22rem, 30vw, 28rem);
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: $space-md;
+    padding-left: clamp(2rem, 5vw, 5rem);
+    padding-right: clamp(2rem, 5vw, 5rem);
+
+    &__zone {
+      &--top {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+
+      &--center {
+        grid-column: 3;
+        grid-row: 2;
+        align-items: stretch;
+        min-height: 0;
+        padding: 0;
+      }
+
+      &--bottom {
+        grid-column: 3;
+        grid-row: 3;
+        align-items: flex-start;
+      }
+    }
+
+    // Le cadre STREAM prend toute la largeur de la colonne, sa hauteur en
+    // découle via son ratio 16/9 (au lieu de suivre la hauteur disponible,
+    // comme sur mobile où la zone centrale s'étire).
+    .stream-visual {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    .newsletter {
+      max-width: none;
     }
   }
 }

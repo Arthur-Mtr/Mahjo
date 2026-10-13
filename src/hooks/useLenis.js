@@ -1,11 +1,8 @@
 import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
-
-gsap.registerPlugin(ScrollTrigger)
 
 /**
  * Instancie Lenis (scroll fluide/inertiel) une seule fois pour toute
@@ -18,11 +15,6 @@ gsap.registerPlugin(ScrollTrigger)
  * requestAnimationFrame (option par défaut) ? Pour éviter d'avoir deux
  * boucles rAF indépendantes qui tournent en parallèle sur la page — une
  * seule (celle de GSAP) suffit, et Lenis s'y branche dessus via `lenis.raf()`.
- *
- * Synchronisation avec ScrollTrigger (utilisé par les animations liées au
- * scroll, par ex. le dégradé de la page About) : à chaque mouvement lissé de
- * Lenis, on prévient ScrollTrigger pour qu'il recalcule la progression de ses
- * animations sur la position exacte et non sur celle, décalée, du scroll natif.
  *
  * Respect de prefers-reduced-motion : si l'utilisateur préfère un mouvement
  * réduit, on n'instancie même pas Lenis — le scroll natif du navigateur
@@ -45,8 +37,6 @@ export function useLenis() {
     })
     lenisRef.current = lenis
 
-    lenis.on('scroll', ScrollTrigger.update)
-
     // `time` est en secondes côté GSAP, Lenis attend des millisecondes.
     const tickerCallback = (time) => lenis.raf(time * 1000)
     gsap.ticker.add(tickerCallback)
@@ -54,7 +44,6 @@ export function useLenis() {
 
     return () => {
       gsap.ticker.remove(tickerCallback)
-      lenis.off('scroll', ScrollTrigger.update)
       lenis.destroy()
       lenisRef.current = null
     }

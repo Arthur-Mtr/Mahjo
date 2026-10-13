@@ -1,11 +1,9 @@
 @use '../../../styles/abstracts/variables' as *;
 
-// En haut à gauche de la photo qu'il surmonte, au même endroit que le petit
-// logo de la homepage (voir SiteLogo). Positionné par rapport à sa section
-// (qui est `position: relative`), il en reste solidaire : immobile pendant que
-// la photo est épinglée, puis il défile avec elle quand elle est libérée.
+// Fixé en haut à gauche, au même endroit que le petit logo de la homepage
+// (voir SiteLogo), jamais affecté par le scroll de la page.
 .page-menu {
-  position: absolute;
+  position: fixed;
   top: $space-sm;
   left: $space-sm;
   z-index: $top-bar-z;

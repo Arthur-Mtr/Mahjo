@@ -1,11 +1,27 @@
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
 import { homeNav } from '../../../data/home'
 import './HomeHeader.scss'
 
+// Au-delà de cette largeur, le menu s'affiche en permanence (voir
+// HomeHeader.scss, breakpoint $bp-md) : le menu hamburger n'a plus lieu d'être.
+const DESKTOP_QUERY = '(min-width: 768px)'
+
 /**
- * Zone supérieure de la homepage ouverte : le logo MAHJO centré, plus présent
- * que tout le reste, et sous lui la navigation horizontale (liste dans
- * data/home.js).
+ * Zone supérieure de la homepage ouverte : le logo MAHJO, plus présent que
+ * tout le reste, et la navigation (liste dans data/home.js). Selon l'écran :
+ *
+ *   - tablette et desktop : navigation toujours visible sous le logo (en
+ *     ligne sur tablette, en colonne à gauche sur desktop) ;
+ *   - téléphone : logo à gauche et bouton hamburger à droite. Le bouton ouvre
+ *     le menu en plein écran (voir plus bas). Le menu "classique" est alors
+ *     masqué en CSS.
+ *
+ * Le menu plein écran est rendu dans <body> (createPortal) : les zones de la
+ * page sont animées avec des transforms, ce qui empêcherait un élément
+ * `position: fixed` de couvrir réellement tout l'écran.
  *
  * @param onLogoClick  Appelée au clic sur le logo : referme la porte pour
  *                     revenir à la photo de départ. Si absente (version
@@ -13,6 +29,56 @@ import './HomeHeader.scss'
  *                     pas), le logo n'est qu'un titre, sans action.
  */
 function HomeHeader({ onLogoClick }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const burgerRef = useRef(null)
+  const overlayRef = useRef(null)
+  const closeRef = useRef(null)
+
+  const closeMenu = () => setMenuOpen(false)
+
+  // Menu ouvert : focus sur le bouton de fermeture, Échap pour fermer, Tab
+  // gardé à l'intérieur du menu. À la fermeture, le focus revient au bouton
+  // hamburger. Le menu se referme aussi si l'écran devient assez large pour
+  // afficher la navigation permanente (rotation, redimensionnement).
+  useEffect(() => {
+    if (!menuOpen) return undefined
+
+    closeRef.current?.focus()
+    const burger = burgerRef.current
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        return
+      }
+      if (event.key !== 'Tab' || !overlayRef.current) return
+
+      const focusable = overlayRef.current.querySelectorAll('button, a[href]')
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    const media = window.matchMedia(DESKTOP_QUERY)
+    const onMediaChange = (event) => {
+      if (event.matches) setMenuOpen(false)
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    media.addEventListener('change', onMediaChange)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      media.removeEventListener('change', onMediaChange)
+      burger?.focus()
+    }
+  }, [menuOpen])
+
   return (
     <header className="home-header">
       {/* Le logo est le titre principal de la page (h1). Le <button> à
@@ -28,6 +94,7 @@ function HomeHeader({ onLogoClick }) {
         )}
       </h1>
 
+      {/* Menu permanent (tablette, desktop). Masqué en CSS sur téléphone. */}
       <nav className="home-header__nav" aria-label="Navigation principale">
         <ul>
           {homeNav.map((item) => (
@@ -39,6 +106,61 @@ function HomeHeader({ onLogoClick }) {
           ))}
         </ul>
       </nav>
+
+      {/* Bouton hamburger : visible uniquement sur téléphone. */}
+      <button
+        ref={burgerRef}
+        type="button"
+        className="home-header__burger"
+        aria-label="Ouvrir le menu"
+        aria-expanded={menuOpen}
+        aria-haspopup="dialog"
+        onClick={() => setMenuOpen(true)}
+      >
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </button>
+
+      {menuOpen &&
+        createPortal(
+          <div
+            ref={overlayRef}
+            className="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+          >
+            <button
+              ref={closeRef}
+              type="button"
+              className="mobile-menu__close"
+              aria-label="Fermer le menu"
+              onClick={closeMenu}
+            >
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+            </button>
+
+            <ul className="mobile-menu__list">
+              {homeNav.map((item) => (
+                <li key={item.label}>
+                  {/* Un clic sur un lien ferme le menu (utile pour un lien
+                      externe, qui laisse cette page ouverte). Un lien encore
+                      sans destination ne fait rien. */}
+                  <ConfigLink
+                    href={item.href}
+                    className="mobile-menu__link"
+                    onClick={item.href ? closeMenu : undefined}
+                  >
+                    {item.label}
+                  </ConfigLink>
+                </li>
+              ))}
+            </ul>
+          </div>,
+          document.body,
+        )}
     </header>
   )
 }
