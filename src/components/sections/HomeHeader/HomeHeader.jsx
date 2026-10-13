@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
 import { homeNav } from '../../../data/home'
+import logoImage from '../../../assets/images/brand/logo-mahjo.webp'
 import './HomeHeader.scss'
 
 // Au-delà de cette largeur, le menu s'affiche en permanence (voir
@@ -87,10 +88,11 @@ function HomeHeader({ onLogoClick }) {
       <h1 className="home-header__logo">
         {onLogoClick ? (
           <button type="button" onClick={onLogoClick} aria-label="MAHJO, revenir à la photo d'accueil">
-            MAHJO
+            {/* Le bouton porte déjà le nom accessible : l'image est décorative. */}
+            <img className="home-header__logo-img" src={logoImage} width="2000" height="668" alt="" />
           </button>
         ) : (
-          'MAHJO'
+          <img className="home-header__logo-img" src={logoImage} width="2000" height="668" alt="MAHJO" />
         )}
       </h1>
 
