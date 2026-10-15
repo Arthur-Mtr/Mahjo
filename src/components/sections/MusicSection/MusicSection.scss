@@ -118,6 +118,13 @@ $music-glow-strength: 0.5;
     justify-content: center;
     gap: 1rem 1.75rem;
     margin-top: 1rem;
+
+    // Téléphone : toujours l'un sous l'autre. Sur une ligne, le bouton serait
+    // décalé du centre du titre par les icônes à sa droite (selon la largeur
+    // de l'écran, ils tiennent ou non sur la même ligne).
+    @media (max-width: 767px) {
+      flex-direction: column;
+    }
   }
 
   // Bouton d'écoute : à filet fin, qui se remplit de crème au survol.
