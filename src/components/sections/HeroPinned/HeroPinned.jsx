@@ -70,8 +70,7 @@ function HeroPinned() {
   })
 
   // Signale l'état à la feuille de style via `data-hero-open` sur <html> :
-  // quand le contenu est affiché, il porte son propre grand logo, et le
-  // petit logo fixe de SiteLogo se masque (voir SiteLogo.scss).
+  // tant que la porte est fermée, la page ne défile pas (voir useLenis et _reset.scss).
   // (Dans la version statique reduced-motion, le contenu est toujours affiché.)
   useLayoutEffect(() => {
     document.documentElement.dataset.heroOpen = String(isOpen || prefersReducedMotion)
@@ -107,7 +106,7 @@ function HeroPinned() {
   // Pas de photo ni de porte, donc pas de logo cliquable (rien à refermer).
   if (prefersReducedMotion) {
     return (
-      <section id="main-content" className="hero-pinned">
+      <section className="hero-pinned">
         <div className="hero-open__reveal">
           <HomeContent />
         </div>
@@ -117,7 +116,7 @@ function HeroPinned() {
 
   // --- Rendu normal : photo scindée + bouton + contenu animé ---------------
   return (
-    <section id="main-content" className="hero-pinned">
+    <section className="hero-pinned">
       {/* Le fond de couleur révélé par la porte. Toujours présent, mais
           recouvert entièrement par les deux <img> ci-dessous tant que la
           porte est fermée. Son contenu n'est monté dans le DOM que pendant

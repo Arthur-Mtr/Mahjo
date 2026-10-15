@@ -5,21 +5,44 @@
 // Règle commune à tous les `href` ci-dessous :
 //   - `null`            → pas de destination pour l'instant : l'élément reste
 //                         visible mais n'est pas un lien actif ;
-//   - "/chemin"         → page interne du site (navigation React Router) ;
+//   - "#section"        → section de cette même page, sur laquelle on défile
+//                         (ex. "#about", voir components/sections/AboutText) ;
+//   - "/chemin"         → autre page du site (navigation React Router) ;
 //   - "https://..."     → lien externe, ouvert dans un nouvel onglet.
 // Il suffit donc de remplacer `null` par une adresse pour activer un lien.
 
+import instagramIcon from '../assets/images/social/instagram.png'
+import spotifyIcon from '../assets/images/social/spotify.png'
+import appleMusicIcon from '../assets/images/social/apple-music.png'
+import youtubeIcon from '../assets/images/social/youtube.png'
+
 // Navigation horizontale sous le logo.
 export const homeNav = [
-  { label: 'ABOUT', href: '/about' },
-  { label: 'MUSIQUE', href: null },
+  { label: 'ABOUT', href: '#about' },
+  { label: 'MUSIQUE', href: '#music' },
   { label: 'VIDEOS', href: null },
   { label: 'SHOP', href: null },
   { label: 'NEWS', href: null },
 ]
 
+// Icônes des réseaux sociaux, en haut à droite, dans cet ordre. `href` : voir
+// la règle commune en haut du fichier (`null` tant qu'il n'y a pas d'adresse).
+// `size` = taille relative (1 par défaut), pour qu'une icône large comme
+// YouTube ne paraisse pas plus grande que les autres.
+export const socials = [
+  { label: 'Instagram', href: null, icon: instagramIcon },
+  { label: 'Spotify', href: null, icon: spotifyIcon },
+  { label: 'Apple Music', href: null, icon: appleMusicIcon },
+  { label: 'YouTube', href: null, icon: youtubeIcon, size: 0.8 },
+]
+
 // Bouton d'appel à l'action principal, au centre de l'écran.
+// `eyebrow` et `title` forment la petite ligne de contexte au-dessus du
+// bouton (ex. "NOUVEAU TITRE · WOMAN KA LEAD") : ce qu'on va écouter. Les
+// laisser vides (`''`) fait disparaître la ligne.
 export const stream = {
+  eyebrow: 'Nouveau titre',
+  title: 'WOMAN KA LEAD',
   label: 'STREAM',
   href: null, // ex. lien Spotify / Apple Music / page de smart-link
 }

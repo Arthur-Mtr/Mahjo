@@ -1,0 +1,161 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Carrousel "coverflow" 3D : voir CoverflowCarousel.jsx et hooks/useCoverflow.js
+// (la géométrie : position, rotation, profondeur de chaque pochette).
+//
+// Ici : la perspective, la taille des pochettes, leur habillage, les flèches.
+// Taille d'une pochette : c'est elle qui fixe l'échelle de toute la roue (le
+// script en déduit le rayon et les décalages).
+.coverflow {
+  --cover-size: clamp(17rem, 31vw, 27rem);
+  --arrow-size: 2.75rem;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  @media (max-width: 767px) {
+    --cover-size: min(68vw, 18rem);
+    --arrow-size: 2.25rem;
+  }
+
+  // Fenêtre : porte la perspective (point de fuite légèrement au-dessus du
+  // centre, pour un léger plongeon), masque ce qui dépasse sur les bords, et
+  // laisse le défilement vertical de la page au doigt (`pan-y`) : seul le
+  // mouvement horizontal fait tourner la roue.
+  &__viewport {
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--cover-size) * 1.25);
+    perspective: 1400px;
+    perspective-origin: 50% 42%;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+
+    &.is-dragging {
+      cursor: grabbing;
+    }
+  }
+
+  // Scène : les pochettes sont ses enfants. `preserve-3d` pour que leurs
+  // profondeurs soient respectées entre elles.
+  &__stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    list-style: none;
+    // Transparente aux clics : dans un contexte 3D, la scène (à z = 0) passerait
+    // devant les pochettes reculées et leur volerait les clics. Les pochettes,
+    // elles, reçoivent les clics (voir `&__item`), et les gestes sont captés sur
+    // la fenêtre.
+    pointer-events: none;
+  }
+
+  // Une pochette : posée au centre de la scène (le script la décale ensuite :
+  // translateX, translateZ, rotateY, scale, opacity — voir useCoverflow.js).
+  &__item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--cover-size);
+    pointer-events: auto;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  &__cover {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 1.25rem 2.5rem -1rem rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.6s ease;
+    cursor: pointer;
+
+    // Pochette au centre : l'ombre la détache du fond, elle passe au premier plan.
+    .is-active & {
+      box-shadow: 0 2.25rem 4rem -1.25rem rgba(0, 0, 0, 0.65);
+    }
+
+    // Pendant un glissement, la main se ferme (sinon le curseur des pochettes,
+    // plus spécifique, resterait en "main ouverte au doigt").
+    .is-dragging & {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 1px solid $color-focus;
+      outline-offset: 6px;
+    }
+  }
+
+  // Pochette carrée, jamais déformée. Sans événement de pointeur : le geste part
+  // de la scène, et le navigateur ne peut pas "attraper" l'image.
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  // Emplacement vide en attendant les pochettes.
+  &__image--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed rgba($color-white, 0.35);
+    background: rgba($color-white, 0.1);
+
+    span {
+      font-family: $font-body;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba($color-white, 0.7);
+    }
+  }
+
+  // Flèches : de chaque côté de la roue, centrées en hauteur, par-dessus.
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2000; // au-dessus de toutes les pochettes (leur z-index va jusqu'à 1000)
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--arrow-size);
+    height: var(--arrow-size);
+    margin-top: calc(var(--arrow-size) / -2);
+    border: 1px solid rgba($color-white, 0.5);
+    border-radius: 50%;
+    color: $color-white;
+    transition: border-color $transition-base, background-color $transition-base;
+
+    svg {
+      width: 1.2rem;
+      height: 0.6rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-white;
+      background: rgba($color-white, 0.1);
+    }
+
+    &--prev {
+      left: clamp(0.5rem, 3vw, 3rem);
+    }
+
+    &--next {
+      right: clamp(0.5rem, 3vw, 3rem);
+    }
+  }
+}

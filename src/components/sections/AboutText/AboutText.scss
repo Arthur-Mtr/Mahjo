@@ -1,28 +1,26 @@
 @use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
 
-// Section "À propos" : elle suit la scène d'introduction de la page About
-// (voir pages/About). Même fond que la scène, pour une transition sans
-// coupure. Le contenu est centré dans un conteneur de largeur limitée : sur
-// un grand écran, les photos ne grandissent pas sans fin.
+// Section "À propos" : elle suit la homepage (voir pages/Home) et se découvre
+// en défilant, une fois la porte ouverte. Même rouge que le bas de la photo
+// de fond de la homepage, qui s'y fond sans coupure. Le titre est calé à
+// gauche de la page ; le reste du contenu est centré dans un conteneur de
+// largeur limitée : sur un grand écran, les photos ne grandissent pas sans fin.
 .about-text {
-  padding: $page-top-space $space-lg $space-xl;
+  padding: $space-xl 0;
   background: $color-red-open;
   color: $color-white-soft;
 
   &__container {
-    max-width: 66rem;
+    max-width: calc(66rem + 2 * #{$space-lg});
     margin: 0 auto;
+    padding: 0 $space-lg;
   }
 
-  // Titre en haut à gauche de la section.
+  // Titre en haut à gauche de la section (même style que celui de la section
+  // Musique : voir le mixin section-title).
   &__title {
-    margin-bottom: $space-md;
-    font-weight: $fw-bold;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: 0.14em;
-    line-height: 1.1;
-    text-transform: uppercase;
-    color: $color-white;
+    @include section-title;
   }
 
   // Deux photos côte à côte, de même taille.
@@ -99,8 +97,9 @@
   // Sur mobile : les photos restent côte à côte, mais les deux colonnes de
   // texte s'empilent (trop étroites sinon), sans trait de séparation.
   @media (max-width: 767px) {
-    padding-left: $space-md;
-    padding-right: $space-md;
+    &__container {
+      padding: 0 $space-md;
+    }
 
     &__images {
       gap: 0.75rem;

@@ -11,10 +11,10 @@ function renderSegment(segment, index) {
 }
 
 /**
- * Section "À propos" de la page About, qui suit la scène d'introduction. De
- * haut en bas :
+ * Section "À propos", qui suit la homepage sur la page unique du site (le lien
+ * ABOUT du menu y mène, d'où son `id="about"`). De haut en bas :
  *
- *   1. le titre, en haut à gauche ;
+ *   1. le titre, calé sur le bord gauche de la page ;
  *   2. deux photos côte à côte (emplacements vides tant qu'aucune photo
  *      n'est renseignée dans data/about.js) ;
  *   3. le texte en deux colonnes, séparées par un fin trait vertical.
@@ -23,12 +23,14 @@ function renderSegment(segment, index) {
  */
 function AboutText() {
   return (
-    <section className="about-text" aria-labelledby="about-title">
-      <div className="about-text__container">
-        <h2 id="about-title" className="about-text__title">
-          À propos
-        </h2>
+    <section id="about" className="about-text" aria-labelledby="about-title">
+      {/* Le titre est hors du conteneur centré : il se cale sur le bord
+          gauche de la page, comme le logo de la homepage. */}
+      <h2 id="about-title" className="about-text__title">
+        À propos
+      </h2>
 
+      <div className="about-text__container">
         <div className="about-text__images">
           {aboutImages.map((image, i) =>
             image.src ? (

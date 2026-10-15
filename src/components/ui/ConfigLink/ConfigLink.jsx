@@ -9,6 +9,9 @@ import { Link } from 'react-router-dom'
  *   `href` (donc non cliquable et hors parcours clavier), marqué
  *   `aria-disabled` pour que les lecteurs d'écran l'annoncent comme inactif
  *   — jamais un faux lien qui prétendrait fonctionner ;
+ * - "#section" : section de la page courante. Un simple <a href> suffit : le
+ *   défilement fluide est pris en charge par hooks/useLenis.js, ou par le
+ *   navigateur si le scroll fluide est coupé (reduced-motion) ;
  * - "/chemin" : page interne, navigation React Router sans rechargement ;
  * - "https://..." : lien externe, ouvert dans un nouvel onglet.
  *
@@ -19,6 +22,14 @@ function ConfigLink({ href, children, ...props }) {
   if (!href) {
     return (
       <a role="link" aria-disabled="true" {...props}>
+        {children}
+      </a>
+    )
+  }
+
+  if (href.startsWith('#')) {
+    return (
+      <a href={href} {...props}>
         {children}
       </a>
     )

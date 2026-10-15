@@ -37,136 +37,146 @@
   object-position: 50% 30%; // garde le visage dans le cadre plutôt que le buste
 }
 
-// Sur mobile et tablette : trois zones verticales sur toute la hauteur de
-// l'écran. Les zones haute et basse prennent la place dont elles ont besoin,
-// la zone centrale (STREAM) absorbe tout l'espace restant et centre son
-// contenu. Sur desktop, la disposition change (voir plus bas).
+// Mobile et tablette : la photo en haut, le contenu en bas.
+//
+//   | logo / menu       |
+//   |                   |
+//   |  (photo de fond   |
+//   |   bien visible)   |
+//   |                   |
+//   | bouton STREAM     |
+//   | newsletter        |
+//
+// La rangée du milieu (`1fr`), vide, absorbe tout l'espace restant et laisse
+// voir la photo de fond ; le bouton STREAM et la newsletter sont empilés en bas.
+// Sur desktop, la disposition change (voir plus bas).
 .home-content {
   position: relative; // au-dessus du fond (positionné), qui le précède dans le DOM
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  row-gap: $space-sm;
   // Une seule colonne, pile de la largeur de l'écran : sans cela, elle
-  // s'élargirait à la taille de son plus grand contenu (le cadre photo) et
-  // déborderait sur mobile.
+  // s'élargirait à la taille de son plus grand contenu et déborderait sur mobile.
   grid-template-columns: minmax(0, 1fr);
   padding: clamp(1.75rem, 6vh, 4rem) $space-md clamp(1.5rem, 5vh, 3rem);
   overflow-y: auto; // filet de sécurité sur les écrans très peu hauts : le contenu reste atteignable
+  scrollbar-width: none; // sans barre visible, comme le reste du site (voir HeroPinned.scss)
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   &__zone {
     display: flex;
     justify-content: center;
 
-    // La zone centrale prend l'espace restant (1fr) et son cadre
-    // (StreamVisual) s'adapte à la hauteur disponible. Elle ne descend jamais
-    // sous la hauteur minimale du cadre (plus ses marges) : sur un écran
-    // trop bas, c'est la page qui défile (overflow-y de .home-content),
-    // plutôt que le cadre qui déborde sur les zones voisines.
+    &--top {
+      grid-row: 1;
+    }
+
     &--center {
-      align-items: center;
-      min-height: calc(#{$stream-frame-min-height} + 2 * #{$space-md});
-      padding: $space-md 0;
+      grid-row: 3;
     }
 
     &--bottom {
+      grid-row: 4;
       align-items: flex-end;
     }
   }
 
-  // --- Téléphone : la photo en haut, le contenu en bas -----------------------
-  //
-  //   | logo            ☰ |
-  //   |                   |
-  //   |  (photo de fond   |
-  //   |   bien visible)   |
-  //   |                   |
-  //   | bandeau STREAM    |
-  //   | newsletter        |
-  //
-  // Le menu est replié derrière le hamburger (voir HomeHeader), STREAM devient
-  // un bandeau bas et la newsletter se compacte : la rangée du milieu (`1fr`),
-  // vide, laisse voir le visage de la photo de fond.
+  // Icônes des réseaux sociaux : une ligne en haut à droite, hors de la grille,
+  // à la hauteur du logo. `top` et `right` reprennent les marges du contenu
+  // (voir le padding ci-dessus et ci-dessous), moins la zone de toucher qui
+  // entoure chaque icône (1,25 rem à droite), pour que la dernière icône soit
+  // alignée sur le bord du contenu, et centrées sur le logo (2,6 rem de haut).
+  // (Sur desktop, la rangée est calée sur le début de la colonne de droite : voir
+  // plus bas. Sur téléphone, elle est dans le menu hamburger, voir plus bas.)
+  &__zone--social {
+    position: absolute;
+    top: calc(clamp(1.75rem, 6vh, 4rem) - 0.4rem);
+    right: calc(#{$space-md} - 1.25rem);
+    z-index: 1;
+  }
+
+  // Téléphone : marges verticales un peu plus serrées.
   @media (max-width: 767px) {
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    row-gap: $space-sm;
     padding: clamp(1.25rem, 4vh, 2rem) $space-md clamp(1.25rem, 3vh, 2rem);
 
-    &__zone {
-      &--top {
-        grid-row: 1;
-      }
-
-      &--center {
-        grid-row: 3;
-        min-height: 0;
-        padding: 0;
-      }
-
-      &--bottom {
-        grid-row: 4;
-      }
-    }
-
-    .stream-visual {
-      width: 100%;
-      height: 9rem;
-      min-height: 0;
-      max-height: none;
-      aspect-ratio: auto;
+    // Les icônes des réseaux sociaux ne sont pas affichées ici : elles sont
+    // dans le menu hamburger (voir HomeHeader).
+    &__zone--social {
+      display: none;
     }
   }
 
   // --- Desktop : trois colonnes, centre libre pour la photo ------------------
   //
-  //   | logo + menu | (photo de fond visible) |  cadre STREAM  |
-  //   |  (vertical) |                         |   newsletter   |
+  //   | logo          |                         |   icônes   |
+  //   | menu          |                         |            |
+  //   |               | (photo de fond visible) |            |
+  //   |               |                         |            |
+  //   | bouton STREAM |                         | newsletter |
   //
-  // Le menu occupe la colonne de gauche, en haut. La colonne de droite
-  // empile le cadre STREAM puis la newsletter, le tout centré verticalement
-  // (les deux rangées extrêmes, `1fr`, se partagent l'espace restant).
+  // En haut à gauche : le logo et le menu (vertical), et les icônes sociales en
+  // haut à droite (à la hauteur du logo). Tout en bas, sur une même rangée : le
+  // bouton STREAM à gauche et la newsletter à droite, centrés verticalement l'un
+  // par rapport à l'autre, sur le dégradé rouge de la photo. La rangée a la
+  // hauteur de la plus haute des deux (la newsletter) et touche le bas de la
+  // grille : la newsletter reste donc tout en bas. Le centre reste libre pour le visage. Le menu et STREAM ont la
+  // même largeur ($home-column-width) ; la newsletter est plus large
+  // ($newsletter-width).
   @include from(lg) {
-    grid-template-columns: minmax(14rem, 24rem) minmax(0, 1fr) clamp(22rem, 30vw, 28rem);
-    grid-template-rows: 1fr auto auto 1fr;
-    row-gap: $space-md;
+    grid-template-columns: minmax(14rem, 24rem) minmax(0, 1fr) $newsletter-width;
+    // Deux rangées pour le logo et le menu (voir la zone du haut), une rangée vide
+    // qui absorbe l'espace, puis la rangée du bas (STREAM + newsletter).
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    row-gap: clamp(0.5rem, 2vh, 1.5rem);
     padding-left: clamp(2rem, 5vw, 5rem);
     padding-right: clamp(2rem, 5vw, 5rem);
 
     &__zone {
+      justify-content: flex-start;
+      align-items: center;
+
+      // Le logo et le menu : deux rangées de la grille (le header qu'elle
+      // contient est lui aussi une subgrid, voir HomeHeader.scss).
       &--top {
         grid-column: 1;
-        grid-row: 1 / span 4;
-        align-items: flex-start;
-        justify-content: flex-start;
+        grid-row: 1 / span 2;
+        display: grid;
+        grid-template-rows: subgrid;
+        align-items: start;
       }
 
+      // Bouton STREAM : colonne de gauche, rangée du bas, centré sur la hauteur
+      // de la newsletter.
       &--center {
-        grid-column: 3;
-        grid-row: 2;
-        align-items: stretch;
-        min-height: 0;
-        padding: 0;
+        grid-column: 1;
+        grid-row: 4;
+        align-items: center;
       }
 
+      // Newsletter : colonne de droite, rangée du bas.
       &--bottom {
         grid-column: 3;
-        grid-row: 3;
-        align-items: flex-start;
+        grid-row: 4;
+        align-items: center;
       }
     }
 
-    // Le cadre STREAM prend toute la largeur de la colonne, sa hauteur en
-    // découle via son ratio 16/9 (au lieu de suivre la hauteur disponible,
-    // comme sur mobile où la zone centrale s'étire).
-    .stream-visual {
-      width: 100%;
-      height: auto;
-      min-height: 0;
-      max-height: none;
+    // Les icônes sociales sont dans la colonne de droite, la même que celle de la
+    // newsletter (même largeur et même bord droit) : leur groupe est calé à
+    // droite (voir SocialLinks.scss), aligné sur la fin de la newsletter.
+    &__zone--social {
+      width: $newsletter-width;
+      right: clamp(2rem, 5vw, 5rem);
+      justify-content: center;
     }
 
     .newsletter {
-      max-width: none;
+      max-width: none; // elle prend toute la largeur de sa colonne ($newsletter-width)
     }
   }
 }

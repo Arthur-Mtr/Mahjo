@@ -1,5 +1,6 @@
 @use 'sass:string';
 @use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
 
 // Couleur de la coche, dérivée de la variable du projet (le "#" doit être
 // encodé en %23 pour être utilisé dans l'image SVG intégrée plus bas).
@@ -11,15 +12,15 @@ $check-color: '%23' + string.slice('#{$color-red-open}', 2);
 // d'attention de la page, après STREAM, sans entrer en concurrence avec lui.
 .newsletter {
   width: 100%;
-  max-width: 31rem;
+  max-width: 26rem; // panneau compact : il ne doit pas rivaliser avec le bouton STREAM ni la photo
   display: flex;
   flex-direction: column;
   align-items: stretch;
   // Rythme vertical régulier : un même espace entre chaque bloc, et des
-  // marges intérieures plus généreuses (un peu plus larges que hautes, comme
-  // le panneau lui-même). Plus serrées sur petit écran.
-  gap: 1.1rem;
-  padding: 1.9rem 2.1rem 1.6rem;
+  // marges intérieures un peu plus larges que hautes, comme le panneau lui-même.
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem 0.75rem;
+
   border: 1px solid rgba($color-white, 0.22);
   border-radius: 1rem;
   background: rgba($color-black, 0.28);
@@ -28,24 +29,25 @@ $check-color: '%23' + string.slice('#{$color-red-open}', 2);
   font-size: 0.8rem;
   color: $color-white-soft;
 
-  // Téléphone : panneau compact, pour laisser la place à la photo de fond.
-  @media (max-width: 767px) {
-    padding: 0.85rem 0.9rem 0.75rem;
-    gap: 0.55rem;
+  // Desktop : panneau encore plus petit que sur mobile / tablette, discret
+  // sous le bouton STREAM. Les valeurs "from(lg)" de ce fichier sont celles à
+  // augmenter / réduire pour le régler.
+  @include from(lg) {
+    gap: 0.7rem;
+    padding: 1.1rem 1.2rem 1rem;
+    border-radius: 1rem;
   }
 
+  // Titre d'un seul mot, discret : l'inscription se comprend d'elle-même.
   &__intro {
-    margin-bottom: 0.35rem; // un peu d'air supplémentaire entre le titre et le champ
-    text-align: center;
     font-family: $font-display;
-    font-size: 1rem;
-    line-height: 1.3;
-    letter-spacing: 0.01em;
-    text-wrap: balance; // si le titre doit passer à la ligne, les deux lignes restent équilibrées
+    font-size: 0.72rem;
+    line-height: 1.2;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
     color: $color-white;
 
-    @media (max-width: 767px) {
-      margin-bottom: 0;
+    @include from(lg) {
       font-size: 0.8rem;
     }
   }
@@ -69,16 +71,16 @@ $check-color: '%23' + string.slice('#{$color-red-open}', 2);
   &__input {
     flex: 1;
     min-width: 0; // permet au champ de rétrécir sur les petits écrans
-    padding: 1rem 1.15rem;
+    padding: 0.7rem 0.9rem;
     border: 0;
     background: transparent;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     color: $color-white;
 
-    @media (max-width: 767px) {
-      padding: 0.7rem 0.9rem;
-      font-size: 0.82rem;
+    @include from(lg) {
+      padding: 0.8rem 1rem;
+      font-size: 0.88rem;
     }
 
     &::placeholder {
@@ -98,13 +100,14 @@ $check-color: '%23' + string.slice('#{$color-red-open}', 2);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 3.5rem; // surface cliquable confortable
+    width: 3rem; // surface cliquable confortable
+
     background: $color-white;
     color: $color-red-open;
     transition: background-color $transition-base;
 
-    @media (max-width: 767px) {
-      width: 3rem;
+    @include from(lg) {
+      width: 3.2rem;
     }
 
     svg {
@@ -134,15 +137,14 @@ $check-color: '%23' + string.slice('#{$color-red-open}', 2);
   &__consent {
     display: flex;
     align-items: flex-start;
-    gap: 0.85rem;
-    font-size: 0.78rem;
-    line-height: 1.5;
+    gap: 0.65rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
     cursor: pointer;
 
-    @media (max-width: 767px) {
-      gap: 0.65rem;
-      font-size: 0.7rem;
-      line-height: 1.4;
+    @include from(lg) {
+      gap: 0.7rem;
+      font-size: 0.74rem;
     }
 
     input {
@@ -170,18 +172,25 @@ $check-color: '%23' + string.slice('#{$color-red-open}', 2);
     }
   }
 
-  // Centré sous le consentement, pour fermer le panneau de façon symétrique
-  // (le titre, au-dessus, est lui aussi centré).
+  // Consentement à gauche, lien de confidentialité à droite, sur une même ligne
+  // (elle passe à la ligne si le panneau est trop étroit).
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+  }
+
   &__privacy {
-    align-self: center;
-    font-size: 0.72rem;
+    font-size: 0.66rem;
     letter-spacing: 0.04em;
     text-decoration: underline;
     text-underline-offset: 0.2em;
     color: $color-white-soft;
 
-    @media (max-width: 767px) {
-      font-size: 0.66rem;
+    @include from(lg) {
+      font-size: 0.68rem;
     }
 
     &:hover,
@@ -207,12 +216,10 @@ $check-color: '%23' + string.slice('#{$color-red-open}', 2);
     color: $color-white;
 
     &:empty {
-      margin-top: -1.1rem;
-    }
+      margin-top: -0.55rem; // même valeur que le gap, pour ne pas laisser de vide
 
-    @media (max-width: 767px) {
-      &:empty {
-        margin-top: -0.55rem; // même valeur que le gap réduit sur téléphone
+      @include from(lg) {
+        margin-top: -0.7rem;
       }
     }
   }

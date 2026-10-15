@@ -34,16 +34,16 @@ $space-md: 2rem;
 $space-lg: 3.5rem;
 $space-xl: 6rem;
 
-// Hauteur minimale du cadre photo central (StreamVisual) : en dessous, le
-// bouton STREAM ne tiendrait plus confortablement dedans. La zone qui le
-// contient (HomeContent) en dérive, pour que la page défile plutôt que de
-// laisser le cadre en recouvrir d'autres.
-$stream-frame-min-height: 12rem;
+// Largeur commune des trois blocs empilés dans la colonne de gauche de la
+// homepage desktop (menu, bouton STREAM, newsletter) : alignés sur la même
+// largeur, ils forment une colonne nette plutôt que trois blocs de tailles
+// différentes. À changer ici pour redimensionner toute la colonne.
+$home-column-width: 18rem;
 
-// Espace réservé en haut des pages secondaires : laisse la place au menu HOME
-// (fixé en haut) avec une vraie respiration avant le contenu.
-$page-top-space: 7rem;
+// Largeur de la newsletter sur desktop. Seule dans sa colonne (en bas à
+// droite), elle n'a pas à suivre la colonne de gauche : elle peut être plus
+// large.
+$newsletter-width: clamp(24rem, 28vw, 28rem);
 
 // --- Divers -----------------------------------------------------------------
-$top-bar-z: 10; // éléments fixés en haut de l'écran (SiteLogo, PageMenu) : au-dessus du contenu des pages
 $transition-base: 0.4s cubic-bezier(0.22, 1, 0.36, 1); // easing partagé pour les transitions CSS (hover, focus...)

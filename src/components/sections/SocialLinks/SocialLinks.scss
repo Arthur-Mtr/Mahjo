@@ -1,0 +1,78 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+// Une seule ligne d'icônes, alignées horizontalement sur leur ligne médiane,
+// de même taille et largement espacées (écart d'environ deux icônes et
+// demie). Les images servent de gabarit, remplies d'une couleur unique.
+
+// Couleur des icônes, la même pour les quatre : le crème du site (celui du
+// bouton STREAM). À changer ici pour recolorer toute la rangée.
+$social-color: $color-white;
+
+// Zone de toucher horizontale de chaque lien (voir `&__link` plus bas), reprise
+// par le desktop pour aligner la première icône sur le bord de la newsletter.
+$social-link-padding: 1.25rem;
+
+.social-nav {
+  width: 100%; // prend toute la largeur de sa zone (voir HomeContent.scss)
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 0;
+
+  // Desktop : le groupe est calé à droite de la colonne de droite (celle de la
+  // newsletter) : la dernière icône est alignée verticalement sur la fin de la
+  // newsletter. La marge négative annule la zone de toucher de cette dernière
+  // icône, pour que ce soit l'icône (et pas sa zone de toucher) qui touche le
+  // bord.
+  @include from(lg) {
+    justify-content: flex-end;
+    margin-right: (-$social-link-padding);
+  }
+
+  // Zone de toucher autour de chaque icône. Son padding horizontal fait
+  // l'écart minimal entre deux icônes (2 x 1,25 rem = 2,5 rem).
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem $social-link-padding;
+    transition: transform $transition-base, opacity $transition-base;
+
+    @media (max-width: 767px) {
+      padding: 0.55rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-2px);
+    }
+  }
+
+  // L'icône est un masque (la forme de l'image, grâce à sa transparence) rempli
+  // de `$social-color`. Seule la hauteur est fixée ; la largeur vient de
+  // l'image invisible qu'elle contient. La hauteur est celle à changer pour
+  // agrandir / réduire toute la rangée.
+  &__icon {
+    --height: calc(1.8rem * var(--size, 1));
+    display: block;
+    height: var(--height);
+    background-color: $social-color;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+
+    img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: none; // annule la règle globale `img { max-width: 100% }`
+      visibility: hidden; // sert uniquement à dimensionner l'icône
+    }
+
+    @media (max-width: 767px) {
+      --height: calc(1.2rem * var(--size, 1));
+    }
+  }
+}

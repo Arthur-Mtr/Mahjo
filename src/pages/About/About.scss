@@ -1,9 +1,0 @@
-@use '../../styles/abstracts/variables' as *;
-
-// Page About : le fond de couleur du site, qui se prolonge sur toute la
-// hauteur de l'écran même si la section "À propos" est plus courte.
-.about-page {
-  min-height: 100vh;
-  min-height: 100svh;
-  background: $color-red-open;
-}

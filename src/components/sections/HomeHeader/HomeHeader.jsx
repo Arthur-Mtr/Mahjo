@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
+import SocialLinks from '../SocialLinks/SocialLinks'
 import { homeNav } from '../../../data/home'
 import logoImage from '../../../assets/images/brand/logo-mahjo.webp'
 import './HomeHeader.scss'
@@ -17,8 +18,8 @@ const DESKTOP_QUERY = '(min-width: 768px)'
  *   - tablette et desktop : navigation toujours visible sous le logo (en
  *     ligne sur tablette, en colonne à gauche sur desktop) ;
  *   - téléphone : logo à gauche et bouton hamburger à droite. Le bouton ouvre
- *     le menu en plein écran (voir plus bas). Le menu "classique" est alors
- *     masqué en CSS.
+ *     le menu en plein écran (voir plus bas), qui contient aussi les icônes
+ *     des réseaux sociaux. Le menu "classique" est alors masqué en CSS.
  *
  * Le menu plein écran est rendu dans <body> (createPortal) : les zones de la
  * page sont animées avec des transforms, ce qui empêcherait un élément
@@ -76,7 +77,9 @@ function HomeHeader({ onLogoClick }) {
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       media.removeEventListener('change', onMediaChange)
-      burger?.focus()
+      // preventScroll : sans cela, redonner le focus au bouton (en haut de la
+      // page) ramènerait la page en haut juste après un clic sur ABOUT.
+      burger?.focus({ preventScroll: true })
     }
   }, [menuOpen])
 
@@ -147,9 +150,9 @@ function HomeHeader({ onLogoClick }) {
             <ul className="mobile-menu__list">
               {homeNav.map((item) => (
                 <li key={item.label}>
-                  {/* Un clic sur un lien ferme le menu (utile pour un lien
-                      externe, qui laisse cette page ouverte). Un lien encore
-                      sans destination ne fait rien. */}
+                  {/* Un clic sur un lien ferme le menu (nécessaire pour ABOUT,
+                      qui reste sur la même page). Un lien encore sans
+                      destination ne fait rien. */}
                   <ConfigLink
                     href={item.href}
                     className="mobile-menu__link"
@@ -160,6 +163,13 @@ function HomeHeader({ onLogoClick }) {
                 </li>
               ))}
             </ul>
+
+            {/* Sur téléphone, les icônes des réseaux sociaux ne sont plus en
+                haut de l'accueil (voir HomeContent.scss) : elles sont ici, sous
+                les liens du menu. */}
+            <div className="mobile-menu__social">
+              <SocialLinks />
+            </div>
           </div>,
           document.body,
         )}

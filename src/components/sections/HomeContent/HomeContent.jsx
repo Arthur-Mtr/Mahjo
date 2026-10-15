@@ -1,16 +1,21 @@
 import HomeHeader from '../HomeHeader/HomeHeader'
-import StreamVisual from '../StreamVisual/StreamVisual'
+import StreamButton from '../StreamButton/StreamButton'
 import NewsletterForm from '../NewsletterForm/NewsletterForm'
+import SocialLinks from '../SocialLinks/SocialLinks'
 import backdropPhoto from '../../../assets/images/home/background.jpg'
 import './HomeContent.scss'
 
 /**
  * Contenu de la homepage une fois la porte ouverte, sur le fond de couleur
- * du site, lui-même recouvert d'une photo (voir le fond ci-dessous). Il occupe tout l'écran, organisé en trois zones verticales :
+ * du site, lui-même recouvert d'une photo (voir le fond ci-dessous). Il occupe
+ * tout l'écran, organisé en trois zones :
  *
- *   1. en haut   : logo MAHJO + navigation   (HomeHeader)
- *   2. au centre : photo + bouton STREAM     (StreamVisual)
- *   3. en bas    : inscription newsletter    (NewsletterForm)
+ *   1. logo MAHJO + navigation   (HomeHeader)
+ *   2. bouton STREAM             (StreamButton)
+ *   3. inscription newsletter    (NewsletterForm)
+ *
+ * Leur disposition dépend de l'écran : voir HomeContent.scss. S'y ajoutent les
+ * icônes des réseaux sociaux, en haut à droite (SocialLinks).
  *
  * Chaque zone porte la classe `hero-open__item` : c'est ce qui permet à
  * HeroPinned de les faire apparaître (et disparaître à la fermeture) l'une
@@ -36,8 +41,14 @@ function HomeContent({ onLogoClick }) {
           <HomeHeader onLogoClick={onLogoClick} />
         </div>
 
+        {/* Icônes des réseaux sociaux, en haut à droite (positionnées en
+            absolu, voir HomeContent.scss). */}
+        <div className="home-content__zone home-content__zone--social hero-open__item">
+          <SocialLinks />
+        </div>
+
         <div className="home-content__zone home-content__zone--center hero-open__item">
-          <StreamVisual />
+          <StreamButton />
         </div>
 
         <div className="home-content__zone home-content__zone--bottom hero-open__item">

@@ -31,6 +31,20 @@
   border: 0;
 }
 
+// Titre d'une section de la page (À propos, Musique...) : en haut à gauche, à la
+// même distance du bord de l'écran que le logo et le menu de la homepage (voir
+// HomeContent.scss), en grandes capitales espacées.
+@mixin section-title {
+  padding: 0 clamp(2rem, 5vw, 5rem);
+  margin-bottom: $space-md;
+  font-weight: $fw-bold;
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: $color-white;
+}
+
 // État de focus clavier visible et cohérent sur tout le site. Appliquée
 // globalement à tous les liens/boutons dans base/_global.scss ; les styles de
 // focus plus spécifiques vivent dans le fichier de leur composant.

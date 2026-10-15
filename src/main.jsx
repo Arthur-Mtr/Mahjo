@@ -16,6 +16,14 @@ import './styles/main.scss'
 
 import App from './App.jsx'
 
+// Au rechargement, le navigateur voudrait restaurer la position de scroll d'avant.
+// Or la page recharge porte fermée (photo d'accueil seule, sans scroll possible) :
+// y restaurer une position plus bas la bloquerait, impossible à remonter. On la
+// laisse donc toujours repartir du haut.
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual'
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

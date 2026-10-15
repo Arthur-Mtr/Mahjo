@@ -1,40 +1,93 @@
 @use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
 
+// Bloc STREAM : une ligne de contexte au-dessus du bouton. Même largeur que
+// la newsletter sur mobile / tablette ; sur desktop, la largeur commune de la
+// colonne de gauche (menu, STREAM, newsletter — voir $home-column-width).
+.stream {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+  width: min(100%, 26rem);
+
+  @include from(lg) {
+    width: $home-column-width;
+  }
+
+  // Ligne de contexte, discrète : "NOUVEAU TITRE · WOMAN KA LEAD". Le premier
+  // mot en retrait, le titre plus appuyé, sur une seule ligne.
+  &__context {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-family: $font-display;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__eyebrow {
+    color: $color-white-soft;
+
+    // Petit point de séparation entre les deux, seulement s'il y a un titre.
+    &:not(:last-child)::after {
+      content: '·';
+      margin-left: 0.6rem;
+    }
+  }
+
+  &__title {
+    font-weight: $fw-bold;
+    color: $color-white;
+  }
+}
+
+// Bouton plein, clair, de la largeur de sa colonne : c'est l'élément le plus
+// lumineux de la page, donc le premier que l'œil trouve.
 .stream-button {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 1rem;
-  min-height: 3.5rem; // surface cliquable confortable (au moins 56px de haut)
-  padding: 0 2.25rem 0 2rem;
-  overflow: hidden; // contient le fond qui se déploie au survol
-  border: 1px solid rgba($color-white, 0.7);
+  justify-content: center;
+  gap: 1.1rem;
+  width: 100%; // pleine largeur du bloc .stream (voir plus haut)
+  min-height: 4rem; // surface cliquable généreuse
+  padding: 0 2rem;
+  background: $color-white;
+  border: 1px solid $color-white;
+  border-radius: 0.6rem; // même famille d'arrondi que le champ de la newsletter
   font-family: $font-display;
-  font-weight: $fw-regular;
-  font-size: 0.95rem;
+  font-weight: $fw-bold;
+  font-size: 1rem;
   letter-spacing: 0.3em;
-  color: $color-white;
+  color: $color-red-open;
   cursor: pointer;
   transition: color $transition-base;
 
-  // Fond clair qui se déploie de gauche à droite au survol. Placé derrière
-  // le contenu (z-index négatif dans un contexte isolé) : le texte et
-  // l'icône restent au-dessus pendant tout le mouvement.
+  // `isolation` : crée un contexte d'empilement propre, pour que le fond rouge
+  // du survol (z-index négatif) reste derrière le texte et l'icône sans passer
+  // derrière la photo de fond de la page.
   isolation: isolate;
+
+  // Fond rouge qui se déploie de gauche à droite au survol/focus, derrière le
+  // contenu : le texte et l'icône restent au-dessus pendant tout le mouvement.
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: $color-white;
+    border-radius: inherit;
+    background: $color-red-open;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &__icon {
-    width: 0.6rem;
-    height: 0.75rem;
+    width: 0.8rem;
+    height: 1rem;
     flex-shrink: 0;
     transition: transform $transition-base;
   }
@@ -47,14 +100,19 @@
 
   &:hover,
   &:focus-visible {
-    color: $color-red-open; // le texte passe au rouge pour rester lisible sur le fond clair
+    color: $color-white; // le texte passe au blanc pour rester lisible sur le fond rouge
 
     &::before {
       transform: scaleX(1);
     }
 
     .stream-button__icon {
-      transform: translateX(0.2rem);
+      transform: translateX(0.25rem);
     }
+  }
+
+  // Appui (tactile surtout) : un léger enfoncement confirme que ça a répondu.
+  &:active {
+    transform: scale(0.98);
   }
 }

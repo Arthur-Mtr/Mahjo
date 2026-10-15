@@ -21,7 +21,7 @@
   // Si l'image est remplacée par une autre, ces trois valeurs sont à refaire.
   &__logo {
     position: relative;
-    width: clamp(13rem, 33vw, 21rem);
+    width: clamp(9.5rem, 22vw, 14rem);
     aspect-ratio: 1882 / 335;
     overflow: hidden;
 
@@ -54,21 +54,53 @@
     gap: $space-sm clamp(0.85rem, 3.5vw, 3rem);
   }
 
-  // Desktop : logo aligné à gauche, menu en colonne dessous (le centre de
-  // l'écran reste libre pour la photo de fond — voir HomeContent).
+  // Desktop : logo aligné à gauche, menu en colonne dessous, bien séparé du
+  // logo (le centre de l'écran reste libre pour la photo de fond — voir
+  // HomeContent). Chaque entrée est posée sur un filet fin, qui la détache
+  // des autres et rend le menu lisible d'un coup d'œil.
+  //
+  // Le header (comme sa zone, voir HomeContent.scss) est une "subgrid" : le logo
+  // et le menu occupent deux rangées de la grille de la page, ce qui permet à
+  // la newsletter de se caler sur la rangée du menu (pour s'aligner sur son
+  // centre) sans connaître sa hauteur.
   @include from(lg) {
-    align-items: flex-start;
-    gap: $space-lg;
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+    row-gap: normal; // = l'écart de la grille de la page (sinon les rangées se décalent)
+    justify-items: start;
+    align-items: start;
 
     &__logo {
-      width: clamp(13rem, 21vw, 19rem);
+      grid-row: 1;
+      width: clamp(9rem, 13vw, 12rem);
+      // Écart entre le logo et le menu : il suit la hauteur de l'écran (plus
+      // d'air quand il y a de la place). Il est mis ici, en marge du logo, et
+      // non en écart de grille : le menu occupe ainsi toute sa rangée, ce qui
+      // permet à la newsletter de s'aligner exactement sur son centre. On
+      // retire l'écart déjà fourni par la grille (même formule que
+      // `row-gap` dans HomeContent.scss).
+      margin-bottom: calc(clamp(2rem, 9vh, 5.5rem) - clamp(0.5rem, 2vh, 1.5rem));
+    }
+
+    &__nav {
+      grid-row: 2;
     }
 
     &__nav ul {
       flex-direction: column;
       flex-wrap: nowrap;
       justify-content: flex-start;
-      gap: $space-xs 0;
+      gap: 0;
+      width: $home-column-width; // largeur du menu = longueur des filets, alignée sur STREAM et la newsletter
+    }
+
+    &__nav li {
+      border-bottom: 1px solid rgba($color-white, 0.25);
+
+      &:first-child {
+        border-top: 1px solid rgba($color-white, 0.25);
+      }
     }
   }
 
@@ -107,7 +139,7 @@
     gap: $space-sm;
 
     &__logo {
-      width: 8.5rem;
+      width: 6.5rem;
     }
 
     &__nav {
@@ -135,11 +167,14 @@
       letter-spacing: 0.12em;
     }
 
-    // Desktop, menu en colonne : le lien ne prend que la largeur de son texte,
-    // pour que le trait du survol ne le dépasse pas.
+    // Desktop, menu en colonne : chaque lien occupe toute la largeur de sa
+    // ligne (zone de clic large), en plus grand et en blanc plein.
     @include from(lg) {
-      display: inline-block;
-      font-size: 0.85rem;
+      display: block;
+      padding: 0.8rem 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.26em;
+      color: $color-white;
     }
 
     // Fin trait qui se déploie sous le lien au survol/focus.
@@ -176,8 +211,9 @@
 .mobile-menu {
   position: fixed;
   inset: 0;
-  z-index: 100; // au-dessus de tout, y compris du petit logo fixe (z-index $top-bar-z)
+  z-index: 100; // au-dessus de tout le reste de la page
   display: flex;
+  flex-direction: column; // les liens, puis les icônes des réseaux sociaux dessous
   align-items: center;
   justify-content: center;
   background: $color-red-open;
@@ -225,6 +261,17 @@
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
+  }
+
+  // Icônes des réseaux sociaux, sous les liens : même rangée que sur la page
+  // (voir SocialLinks.scss), centrée.
+  &__social {
+    width: 100%;
+    margin-top: 2.5rem;
+
+    .social {
+      justify-content: center;
+    }
   }
 
   &__link {

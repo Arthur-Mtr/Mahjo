@@ -19,7 +19,9 @@ const STATUS_MESSAGES = {
 }
 
 /**
- * Zone inférieure de la homepage : invitation à s'inscrire à la newsletter.
+ * Petite carte d'inscription à la newsletter de la homepage : un titre, le
+ * champ e-mail avec son bouton, et le consentement sur une seule ligne avec le
+ * lien de confidentialité.
  *
  * Fonctionnement :
  * 1. À la soumission, on valide côté navigateur l'adresse e-mail et la case
@@ -73,7 +75,7 @@ function NewsletterForm() {
     // noValidate : on affiche nos propres messages (en français, intégrés au
     // design) plutôt que les bulles natives du navigateur.
     <form className="newsletter" onSubmit={handleSubmit} noValidate aria-label="Inscription à la newsletter">
-      <p className="newsletter__intro">Recevez en avant-première les nouvelles de MAHJO.</p>
+      <p className="newsletter__intro">Newsletter</p>
 
       <div className="newsletter__row">
         <label className="sr-only" htmlFor="newsletter-email">
@@ -109,27 +111,31 @@ function NewsletterForm() {
         </p>
       )}
 
-      <label className="newsletter__consent">
-        <input
-          ref={consentRef}
-          type="checkbox"
-          name="consent"
-          checked={consent}
-          onChange={(event) => setConsent(event.target.checked)}
-          aria-invalid={Boolean(errors.consent)}
-          aria-describedby={errors.consent ? 'newsletter-consent-error' : undefined}
-        />
-        <span>J'accepte de recevoir la newsletter de MAHJO par e-mail.</span>
-      </label>
+      {/* Consentement et lien de confidentialité sur une seule ligne : la
+          carte reste courte. */}
+      <div className="newsletter__legal">
+        <label className="newsletter__consent">
+          <input
+            ref={consentRef}
+            type="checkbox"
+            name="consent"
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
+            aria-invalid={Boolean(errors.consent)}
+            aria-describedby={errors.consent ? 'newsletter-consent-error' : undefined}
+          />
+          <span>J'accepte de recevoir la newsletter</span>
+        </label>
+
+        <ConfigLink href={newsletter.privacyHref} className="newsletter__privacy">
+          Confidentialité
+        </ConfigLink>
+      </div>
       {errors.consent && (
         <p id="newsletter-consent-error" className="newsletter__error">
           {errors.consent}
         </p>
       )}
-
-      <ConfigLink href={newsletter.privacyHref} className="newsletter__privacy">
-        Politique de confidentialité
-      </ConfigLink>
 
       {/* Région "live" toujours présente dans le DOM : les lecteurs d'écran
           annoncent le message dès qu'il apparaît. */}

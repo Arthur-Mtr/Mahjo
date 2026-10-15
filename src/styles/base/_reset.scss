@@ -14,13 +14,12 @@ html {
   text-size-adjust: 100%;
 }
 
-html,
+// Pas de `height: 100%` sur html/body : la hauteur de la page doit suivre son
+// contenu (section "À propos" comprise). Sinon l'élément <html> garde la hauteur
+// de l'écran, et le scroll fluide (Lenis, qui surveille la taille de <html>)
+// ne s'aperçoit pas que la page s'allonge quand les images se chargent.
 body {
-  height: 100%;
-}
-
-body {
-  min-height: 100%;
+  min-height: 100svh;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -57,5 +56,5 @@ ol {
 }
 
 #root {
-  min-height: 100%;
+  min-height: 100svh;
 }

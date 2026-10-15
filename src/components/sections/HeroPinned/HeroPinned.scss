@@ -13,9 +13,28 @@
 //    repli reduced-motion ; le reste n'existe que dans le rendu normal.
 // =============================================================================
 
+// La page ne défile pas tant que la porte est fermée : la photo d'accueil est
+// seule à l'écran, et la section "À propos" située dessous ne se découvre
+// qu'après l'ouverture. `data-hero-open` est posé sur <html> par HeroPinned.jsx ;
+// le scroll fluide (Lenis) est arrêté de la même façon, voir hooks/useLenis.js.
+//
+// La barre de défilement est masquée : sans cela, elle apparaîtrait au moment de
+// l'ouverture et décalerait toute la page de sa largeur.
+:root {
+  scrollbar-width: none; // Firefox
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari
+  }
+
+  &:not([data-hero-open='true']) {
+    overflow: hidden;
+  }
+}
+
 .hero-pinned {
   position: relative;
-  width: 100vw;
+  width: 100%; // et non 100vw : celui-ci inclut la barre de défilement et ferait déborder la page
   height: 100vh;
   height: 100svh; // hauteur de viewport "petite" (fiable sur mobile, barre d'adresse incluse)
   overflow: hidden;

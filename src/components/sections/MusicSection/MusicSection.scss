@@ -1,0 +1,207 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+// Section "Musique" : à la suite de "À propos" (voir pages/Home), sur le même
+// rouge. De haut en bas : le titre (à gauche, comme "À propos"), la roue de
+// pochettes (voir components/ui/CoverflowCarousel), puis les informations du
+// morceau qui est au centre.
+// Halo de couleur derrière la roue. `--accent` est posée sur la section par
+// MusicSection.jsx (couleur du morceau au centre). `@property` la déclare comme
+// une couleur : sans cela, le navigateur ne pourrait pas l'animer et le halo
+// changerait de teinte d'un coup au lieu de glisser en fondu.
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #774144;
+}
+
+// Intensité du halo (0 = aucun, 1 = couleur pleine) : à régler ici.
+$music-glow-strength: 0.5;
+
+.music {
+  position: relative;
+  overflow: hidden; // le halo ne déborde pas sur les sections voisines
+  display: flex;
+  flex-direction: column;
+  transition: --accent 1.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  // margin-top / padding-top de 1px : la section recouvre d'un pixel la
+  // précédente. Sans cela, quand la hauteur de page tombe sur une fraction de
+  // pixel, un filet sombre (le fond de la page) apparaît entre les deux.
+  margin-top: -1px;
+  // Haut : 1px de recouvrement + 2 rem d'air, pour que le titre ne soit pas
+  // collé à la limite de la section (la section précédente a déjà sa marge).
+  padding: calc(1px + #{$space-md}) 0 $space-xl;
+  // Au moins un écran de haut : en dernière section de la page, elle peut ainsi
+  // remonter jusqu'en haut de l'écran quand on clique sur MUSIQUE dans le menu.
+  min-height: 100vh;
+  min-height: 100svh;
+  background: $color-red-open;
+  color: $color-white-soft;
+
+  // Le contenu passe au-dessus du halo.
+  > :not(.music__glow) {
+    position: relative;
+    z-index: 1;
+  }
+
+  // Halo : une grande lueur douce et diffuse centrée sur la roue, de la couleur
+  // du morceau, qui s'estompe jusqu'à disparaître avant les bords de la section
+  // (le haut et le bas se fondent donc dans le rouge de la page). Aucune forme
+  // reconnaissable : seulement de la couleur.
+  &__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: $music-glow-strength;
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 46%, var(--accent) 0%, transparent 100%),
+      radial-gradient(ellipse 90% 75% at 50% 46%, color-mix(in srgb, var(--accent) 45%, transparent) 0%, transparent 100%);
+  }
+
+  &__title {
+    @include section-title;
+  }
+
+  // Zone de la roue : prend la place restante et la centre en hauteur.
+  &__stage {
+    display: flex;
+    flex: 1;
+    align-items: center;
+  }
+
+  // Informations du morceau : centrées sous la roue. Elles rejouent un petit
+  // fondu à chaque changement de morceau (le bloc est recréé : voir MusicSection.jsx).
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: $space-md;
+    padding: 0 $space-md;
+    text-align: center;
+    animation: music-info-in 0.6s ease both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &__year {
+    font-family: $font-body;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: $color-white-soft;
+  }
+
+  &__track-title {
+    font-family: $font-display;
+    font-weight: $fw-bold;
+    font-size: clamp(1.3rem, 2.6vw, 2rem);
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: $color-white;
+  }
+
+  // Bouton ÉCOUTER + plateformes, sur une même ligne (à la ligne si l'écran est
+  // trop étroit).
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1rem;
+  }
+
+  // Bouton d'écoute : à filet fin, qui se remplit de crème au survol.
+  &__listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1.75rem 0.85rem 1.6rem;
+    border: 1px solid rgba($color-white, 0.7);
+    border-radius: 0.6rem;
+    font-family: $font-display;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: $color-white;
+    transition: color $transition-base, background-color $transition-base, border-color $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-white;
+      background: $color-white;
+      color: $color-red-open;
+    }
+  }
+
+  &__listen-icon {
+    width: 0.6rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  // Petites icônes des plateformes : même technique que SocialLinks (l'image
+  // sert de gabarit, remplie de crème). Éteintes tant qu'il n'y a pas d'adresse.
+  &__platforms {
+    display: flex;
+    align-items: center;
+  }
+
+  &__platform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0.7rem;
+    color: $color-white-soft;
+    transition: color $transition-base, transform $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+      transform: translateY(-2px);
+    }
+
+    // Sans adresse : l'icône reste visible mais atténuée (le lien est inactif).
+    &:not([href]) {
+      opacity: 0.45;
+    }
+  }
+
+  &__platform-icon {
+    --height: calc(1.3rem * var(--size, 1));
+    display: block;
+    height: var(--height);
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+
+    img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: none; // annule la règle globale `img { max-width: 100% }`
+      visibility: hidden; // sert uniquement à dimensionner l'icône
+    }
+  }
+}
+
+@keyframes music-info-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
