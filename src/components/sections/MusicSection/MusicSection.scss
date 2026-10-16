@@ -1,33 +1,12 @@
 @use '../../../styles/abstracts/variables' as *;
-@use '../../../styles/abstracts/mixins' as *;
 
 // Section "Musique" : à la suite de "À propos" (voir pages/Home), sur le même
 // rouge. De haut en bas : le titre (à gauche, comme "À propos"), la roue de
 // pochettes (voir components/ui/CoverflowCarousel), puis les informations du
 // morceau qui est au centre.
-// Halo de couleur derrière la roue. `--accent` est posée sur la section par
-// MusicSection.jsx (couleur du morceau au centre). `@property` la déclare comme
-// une couleur : sans cela, le navigateur ne pourrait pas l'animer et le halo
-// changerait de teinte d'un coup au lieu de glisser en fondu.
-@property --accent {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #774144;
-}
-
-// Intensité du halo (0 = aucun, 1 = couleur pleine) : à régler ici.
-$music-glow-strength: 0.5;
-
 .music {
-  position: relative;
-  overflow: hidden; // le halo ne déborde pas sur les sections voisines
   display: flex;
   flex-direction: column;
-  transition: --accent 1.2s ease;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 
   // margin-top / padding-top de 1px : la section recouvre d'un pixel la
   // précédente. Sans cela, quand la hauteur de page tombe sur une fraction de
@@ -35,7 +14,7 @@ $music-glow-strength: 0.5;
   margin-top: -1px;
   // Haut : 1px de recouvrement + 2 rem d'air, pour que le titre ne soit pas
   // collé à la limite de la section (la section précédente a déjà sa marge).
-  padding: calc(1px + #{$space-md}) 0 $space-xl;
+  padding: calc(1px + #{$space-md}) 0 $space-lg;
   // Au moins un écran de haut : en dernière section de la page, elle peut ainsi
   // remonter jusqu'en haut de l'écran quand on clique sur MUSIQUE dans le menu.
   min-height: 100vh;
@@ -43,29 +22,26 @@ $music-glow-strength: 0.5;
   background: $color-red-open;
   color: $color-white-soft;
 
-  // Le contenu passe au-dessus du halo.
-  > :not(.music__glow) {
-    position: relative;
-    z-index: 1;
-  }
+  // Cadre qui regroupe la roue et les informations du morceau : un filet fin sur un
+  // fond légèrement plus sombre, aux angles arrondis. Il occupe la place restante de
+  // la section. Téléphone : de bord à bord, avec seulement un filet en haut et en
+  // bas, pour ne pas rétrécir la roue.
+  &__panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: 0 $page-gutter;
+    padding: clamp(1rem, 2.5vh, 1.75rem) 0 clamp(1.25rem, 3vh, 2rem);
+    border: 1px solid rgba($color-white, 0.2);
+    border-radius: 0.5rem;
+    background: rgba($color-black, 0.14);
 
-  // Halo : une grande lueur douce et diffuse centrée sur la roue, de la couleur
-  // du morceau, qui s'estompe jusqu'à disparaître avant les bords de la section
-  // (le haut et le bas se fondent donc dans le rouge de la page). Aucune forme
-  // reconnaissable : seulement de la couleur.
-  &__glow {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: $music-glow-strength;
-    background:
-      radial-gradient(ellipse 55% 50% at 50% 46%, var(--accent) 0%, transparent 100%),
-      radial-gradient(ellipse 90% 75% at 50% 46%, color-mix(in srgb, var(--accent) 45%, transparent) 0%, transparent 100%);
-  }
-
-  &__title {
-    @include section-title;
+    @media (max-width: 767px) {
+      margin: 0;
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+    }
   }
 
   // Zone de la roue : prend la place restante et la centre en hauteur.

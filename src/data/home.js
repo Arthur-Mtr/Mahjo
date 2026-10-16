@@ -22,7 +22,7 @@ export const homeNav = [
   { label: 'MUSIQUE', href: '#music' },
   { label: 'VIDEOS', href: null },
   { label: 'SHOP', href: null },
-  { label: 'NEWS', href: null },
+  { label: 'NEWS', href: '#news' },
 ]
 
 // Icônes des réseaux sociaux, en haut à droite, dans cet ordre. `href` : voir

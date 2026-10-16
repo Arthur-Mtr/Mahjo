@@ -69,17 +69,31 @@
   }
 
   &__cover {
+    position: relative;
     display: block;
     width: 100%;
     padding: 0;
     border-radius: 0.5rem;
     box-shadow: 0 1.25rem 2.5rem -1rem rgba(0, 0, 0, 0.5);
-    transition: box-shadow 0.6s ease;
     cursor: pointer;
 
-    // Pochette au centre : l'ombre la détache du fond, elle passe au premier plan.
-    .is-active & {
+    // Pochette au centre : une ombre plus grande la détache du fond, elle passe
+    // au premier plan. Elle est portée par un calque à part dont on fond
+    // l'opacité : animer `box-shadow` forcerait à redessiner la pochette à chaque
+    // image pendant la rotation (saccades sur téléphone).
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
       box-shadow: 0 2.25rem 4rem -1.25rem rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .is-active &::after {
+      opacity: 1;
     }
 
     // Pendant un glissement, la main se ferme (sinon le curseur des pochettes,

@@ -12,7 +12,7 @@ import Home from './pages/Home/Home'
  *   hooks/useLenis.js). Il n'est actif qu'une fois la porte de la homepage
  *   ouverte : c'est alors qu'on peut défiler vers la section "À propos".
  * - `Routes` : le site tient sur une seule page ("/"), qui contient la
- *   homepage puis la section "À propos".
+ *   homepage puis les sections "À propos", "Musique" et "News".
  */
 function App() {
   const lenisRef = useLenis()

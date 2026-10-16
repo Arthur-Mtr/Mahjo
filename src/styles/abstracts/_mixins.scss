@@ -31,18 +31,24 @@
   border: 0;
 }
 
-// Titre d'une section de la page (À propos, Musique...) : en haut à gauche, à la
-// même distance du bord de l'écran que le logo et le menu de la homepage (voir
-// HomeContent.scss), en grandes capitales espacées.
-@mixin section-title {
-  padding: 0 clamp(2rem, 5vw, 5rem);
-  margin-bottom: $space-md;
+// Typographie d'un titre de section (À propos, Musique...) : grandes capitales
+// espacées, en gras. Seule, sans position ni marges : voir section-title (titre
+// simple) et le composant ui/SectionHeading (titre avec numéro et filet).
+@mixin section-title-text {
   font-weight: $fw-bold;
   font-size: clamp(1.5rem, 3.4vw, 2.4rem);
   letter-spacing: 0.14em;
   line-height: 1.1;
   text-transform: uppercase;
   color: $color-white;
+}
+
+// Titre d'une section de la page : en haut à gauche, à la même distance du bord
+// de l'écran que le logo et le menu de la homepage (voir HomeContent.scss).
+@mixin section-title {
+  @include section-title-text;
+  padding: 0 clamp(2rem, 5vw, 5rem);
+  margin-bottom: $space-md;
 }
 
 // État de focus clavier visible et cohérent sur tout le site. Appliquée

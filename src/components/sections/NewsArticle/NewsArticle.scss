@@ -1,0 +1,107 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+// Présentation du morceau (voir NewsArticle.jsx). Une colonne sur téléphone et
+// tablette ; deux colonnes (texte / photo) sur grand écran.
+.news-article {
+  padding: $space-lg $page-gutter;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-lg;
+    max-width: 80rem;
+    margin: 0 auto;
+
+    @include from(lg) {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(3rem, 7vw, 8rem);
+    }
+  }
+
+  &__text {
+    max-width: 44rem;
+  }
+
+  // Texte sous le manifeste.
+  &__paragraphs {
+    margin-top: $space-lg;
+  }
+
+  &__paragraph {
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+    font-size: clamp(1rem, 1.25vw, 1.0625rem);
+    line-height: 1.85;
+    color: $color-white-soft;
+
+    strong {
+      font-weight: $fw-bold;
+      color: $color-white;
+    }
+
+    em {
+      font-family: $font-display;
+      font-style: italic;
+    }
+  }
+
+  // Photo + bouton : sur grand écran, ils restent à l'écran pendant la lecture du texte.
+  &__aside {
+    max-width: 32rem;
+
+    @include from(lg) {
+      position: sticky;
+      top: $space-lg;
+      align-self: start;
+      max-width: none;
+    }
+  }
+
+  &__listen-block {
+    margin-top: $space-md;
+  }
+
+  // Bouton d'écoute : même style que celui de la section Musique (filet fin, qui
+  // se remplit de crème au survol). Sans adresse, il est éteint et inactif.
+  &__listen {
+    display: block;
+    padding: 0.95rem 1.5rem;
+    border: 1px solid rgba($color-white, 0.7);
+    border-radius: 0.6rem;
+    font-family: $font-display;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-align: center;
+    text-transform: uppercase;
+    color: $color-white;
+    transition: color $transition-base, background-color $transition-base, border-color $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-white;
+      background: $color-white;
+      color: $color-red-open;
+    }
+
+    &:not([href]) {
+      border-color: rgba($color-white, 0.3);
+      color: rgba($color-white, 0.5);
+      cursor: default;
+
+      &:hover {
+        background: none;
+        color: rgba($color-white, 0.5);
+        border-color: rgba($color-white, 0.3);
+      }
+    }
+  }
+
+  &__unavailable {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: rgba($color-white, 0.6);
+  }
+}

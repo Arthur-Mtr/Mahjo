@@ -1,5 +1,4 @@
 @use '../../../styles/abstracts/variables' as *;
-@use '../../../styles/abstracts/mixins' as *;
 
 // Section "À propos" : elle suit la homepage (voir pages/Home) et se découvre
 // en défilant, une fois la porte ouverte. Même rouge que le bas de la photo
@@ -15,12 +14,6 @@
     max-width: calc(66rem + 2 * #{$space-lg});
     margin: 0 auto;
     padding: 0 $space-lg;
-  }
-
-  // Titre en haut à gauche de la section (même style que celui de la section
-  // Musique : voir le mixin section-title).
-  &__title {
-    @include section-title;
   }
 
   // Deux photos côte à côte, de même taille.

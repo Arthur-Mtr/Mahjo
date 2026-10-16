@@ -1,0 +1,44 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Marques de coin (voir FrameMarks.jsx) : un cadre invisible un peu plus grand que
+// le cadre parent (de `--mark-gap`), dont seuls les quatre coins sont dessinés.
+.frame-marks {
+  position: absolute;
+  inset: calc(var(--mark-gap, 1.25rem) * -1);
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0 solid rgba($color-white, 0.75);
+
+    &:nth-child(1) {
+      top: 0;
+      left: 0;
+      border-top-width: 1px;
+      border-left-width: 1px;
+    }
+
+    &:nth-child(2) {
+      top: 0;
+      right: 0;
+      border-top-width: 1px;
+      border-right-width: 1px;
+    }
+
+    &:nth-child(3) {
+      bottom: 0;
+      left: 0;
+      border-bottom-width: 1px;
+      border-left-width: 1px;
+    }
+
+    &:nth-child(4) {
+      right: 0;
+      bottom: 0;
+      border-right-width: 1px;
+      border-bottom-width: 1px;
+    }
+  }
+}

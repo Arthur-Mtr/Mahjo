@@ -1,0 +1,106 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Interlude vidéo (voir VideoInterlude.jsx), entre deux sections, sur le même
+// rouge qu'elles. `--mark-gap` : distance entre le cadre et ses marques de coin
+// (vers l'extérieur ; négative = vers l'intérieur, sur téléphone).
+.video-interlude {
+  --mark-gap: 1.25rem;
+
+  overflow-x: clip; // la ligne et les marques ne font jamais déborder la page
+  // margin-top / padding-top de 1px : l'interlude recouvre d'un pixel la section
+  // précédente, pour qu'aucun filet sombre n'apparaisse entre les deux.
+  margin-top: -1px;
+  padding: calc(1px + clamp(3.5rem, 11vh, 6.5rem)) 0 clamp(3.5rem, 11vh, 6.5rem);
+  background: $color-red-open;
+
+  @media (max-width: 767px) {
+    --mark-gap: -1rem;
+  }
+
+  // Scène : centre le cadre. La ligne la traverse, derrière lui.
+  &__stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  // Ligne fine à mi-hauteur du cadre, sur toute la largeur de la page. Elle se
+  // déploie depuis son centre. Masquée sur téléphone (le cadre prend toute la
+  // largeur : elle ne se verrait pas).
+  &__line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba($color-white, 0.25);
+    transform-origin: 50% 50%;
+
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+
+  // Cadre vertical 9:16 : sa hauteur suit celle de l'écran (au plus 80 %), sa
+  // largeur en découle.
+  &__box {
+    position: relative;
+    height: min(80vh, 52rem);
+    height: min(80svh, 52rem);
+    aspect-ratio: 9 / 16;
+
+    // Téléphone : de bord à bord.
+    @media (max-width: 767px) {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  // Fenêtre qui s'ouvre au scroll. Son fond est plein : la ligne passe derrière
+  // elle sans se voir à travers le cadre neutre.
+  &__window {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: $color-red-open;
+
+    @media (max-width: 767px) {
+      border-radius: 0;
+    }
+  }
+
+  // L'image (vidéo ou cadre neutre) remplit la fenêtre, recadrée, jamais déformée.
+  &__frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--position, 50% 50%);
+    background: rgba($color-black, 0.25); // fond derrière la vidéo, le temps de son chargement
+  }
+
+  // Cadre neutre, en attendant la vidéo : un filet discret et un texte de repère.
+  &__frame--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-sm;
+    border: 1px solid rgba($color-white, 0.22);
+    background: rgba($color-white, 0.05);
+
+    @media (max-width: 767px) {
+      border-left: 0;
+      border-right: 0;
+    }
+
+    span {
+      font-family: $font-body;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-align: center;
+      text-transform: uppercase;
+      color: rgba($color-white, 0.6);
+    }
+  }
+}

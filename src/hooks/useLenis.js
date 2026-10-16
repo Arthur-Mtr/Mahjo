@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 
+import { ScrollTrigger } from '../lib/scrollTrigger'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 /**
@@ -36,6 +37,11 @@ export function useLenis() {
       smoothWheel: true,
     })
     lenisRef.current = lenis
+
+    // ScrollTrigger (animations liées au scroll, voir la section News) lit la
+    // position à chaque image de Lenis : sans cela, il aurait un temps de retard
+    // sur le défilement fluide.
+    lenis.on('scroll', ScrollTrigger.update)
 
     // Le scroll n'est actif que porte ouverte : HeroPinned pose
     // `data-hero-open="true"` sur <html> à ce moment-là (voir HeroPinned.jsx).

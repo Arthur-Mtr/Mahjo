@@ -1,3 +1,4 @@
+import SectionHeading from '../../ui/SectionHeading/SectionHeading'
 import { aboutColumns, aboutImages } from '../../../data/about'
 import './AboutText.scss'
 
@@ -26,9 +27,9 @@ function AboutText() {
     <section id="about" className="about-text" aria-labelledby="about-title">
       {/* Le titre est hors du conteneur centré : il se cale sur le bord
           gauche de la page, comme le logo de la homepage. */}
-      <h2 id="about-title" className="about-text__title">
+      <SectionHeading id="about-title" index="01">
         À propos
-      </h2>
+      </SectionHeading>
 
       <div className="about-text__container">
         <div className="about-text__images">

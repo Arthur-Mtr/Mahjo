@@ -45,5 +45,9 @@ $home-column-width: 18rem;
 // large.
 $newsletter-width: clamp(24rem, 28vw, 28rem);
 
+// Marge latérale des pages éditoriales (News) : celle des titres de section
+// (voir le mixin section-title) et du logo de la homepage.
+$page-gutter: clamp(2rem, 5vw, 5rem);
+
 // --- Divers -----------------------------------------------------------------
 $transition-base: 0.4s cubic-bezier(0.22, 1, 0.36, 1); // easing partagé pour les transitions CSS (hover, focus...)

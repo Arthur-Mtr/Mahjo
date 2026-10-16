@@ -1,0 +1,38 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Manifeste (voir NewsManifesto.jsx) : la citation en grand serif italique, puis
+// sa phrase d'explication, dans la colonne de texte de la présentation du morceau.
+.news-manifesto {
+  &__quote {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(1.9rem, 3.5vw, 3.6rem);
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-wrap: balance; // lignes de longueur proche plutôt qu'un dernier mot orphelin
+    color: $color-white;
+  }
+
+  // Masque d'un mot : le mot se lève depuis le bas de ce cadre (le bas est
+  // élargi pour ne pas rogner les queues de lettres de l'italique).
+  &__word {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0 0.06em 0.12em 0;
+    margin-bottom: -0.12em;
+    vertical-align: top;
+  }
+
+  &__word-inner {
+    display: inline-block;
+  }
+
+  &__caption {
+    max-width: 30rem;
+    margin-top: $space-md;
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    line-height: 1.7;
+    color: $color-white-soft;
+  }
+}

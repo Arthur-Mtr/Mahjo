@@ -1,0 +1,94 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+// Hero de la section News (voir NewsHero.jsx) : la photo, et le titre qui recouvre
+// son bas. `--title-size` règle la taille du titre, et le recouvrement en dérive.
+.news-hero {
+  --title-size: clamp(3rem, 16vw, 6rem); // téléphone : une ligne par rangée, voir plus bas
+
+  position: relative;
+  padding: $space-sm $page-gutter $space-lg;
+
+  @include from(md) {
+    // Le titre complet mesure environ 10,3 fois cette taille : 8,4vw le garde sur
+    // une seule ligne dans la largeur utile (90vw), à toutes les largeurs d'écran.
+    --title-size: clamp(3.5rem, 8.4vw, 11rem);
+  }
+
+  // La photo : se réduit depuis son haut au scroll. Un dégradé vers le fond, en
+  // bas, la fond dans la page et garde le titre lisible quelle que soit la photo.
+  &__media {
+    transform-origin: 50% 0;
+    will-change: transform;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 45%;
+      // Le milieu du dégradé reste assez opaque pour que la mention (cernée par
+      // la partie claire de la photo) soit lisible.
+      background: linear-gradient(to bottom, transparent 0%, rgba($color-red-open, 0.6) 60%, $color-red-open 100%);
+      pointer-events: none;
+    }
+  }
+
+  // Bloc de texte : remonte sur le bas de la photo. Le recouvrement (marge
+  // négative) = la mention + la moitié de la hauteur du titre, sur téléphone
+  // la première ligne du titre.
+  &__text {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-3.4rem - var(--title-size) * 0.8); // téléphone : la mention tient sur deux lignes
+
+    @include from(md) {
+      margin-top: calc(-2.25rem - var(--title-size) * 0.5);
+    }
+  }
+
+  &__eyebrow {
+    margin-bottom: $space-sm;
+    text-wrap: balance;
+    color: $color-white;
+  }
+
+  &__title {
+    font-size: var(--title-size);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: $color-white;
+  }
+
+  // Téléphone : une ligne du titre par rangée (WOMAN / KA LEAD).
+  &__line {
+    display: block;
+
+    @include from(md) {
+      display: inline;
+    }
+  }
+
+  // Masque d'un mot : le mot se lève depuis le bas de ce cadre. Le bas est
+  // élargi (et la marge le compense) pour ne pas rogner les queues de lettres.
+  &__word {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+    vertical-align: top;
+  }
+
+  &__word-inner {
+    display: inline-block;
+  }
+
+  &__intro {
+    max-width: 34rem;
+    margin-top: $space-md;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.7;
+    text-wrap: balance; // évite de couper le titre WOMAN KA LEAD en fin de ligne
+    color: $color-white-soft;
+  }
+}

@@ -1,0 +1,16 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Section "News" : elle suit la section "Musique" (voir pages/Home), sur le même
+// rouge. `overflow-x: clip` empêche tout débordement horizontal (titre, photo qui
+// se réduit...) sans rendre la section "scrollable" en elle-même (ce que ferait
+// `hidden`, au détriment du scroll fluide).
+.news-section {
+  overflow-x: clip;
+  // margin-top / padding-top de 1px : la section recouvre d'un pixel la
+  // précédente, pour qu'aucun filet sombre n'apparaisse entre les deux (même
+  // raison que pour la section Musique).
+  margin-top: -1px;
+  padding: calc(1px + #{$space-md}) 0 0;
+  background: $color-red-open;
+  color: $color-white-soft;
+}

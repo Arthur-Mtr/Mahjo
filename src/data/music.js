@@ -10,8 +10,6 @@ import tchimbeCover from '../assets/images/music/tchimbe.jpg'
 //   - `id`       : identifiant unique (sans espace) ;
 //   - `title`    : le nom du morceau ;
 //   - `year`     : l'année de sortie, ou `null` pour ne rien afficher ;
-//   - `accent`   : la couleur du halo lumineux derrière la roue quand ce morceau
-//                  est au centre (une couleur CSS, à choisir d'après la pochette) ;
 //   - `cover`    : la pochette. Pour la renseigner, importer le fichier puis le
 //                  mettre ici :
 //                    import coverWomanKaLead from '../assets/images/music/woman-ka-lead.jpg'
@@ -38,7 +36,6 @@ export const musicTracks = [
     id: 'prelude',
     title: 'Prélude',
     year: null, // à renseigner (ex. 2026)
-    accent: '#294a66', // bleu nuit, sombre
     cover: preludeCover,
     listen: null,
     links: { spotify: null, appleMusic: null, youtube: null },
@@ -47,7 +44,6 @@ export const musicTracks = [
     id: 'l-ombre',
     title: "L'Ombre",
     year: null, // à renseigner (ex. 2026)
-    accent: '#6e4a78', // violet sombre, entre le mauve du mur et un violet franc
     cover: lOmbreCover,
     listen: null,
     links: { spotify: null, appleMusic: null, youtube: null },
@@ -56,7 +52,6 @@ export const musicTracks = [
     id: 'tchimbe',
     title: 'Tchimbé',
     year: null, // à renseigner (ex. 2026)
-    accent: '#8a6a3a', // bronze des bijoux, sombre
     cover: tchimbeCover,
     listen: null,
     links: { spotify: null, appleMusic: null, youtube: null },
