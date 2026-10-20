@@ -1,16 +1,18 @@
 @use '../../../styles/abstracts/variables' as *;
 
-// Section "News" : elle suit la section "Musique" (voir pages/Home), sur le même
-// rouge. `overflow-x: clip` empêche tout débordement horizontal (titre, photo qui
+// Section "News" : la première section de la page, juste sous la homepage (voir
+// pages/Home), sur le même bordeaux que le bas de la photo d'accueil, qui s'y fond sans
+// coupure ; elle repose sur le dégradé de la page (pas de fond propre).
+// `overflow-x: clip` empêche tout débordement horizontal (titre, photo qui
 // se réduit...) sans rendre la section "scrollable" en elle-même (ce que ferait
 // `hidden`, au détriment du scroll fluide).
 .news-section {
   overflow-x: clip;
   // margin-top / padding-top de 1px : la section recouvre d'un pixel la
-  // précédente, pour qu'aucun filet sombre n'apparaisse entre les deux (même
-  // raison que pour la section Musique).
+  // précédente, pour qu'aucun filet sombre n'apparaisse entre les deux. Haut : de
+  // l'air sous la photo d'accueil, pour que le titre ne soit pas collé à son
+  // dégradé.
   margin-top: -1px;
-  padding: calc(1px + #{$space-md}) 0 0;
-  background: $color-red-open;
+  padding: calc(1px + #{$space-xl}) 0 0;
   color: $color-white-soft;
 }

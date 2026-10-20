@@ -10,8 +10,8 @@ import portrait2 from '../assets/images/about/portrait-2.jpg'
 // (format portrait 4:5 idéalement, pour qu'elle ne soit pas recadrée).
 // Si `src` vaut `null`, un emplacement vide "Photo à venir" est affiché.
 export const aboutImages = [
-  { src: portrait1, alt: 'Portrait en noir et blanc de MAHJO, tresses autour du visage' },
   { src: portrait2, alt: 'Gros plan du visage de MAHJO, regard levé, sous un chapeau noir' },
+  { src: portrait1, alt: 'Portrait en noir et blanc de MAHJO, tresses autour du visage' },
 ]
 
 // Le texte, en deux colonnes. Chaque colonne est une liste de paragraphes ;

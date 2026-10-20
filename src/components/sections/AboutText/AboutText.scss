@@ -1,13 +1,15 @@
 @use '../../../styles/abstracts/variables' as *;
 
-// Section "À propos" : elle suit la homepage (voir pages/Home) et se découvre
-// en défilant, une fois la porte ouverte. Même rouge que le bas de la photo
-// de fond de la homepage, qui s'y fond sans coupure. Le titre est calé à
-// gauche de la page ; le reste du contenu est centré dans un conteneur de
-// largeur limitée : sur un grand écran, les photos ne grandissent pas sans fin.
+// Section "À propos" : elle suit la section "News" (voir pages/Home) et repose, comme
+// elle, sur le dégradé de la page (pas de fond propre). Le titre est calé à gauche de
+// la page ; le reste du contenu est centré dans un conteneur de largeur limitée : sur
+// un grand écran, les photos ne grandissent pas sans fin.
 .about-text {
-  padding: $space-xl 0;
-  background: $color-red-open;
+  // margin-top / padding-top de 1px : la section recouvre d'un pixel la précédente,
+  // pour qu'aucun filet sombre n'apparaisse entre les deux. Haut : peu d'air, la
+  // section News a déjà sa marge du bas.
+  margin-top: -1px;
+  padding: calc(1px + #{$space-md}) 0 $space-xl;
   color: $color-white-soft;
 
   &__container {

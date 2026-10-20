@@ -1,0 +1,183 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Carrousel de vidéos verticales à plat : voir VideoCarousel.jsx et hooks/useCoverflow.js
+// (la géométrie "à plat" : position, taille et transparence de chaque carte).
+//
+// `--card-height` / `--card-width` : taille de la carte du centre (format 9:16), c'est
+// elle qui fixe l'échelle de tout le carrousel. Ordinateur : la hauteur suit celle de
+// l'écran ; téléphone : la largeur suit celle de l'écran.
+.video-carousel {
+  --card-height: min(70vh, 40rem);
+  --card-height: min(70svh, 40rem);
+  --card-width: calc(var(--card-height) * 9 / 16);
+  --arrow-size: 2.75rem;
+  --mark-gap: 0.9rem;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  @media (max-width: 767px) {
+    --card-width: min(66vw, 17rem);
+    --card-height: calc(var(--card-width) * 16 / 9);
+    --arrow-size: 2.25rem;
+  }
+
+  // Fenêtre : masque ce qui dépasse sur les bords, et laisse le défilement vertical
+  // de la page au doigt (`pan-y`) : seul le mouvement horizontal fait tourner le
+  // carrousel. La hauteur laisse la place aux marques de coin et à l'ombre.
+  &__viewport {
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--card-height) + 4rem);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+
+    &.is-dragging {
+      cursor: grabbing;
+    }
+  }
+
+  // Scène : les cartes sont ses enfants. Transparente aux clics (comme la roue 3D) :
+  // les cartes, elles, les reçoivent, et les gestes sont captés sur la fenêtre.
+  &__stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  // Une carte : posée au centre de la scène (le script la décale ensuite : translateX,
+  // scale, opacity — voir useCoverflow.js).
+  &__item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--card-width);
+    pointer-events: auto;
+    will-change: transform, opacity;
+  }
+
+  &__card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 1.25rem 2.5rem -1rem rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+
+    .is-dragging & {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 1px solid $color-focus;
+      outline-offset: 6px;
+    }
+  }
+
+  // Cadre 9:16 de la carte : l'image fixe et la vidéo s'y superposent. Sans événement
+  // de pointeur : le geste part de la scène.
+  &__frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: rgba($color-black, 0.25); // fond derrière l'image, le temps de son chargement
+    pointer-events: none;
+  }
+
+  // Image fixe et vidéo : remplissent le cadre, recadrées, jamais déformées.
+  &__media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--position, 50% 50%);
+  }
+
+  // La vidéo est invisible tant qu'elle ne joue pas : on voit alors l'image fixe
+  // dessous (et non la première image de la vidéo, parfois noire).
+  &__video {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+
+    &.is-playing {
+      opacity: 1;
+    }
+  }
+
+  // Cadre neutre, en attendant la vidéo : un filet discret et un texte de repère.
+  &__frame--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-sm;
+    border: 1px solid rgba($color-white, 0.22);
+    background: rgba($color-white, 0.05);
+
+    span {
+      font-family: $font-body;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-align: center;
+      text-transform: uppercase;
+      color: rgba($color-white, 0.6);
+    }
+  }
+
+  // Marques de coin : seulement sur la carte du centre.
+  &__marks {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+
+    .is-active & {
+      opacity: 1;
+    }
+  }
+
+  // Flèches : de chaque côté, centrées en hauteur, par-dessus les cartes.
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2000; // au-dessus de toutes les cartes (leur z-index va jusqu'à 1000)
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--arrow-size);
+    height: var(--arrow-size);
+    margin-top: calc(var(--arrow-size) / -2);
+    border: 1px solid rgba($color-white, 0.5);
+    border-radius: 50%;
+    color: $color-white;
+    transition: border-color $transition-base, background-color $transition-base;
+
+    svg {
+      width: 1.2rem;
+      height: 0.6rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-white;
+      background: rgba($color-white, 0.1);
+    }
+
+    &--prev {
+      left: clamp(0.5rem, 3vw, 3rem);
+    }
+
+    &--next {
+      right: clamp(0.5rem, 3vw, 3rem);
+    }
+  }
+}

@@ -11,6 +11,12 @@ $color-white: #f4f1ea; // blanc cassé — texte sur fond sombre
 $color-white-soft: #d8d3c8; // variante atténuée (liens inactifs, notes)
 $color-red-open: #774144; // fond uni révélé derrière la porte du hero (couleur échantillonnée sur le visuel fourni)
 
+// Dégradé de la page (voir pages/Home) : il descend du bordeaux ci-dessus, en haut,
+// jusqu'au noir de la section Vidéos, en bas, en passant par deux tons intermédiaires.
+$color-page-mid: #5d3336; // au début de la section Musique : encore un bordeaux riche
+$color-page-late: #4a2b2d; // à la fin de la section Musique : bordeaux sombre, avant le noir
+$color-page-end: #2b1b1b; // le noir de la section Vidéos, où le dégradé aboutit
+
 $color-error-soft: #ffd9d0; // messages d'erreur : assez clair pour rester lisible sur le fond rouge
 
 // Focus clavier — voir le mixin focus-ring dans _mixins.scss

@@ -27,7 +27,7 @@ function AboutText() {
     <section id="about" className="about-text" aria-labelledby="about-title">
       {/* Le titre est hors du conteneur centré : il se cale sur le bord
           gauche de la page, comme le logo de la homepage. */}
-      <SectionHeading id="about-title" index="01">
+      <SectionHeading id="about-title">
         À propos
       </SectionHeading>
 

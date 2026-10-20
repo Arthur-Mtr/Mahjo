@@ -1,7 +1,8 @@
 @use '../../../styles/abstracts/variables' as *;
 
-// Section "Musique" : à la suite de "À propos" (voir pages/Home), sur le même
-// rouge. De haut en bas : le titre (à gauche, comme "À propos"), la roue de
+// Section "Musique" : à la suite de "À propos" (voir pages/Home) ; elle repose sur le
+// dégradé de la page (pas de fond propre). De haut en bas : le titre (à gauche, comme
+// "À propos"), la roue de
 // pochettes (voir components/ui/CoverflowCarousel), puis les informations du
 // morceau qui est au centre.
 .music {
@@ -19,7 +20,6 @@
   // remonter jusqu'en haut de l'écran quand on clique sur MUSIQUE dans le menu.
   min-height: 100vh;
   min-height: 100svh;
-  background: $color-red-open;
   color: $color-white-soft;
 
   // Cadre qui regroupe la roue et les informations du morceau : un filet fin sur un

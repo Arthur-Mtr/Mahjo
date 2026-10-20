@@ -1,23 +1,12 @@
 @use '../../../styles/abstracts/variables' as *;
 @use '../../../styles/abstracts/mixins' as *;
 
-// Titre de section avec numéro et filet : voir SectionHeading.jsx. Il est calé
-// sur la marge latérale du site (celle du logo et du menu de la homepage) : le
-// filet s'arrête donc à la même distance du bord droit.
+// Titre de section avec filet : voir SectionHeading.jsx. Il est calé sur la marge
+// latérale du site (celle du logo et du menu de la homepage) : le filet s'arrête donc
+// à la même distance du bord droit.
 .section-heading {
   padding: 0 clamp(2rem, 5vw, 5rem);
   margin-bottom: $space-md;
-
-  // Numéro : petit, en italique serif, comme les numéros d'index du site.
-  &__index {
-    display: block;
-    margin-bottom: 0.6rem;
-    font-family: $font-display;
-    font-style: italic;
-    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-    letter-spacing: 0.2em;
-    color: $color-white;
-  }
 
   // Titre et filet(s) sur une même ligne, le filet prenant toute la place restante.
   &__row {
@@ -37,13 +26,8 @@
     background: rgba($color-white, 0.35);
   }
 
-  // Version centrée : le numéro se centre aussi, et le titre est équilibré
-  // (son dernier caractère est suivi d'un espacement de lettres de 0.14em, qui
-  // le décalerait sinon vers la gauche).
-  &--center &__index {
-    text-align: center;
-  }
-
+  // Version centrée : le titre est équilibré (son dernier caractère est suivi d'un
+  // espacement de lettres de 0.14em, qui le décalerait sinon vers la gauche).
   &--center &__title {
     padding-left: 0.14em;
   }

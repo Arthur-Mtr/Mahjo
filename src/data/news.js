@@ -14,8 +14,7 @@ import secondaryWomanKaLead from '../assets/images/news/secondary-woman-ka-lead.
 //   - `heroImage`, `article.image` : les deux emplacements photo (voir ci-dessous) ;
 //   - `manifesto`: la citation et la phrase qui la suit ;
 //   - `article`  : les paragraphes de présentation, la photo secondaire et le
-//                  lien d'écoute ;
-//   - `timeline` : la frise "À venir".
+//                  lien d'écoute.
 //
 // Emplacements photo (composant ui/NewsImage) :
 //   - `src`         : l'image. Tant que c'est `null`, un cadre neutre avec le
@@ -82,28 +81,6 @@ export const newsItems = [
         label: "LIEN D'ÉCOUTE PRIVÉ",
         href: null,
         unavailable: 'Lien indisponible pour le moment',
-      },
-    },
-
-    // Frise "À venir". `confirmed: false` : période de projets, pas de dates
-    // confirmées (son point est dessiné vide).
-    timeline: {
-      title: 'À venir',
-      periods: [
-        {
-          year: '2026',
-          confirmed: true,
-          items: ['WOMAN KA LEAD — NOVEMBRE 2026', 'CONSTRUCTION LIVE SET POUR 2027'],
-        },
-        {
-          year: '2027',
-          confirmed: false,
-          items: ['SORTIE DU NOUVEL EP', 'RELEASE PARTY', 'LIVE'],
-        },
-      ],
-      note: {
-        label: 'SCÈNES À CONFIRMER',
-        text: "des dates live sont en préparation pour accompagner l'EP en 2027.",
       },
     },
   },

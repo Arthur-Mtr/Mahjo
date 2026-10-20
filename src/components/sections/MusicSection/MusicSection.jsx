@@ -33,7 +33,7 @@ function MusicSection() {
 
   return (
     <section id="music" className="music" aria-labelledby="music-title">
-      <SectionHeading id="music-title" index="02">
+      <SectionHeading id="music-title">
         Musique
       </SectionHeading>
 

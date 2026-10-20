@@ -1,9 +1,9 @@
-import interludeOne from '../assets/videos/interlude-1.mp4'
-import interludeOneMobile from '../assets/videos/interlude-1-mobile.mp4'
-import interludeOnePoster from '../assets/videos/interlude-1-poster.jpg'
-import interludeTwo from '../assets/videos/interlude-2.mp4'
-import interludeTwoMobile from '../assets/videos/interlude-2-mobile.mp4'
-import interludeTwoPoster from '../assets/videos/interlude-2-poster.jpg'
+import interludeOne from '../assets/videos/clip-1.mp4'
+import interludeOneMobile from '../assets/videos/clip-1-mobile.mp4'
+import interludeOnePoster from '../assets/videos/clip-1-poster.jpg'
+import interludeTwo from '../assets/videos/clip-2.mp4'
+import interludeTwoMobile from '../assets/videos/clip-2-mobile.mp4'
+import interludeTwoPoster from '../assets/videos/clip-2-poster.jpg'
 
 // Interludes vidéo entre les sections de la page (voir
 // components/sections/VideoInterlude) : une courte vidéo verticale (9:16), muette
@@ -12,7 +12,7 @@ import interludeTwoPoster from '../assets/videos/interlude-2-poster.jpg'
 //
 // Pour renseigner une vidéo : placer le fichier dans assets/videos/, l'importer
 // puis le mettre dans `src` :
-//   import interludeOne from '../assets/videos/interlude-1.mp4'
+//   import interludeOne from '../assets/videos/clip-1.mp4'
 //   aboutToMusic: { src: interludeOne, poster: posterOne, ... }
 //
 //   - `src`         : la vidéo. Tant que c'est `null`, un cadre neutre avec le texte
