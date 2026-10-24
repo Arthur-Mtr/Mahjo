@@ -1,0 +1,274 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Section "Clips" : voir ClipsSection.jsx. Elle n'a pas de fond propre : elle repose sur le
+// dégradé de la page (voir pages/Home), au plus sombre à cet endroit.
+.clips {
+  // Mode "cinéma" : le lecteur prend presque toute la largeur de l'écran (au plus 96 rem),
+  // mais jamais plus haut que 88 % de l'écran : en 16:9, le clip tient donc en entier à
+  // l'écran, sans qu'on ait à défiler. Il garde toujours le format du clip.
+  --player-width: min(100%, 96rem, calc(88svh * 1.7778));
+  --mark-gap: 1rem;
+  --gutter: clamp(1.25rem, 3vw, 3rem); // marges latérales, réduites pour donner de la largeur au lecteur
+
+  // margin-top / padding-top de 1px : la section recouvre d'un pixel la précédente, pour
+  // qu'aucun filet n'apparaisse entre les deux.
+  margin-top: -1px;
+  padding: calc(1px + #{$space-md}) var(--gutter) calc(#{$space-xl} + #{$space-md});
+  color: $color-white-soft;
+
+  // Lecteur : cadre au format du clip, entouré des marques de coin du viseur.
+  &__player {
+    position: relative;
+    width: min(var(--player-width), calc(88svh * var(--ratio, 1.7778)));
+    margin: 0 auto;
+    aspect-ratio: var(--ratio, 1.7778);
+    border-radius: 0.35rem;
+    background: $color-black;
+    // Un filet clair très fin, l'ombre, et une lueur bordeaux qui déborde du cadre.
+    box-shadow:
+      0 0 0 1px rgba($color-white, 0.12),
+      0 2.5rem 5rem -1.5rem rgba(0, 0, 0, 0.75),
+      0 0 8rem -2rem rgba($color-red-open, 0.45);
+  }
+
+  &__frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  // Vignette et lecteur remplissent le cadre.
+  &__media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+
+  // Image + bouton lecture, avant la lecture : tout le cadre est cliquable.
+  &__facade {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 1px solid $color-focus;
+      outline-offset: -4px;
+    }
+  }
+
+  // Bouton lecture : un rond à filet fin, qui se remplit de crème au survol (comme sur
+  // les cartes du carrousel de vidéos verticales).
+  &__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin: -2.75rem 0 0 -2.75rem;
+    border: 1px solid rgba($color-white, 0.7);
+    border-radius: 50%;
+    background: rgba($color-black, 0.3);
+    color: $color-white;
+    transition: color $transition-base, background-color $transition-base, border-color $transition-base;
+
+    svg {
+      width: 1.2rem;
+      height: 1.45rem;
+      margin-left: 0.25rem; // recentre visuellement le triangle
+    }
+  }
+
+  &__facade:hover &__play,
+  &__facade:focus-visible &__play {
+    border-color: $color-white;
+    background: $color-white;
+    color: $color-red-open;
+  }
+
+  // Titre du clip, sous le lecteur : même écriture que le titre des morceaux.
+  &__caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: calc(var(--mark-gap) + 1.1rem);
+    text-align: center;
+  }
+
+  &__kind {
+    font-family: $font-body;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: $color-white-soft;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: $fw-bold;
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: $color-white;
+  }
+
+  // Rangée de cartes, de la largeur du lecteur (une colonne par clip de data/clips.js).
+  // Sur téléphone, elle défile sur le côté.
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
+    gap: 1rem;
+    width: var(--player-width);
+    margin: $space-md auto 0;
+    list-style: none;
+
+    @media (max-width: 767px) {
+      display: flex;
+      gap: 0.75rem;
+      width: auto;
+      margin-right: calc(var(--gutter) * -1);
+      margin-left: calc(var(--gutter) * -1);
+      padding: 0 var(--gutter) 0.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding: 0 var(--gutter);
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  &__item {
+    min-width: 0;
+
+    @media (max-width: 767px) {
+      flex: 0 0 min(62vw, 15rem);
+      scroll-snap-align: start;
+    }
+  }
+
+  // Une carte : la vignette, et son titre en dessous. Un filet en bas marque la carte choisie.
+  &__card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 1px solid $color-focus;
+      outline-offset: 4px;
+    }
+
+    &--empty {
+      cursor: default;
+    }
+  }
+
+  &__thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.3rem;
+    background: rgba($color-black, 0.25);
+    opacity: 0.7;
+    transition: opacity $transition-base;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__card:hover &__thumb,
+  &__card:focus-visible &__thumb,
+  &__card.is-selected &__thumb {
+    opacity: 1;
+  }
+
+  // Mini bouton lecture : au centre de la vignette.
+  &__mini-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem 0 0 -1.25rem;
+    border: 1px solid rgba($color-white, 0.6);
+    border-radius: 50%;
+    background: rgba($color-black, 0.35);
+    color: $color-white;
+
+    svg {
+      width: 0.55rem;
+      height: 0.7rem;
+      margin-left: 0.1rem;
+    }
+  }
+
+  // La carte choisie est celle du lecteur : pas besoin de bouton lecture.
+  &__card.is-selected &__mini-play {
+    display: none;
+  }
+
+  &__card--empty &__thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-sm;
+    border: 1px solid rgba($color-white, 0.22);
+    background: rgba($color-white, 0.05);
+    opacity: 1;
+
+    span {
+      font-family: $font-body;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-align: center;
+      text-transform: uppercase;
+      color: rgba($color-white, 0.6);
+    }
+  }
+
+  &__card-title {
+    display: block;
+    min-height: 1.2rem; // la place du titre est gardée même sans texte : rien ne se décale
+    margin-top: 0.6rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid transparent;
+    font-family: $font-body;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    color: $color-white-soft;
+    transition: border-color $transition-base, color $transition-base;
+  }
+
+  &__card.is-selected &__card-title {
+    border-bottom-color: rgba($color-white, 0.85);
+    color: $color-white;
+  }
+
+  @media (max-width: 767px) {
+    --mark-gap: 0.6rem;
+  }
+}

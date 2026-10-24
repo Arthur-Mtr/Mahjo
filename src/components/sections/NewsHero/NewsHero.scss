@@ -15,22 +15,16 @@
     --title-size: clamp(3.5rem, 8.4vw, 11rem);
   }
 
-  // La photo : se réduit depuis son haut au scroll. Un dégradé vers le fond, en
-  // bas, la fond dans la page et garde le titre lisible quelle que soit la photo.
+  // La photo : se réduit depuis son haut au scroll. Son bas s'efface (masque d'opacité)
+  // et laisse voir le fond de la page, quelle que soit sa couleur à cet endroit (le
+  // fond descend du bordeaux au noir : voir pages/Home) ; le titre reste lisible
+  // quelle que soit la photo. La partie centrale du fondu reste assez opaque pour que
+  // la mention (cernée par la partie claire de la photo) se lise.
   &__media {
     transform-origin: 50% 0;
     will-change: transform;
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0;
-      height: 45%;
-      // Le milieu du dégradé reste assez opaque pour que la mention (cernée par
-      // la partie claire de la photo) soit lisible.
-      background: linear-gradient(to bottom, transparent 0%, rgba($color-red-open, 0.6) 60%, $color-red-open 100%);
-      pointer-events: none;
-    }
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, rgba(0, 0, 0, 0.4) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 55%, rgba(0, 0, 0, 0.4) 82%, transparent 100%);
   }
 
   // Bloc de texte : remonte sur le bas de la photo. Le recouvrement (marge

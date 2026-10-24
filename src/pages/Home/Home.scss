@@ -1,31 +1,33 @@
 @use '../../styles/abstracts/variables' as *;
 
-// Fond commun des sections (News, À propos, Musique, Vidéos) : un dégradé continu, de
-// haut en bas de la page, du bordeaux d'accueil au noir de la section Vidéos. Les
+// Fond commun des sections (News, À propos, Musique, Vidéos, Clips) : un dégradé continu,
+// de haut en bas de la page, du bordeaux d'accueil au noir de la fin de page. Les
 // sections n'ont pas de fond propre : elles reposent dessus, ce qui donne une
-// progression douce de couleur au fil du défilement.
+// progression de couleur au fil du défilement : chaque section est visiblement plus
+// sombre que la précédente.
 //
 // Les pourcentages sont ceux de la hauteur de cet ensemble. Sur ordinateur, les
-// sections commencent à peu près à : News 0 %, À propos 39 %, Musique 63 %,
-// Vidéos 81 % (un peu plus bas sur téléphone).
-//   - le bordeaux est tenu jusqu'à `$hold-top` : le hero de News (dont la photo se fond
-//     dans ce bordeaux) et le haut de la page restent exactement à la couleur d'accueil ;
-//   - la descente est douce jusqu'à Musique (`$reach-mid`, `$reach-late`) : le bordeaux
-//     reste riche à travers À propos et Musique ;
-//   - le basculement vers le noir se fait surtout dans Vidéos : le noir est atteint à
-//     `$reach-end` et tenu jusqu'au bas de la page.
-$hold-top: 20%;
-$reach-mid: 63%;
-$reach-late: 81%;
-$reach-end: 91%;
+// sections commencent à peu près à : News 0 %, À propos 33 %, Musique 52 %,
+// Vidéos 68 %, Clips 82 % (un peu plus bas sur téléphone). Chaque couleur (voir
+// _variables.scss) est posée à l'endroit où sa section commence :
+//   - le haut de News a exactement la couleur d'accueil, et la photo de son hero
+//     s'efface dans le fond (masque d'opacité) : elle suit la couleur de la page ;
+//   - le noir est atteint à `$reach-end`, à l'entrée de Clips, et tenu jusqu'au bas de la page.
+//   Si une section change de hauteur, ces pourcentages bougent avec elle : à ajuster.
+$reach-news: 16.5%;
+$reach-about: 33%;
+$reach-music: 52.5%;
+$reach-videos: 67.5%;
+$reach-end: 84%;
 
 .page-flow {
   background: linear-gradient(
     to bottom,
     $color-red-open 0%,
-    $color-red-open $hold-top,
-    $color-page-mid $reach-mid,
-    $color-page-late $reach-late,
+    $color-page-news $reach-news,
+    $color-page-about $reach-about,
+    $color-page-music $reach-music,
+    $color-page-videos $reach-videos,
     $color-page-end $reach-end,
     $color-page-end 100%
   );

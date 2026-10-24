@@ -20,7 +20,7 @@ const PLATFORMS = [
 /**
  * Section "Musique" : un carrousel 3D "coverflow" des pochettes (voir
  * components/ui/CoverflowCarousel), avec dessous les informations du morceau
- * qui est au centre : titre, année, bouton ÉCOUTER et liens vers les
+ * qui est au centre : titre, bouton ÉCOUTER et liens vers les
  * plateformes. Le titre de la section est placé comme celui de "À propos".
  *
  * Le contenu (morceaux, pochettes, liens) est dans data/music.js. La musique ne
@@ -37,43 +37,38 @@ function MusicSection() {
         Musique
       </SectionHeading>
 
-      {/* Cadre qui regroupe la roue et les informations du morceau (voir
-          MusicSection.scss). */}
-      <div className="music__panel">
-        <div className="music__stage">
-          <CoverflowCarousel
-            label="Morceaux"
-            items={musicTracks.map(({ id, title, cover }) => ({ id, label: title, cover }))}
-            onActiveChange={setActiveIndex}
-          />
-        </div>
+      <div className="music__stage">
+        <CoverflowCarousel
+          label="Morceaux"
+          items={musicTracks.map(({ id, title, cover }) => ({ id, label: title, cover }))}
+          onActiveChange={setActiveIndex}
+        />
+      </div>
 
-        {/* Informations du morceau au centre. `key` : à chaque changement de
-            morceau, le bloc est recréé et rejoue son apparition (voir le SCSS). */}
-        <div key={track.id} className="music__info">
-          {track.year && <p className="music__year">{track.year}</p>}
-          <h3 className="music__track-title">{track.title}</h3>
+      {/* Informations du morceau au centre. `key` : à chaque changement de
+          morceau, le bloc est recréé et rejoue son apparition (voir le SCSS). */}
+      <div key={track.id} className="music__info">
+        <h3 className="music__track-title">{track.title}</h3>
 
-          <div className="music__actions">
-            <ConfigLink href={track.listen} className="music__listen">
-              <svg className="music__listen-icon" viewBox="0 0 10 12" aria-hidden="true" focusable="false">
-                <path d="M0 0 L10 6 L0 12 Z" fill="currentColor" />
-              </svg>
-              <span>Écouter</span>
-            </ConfigLink>
+        <div className="music__actions">
+          <ConfigLink href={track.listen} className="music__listen">
+            <svg className="music__listen-icon" viewBox="0 0 10 12" aria-hidden="true" focusable="false">
+              <path d="M0 0 L10 6 L0 12 Z" fill="currentColor" />
+            </svg>
+            <span>Écouter</span>
+          </ConfigLink>
 
-            <ul className="music__platforms" aria-label="Écouter sur">
-              {PLATFORMS.map(({ key, label, icon, size = 1 }) => (
-                <li key={key}>
-                  <ConfigLink href={track.links?.[key]} className="music__platform" aria-label={label} title={label}>
-                    <span className="music__platform-icon" style={{ '--icon': `url(${icon})`, '--size': size }}>
-                      <img src={icon} alt="" />
-                    </span>
-                  </ConfigLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="music__platforms" aria-label="Écouter sur">
+            {PLATFORMS.map(({ key, label, icon, size = 1 }) => (
+              <li key={key}>
+                <ConfigLink href={track.links?.[key]} className="music__platform" aria-label={label} title={label}>
+                  <span className="music__platform-icon" style={{ '--icon': `url(${icon})`, '--size': size }}>
+                    <img src={icon} alt="" />
+                  </span>
+                </ConfigLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -31,10 +31,10 @@ export const homeNav = [
 // `size` = taille relative (1 par défaut), pour qu'une icône large comme
 // YouTube ne paraisse pas plus grande que les autres.
 export const socials = [
-  { label: 'Instagram', href: null, icon: instagramIcon },
-  { label: 'Spotify', href: null, icon: spotifyIcon },
-  { label: 'Apple Music', href: null, icon: appleMusicIcon },
-  { label: 'YouTube', href: null, icon: youtubeIcon, size: 0.8 },
+  { label: 'Instagram', href: 'https://www.instagram.com/mahjo__music/?hl=fr', icon: instagramIcon },
+  { label: 'Spotify', href: 'https://open.spotify.com/intl-fr/artist/74mmy5p9smVtJW08WVs9UQ', icon: spotifyIcon },
+  { label: 'Apple Music', href: 'https://music.apple.com/fr/artist/mahjo/1728676731', icon: appleMusicIcon },
+  { label: 'YouTube', href: 'https://www.youtube.com/@MAHJO__music', icon: youtubeIcon, size: 0.8 },
 ]
 
 // Bouton d'appel à l'action principal, au centre de l'écran.

@@ -9,7 +9,6 @@ import tchimbeCover from '../assets/images/music/tchimbe.jpg'
 // Une entrée par morceau, dans l'ordre de la roue :
 //   - `id`       : identifiant unique (sans espace) ;
 //   - `title`    : le nom du morceau ;
-//   - `year`     : l'année de sortie, ou `null` pour ne rien afficher ;
 //   - `cover`    : la pochette. Pour la renseigner, importer le fichier puis le
 //                  mettre ici :
 //                    import coverWomanKaLead from '../assets/images/music/woman-ka-lead.jpg'
@@ -35,25 +34,22 @@ export const musicTracks = [
   {
     id: 'prelude',
     title: 'Prélude',
-    year: null, // à renseigner (ex. 2026)
     cover: preludeCover,
-    listen: null,
+    listen: 'https://social.tunecore.com/linkShare?linkid=Mnh607vTPlP8f9lH4a2rqA',
     links: { spotify: null, appleMusic: null, youtube: null },
   },
   {
     id: 'l-ombre',
     title: "L'Ombre",
-    year: null, // à renseigner (ex. 2026)
     cover: lOmbreCover,
-    listen: null,
+    listen: 'https://social.tunecore.com/linkShare?linkid=pByLFRsq4vff1NBilCUTYQ',
     links: { spotify: null, appleMusic: null, youtube: null },
   },
   {
     id: 'tchimbe',
     title: 'Tchimbé',
-    year: null, // à renseigner (ex. 2026)
     cover: tchimbeCover,
-    listen: null,
+    listen: 'https://social.tunecore.com/linkShare?linkid=GflnKsWRUbUejr5p-yg3FA',
     links: { spotify: null, appleMusic: null, youtube: null },
   },
 ]

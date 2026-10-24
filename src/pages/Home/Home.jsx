@@ -3,6 +3,7 @@ import NewsSection from '../../components/sections/NewsSection/NewsSection'
 import AboutText from '../../components/sections/AboutText/AboutText'
 import MusicSection from '../../components/sections/MusicSection/MusicSection'
 import VideosSection from '../../components/sections/VideosSection/VideosSection'
+import ClipsSection from '../../components/sections/ClipsSection/ClipsSection'
 import './Home.scss'
 
 // Route "/" : l'unique page du site. Elle enchaîne, de haut en bas :
@@ -13,9 +14,10 @@ import './Home.scss'
 //      depuis le lien NEWS ;
 //   3. la section "À propos" (AboutText), à la suite, depuis le lien ABOUT ;
 //   4. la section "Musique" (MusicSection), depuis le lien MUSIQUE ;
-//   5. la section "Vidéos" (VideosSection), depuis le lien VIDEOS.
+//   5. la section "Vidéos" (VideosSection), depuis le lien VIDEOS ;
+//   6. la section "Clips" (ClipsSection), juste dessous : les clips entiers.
 // Tant que la porte est fermée, la page ne défile pas (voir HeroPinned.scss) :
-// les sections 2 à 5 ne se découvrent qu'après l'ouverture.
+// les sections 2 à 6 ne se découvrent qu'après l'ouverture.
 function Home() {
   return (
     <main id="main-content">
@@ -26,6 +28,7 @@ function Home() {
         <AboutText />
         <MusicSection />
         <VideosSection />
+        <ClipsSection />
       </div>
     </main>
   )

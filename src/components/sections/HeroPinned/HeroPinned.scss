@@ -77,14 +77,61 @@
   }
 }
 
+// Bloc qui porte le zoom : il contient la photo et, s'il y en a une, la vidéo.
 .hero-open__photo-img {
   position: absolute;
   inset: 0;
+  transform-origin: center; // le zoom (scale) grossit depuis le centre de l'image
+}
+
+// Photo et vidéo remplissent le bloc, recadrées, jamais déformées.
+.hero-open__media {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform-origin: center; // le zoom (scale) grossit depuis le centre de l'image
+}
+
+// La vidéo d'accueil, d'un seul tenant, par-dessus les deux moitiés de la porte (et sous
+// le dégradé et le bouton). Elle est invisible tant qu'elle ne joue pas : on voit alors
+// la photo dessous (et non la première image de la vidéo, parfois noire).
+.hero-open__video {
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+
+  &.is-playing {
+    opacity: 1;
+  }
+
+  // Porte ouverte ou qui s'ouvre : elle s'efface d'un coup, et ce sont les deux moitiés
+  // (qui montrent exactement la même image) qui s'écartent à sa place.
+  [data-split='true'] > & {
+    opacity: 0;
+    transition: none;
+  }
+}
+
+// Tant que la vidéo joue d'un seul tenant (et que son fondu d'apparition est terminé), les
+// deux moitiés sont masquées derrière elle : ainsi, même un fin liseré d'anti-crénelage au
+// milieu ne peut pas transparaître. Elles reviennent au clic, à l'instant où la vidéo
+// s'efface (leurs canvas, eux, continuent de recevoir les images).
+.hero-pinned:has(.hero-open__video.is-settled):not([data-split='true']) .hero-open__photo-half {
+  visibility: hidden;
+}
+
+// Copie de la moitié de la vidéo, dans chaque moitié de la porte : invisible tant qu'elle
+// n'a pas reçu d'image, pour laisser voir la photo.
+.hero-open__canvas {
+  opacity: 0;
+
+  &.is-drawn {
+    opacity: 1;
+  }
 }
 
 // Fond de couleur révélé par la porte, qui accueille le contenu de la page
@@ -100,30 +147,31 @@
   background: $color-red-open;
 }
 
-// Bouton central discret : un simple anneau fin, pas de fond plein, pour ne
-// pas rivaliser visuellement avec la photo.
+// Bouton central (style "orbite") : un anneau fin avec un "+", et un halo qui pulse, comme
+// un voyant qui invite à entrer. Pas de fond plein, pour ne pas rivaliser avec l'image. Le
+// bouton lui-même est la zone de 7,5 rem qui contient le tout ; seul l'anneau central
+// (`__core`) est dessiné.
 .hero-open__trigger {
+  --size: 7.5rem;
+  --core: 3.75rem;
+
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: 2;
   transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
+  width: var(--size);
+  height: var(--size);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba($color-white, 0.5);
   border-radius: 50%;
-  font-size: 1.4rem;
-  font-weight: $fw-regular;
   color: $color-white;
-  transition: border-color $transition-base, transform $transition-base, background-color $transition-base;
+  transition: transform $transition-base;
 
-  &:hover,
-  &:focus-visible {
-    border-color: $color-white;
-    background: rgba($color-white, 0.08);
+  @media (max-width: 767px) {
+    --size: 6.5rem;
+    --core: 3.25rem;
   }
 
   &:active {
@@ -133,4 +181,510 @@
   // `disabled` pendant que la séquence est en cours (voir HeroPinned.jsx) :
   // pas de style particulier nécessaire, le curseur "not-allowed" natif du
   // navigateur suffit à indiquer que le bouton est momentanément inactif.
+}
+
+// --- Style "poignée" (idée 3) -------------------------------------------------
+// Une porte à deux battants : deux poignées verticales, une sur chaque battant, de part et
+// d'autre de la fente. La lumière filtre entre elles ; au survol, elles s'écartent d'un
+// souffle et la fente s'élargit (la porte "entrouverte") ; au clic, elles s'écartent tout
+// à fait, avec les battants. Un reflet balaie régulièrement le métal pour attirer l'oeil.
+.hero-open__trigger--poignee {
+  --size: 10rem;
+  --handle-height: 7.5rem;
+  --handle-width: 0.5rem;
+  --slit: 0.9rem; // largeur de la fente entre les poignées, au repos
+
+  @media (max-width: 767px) {
+    --size: 8rem;
+    --handle-height: 6rem;
+    --handle-width: 0.42rem;
+  }
+}
+
+.hero-open__handle {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  height: var(--handle-height);
+  filter: drop-shadow(0 0.35rem 0.6rem rgba(0, 0, 0, 0.55));
+}
+
+// La poignée : une barre ronde, au dégradé de métal brossé, avec deux rosaces de fixation.
+.hero-open__handle-bar {
+  position: relative;
+  width: var(--handle-width);
+  border-radius: var(--handle-width);
+  background: linear-gradient(90deg, #7d7466 0%, $color-white 38%, $color-white-soft 62%, #8d8577 100%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+  // Reflet qui balaie la barre de haut en bas, toutes les 6 secondes.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.95) 50%, transparent 100%) 0 -120% / 100% 40% no-repeat;
+    mix-blend-mode: overlay;
+    animation: hero-handle-glint 6s ease-in-out 1.5s infinite;
+  }
+
+  // Les rosaces de fixation, en haut et en bas.
+  i {
+    position: absolute;
+    left: 50%;
+    width: calc(var(--handle-width) * 1.6);
+    height: calc(var(--handle-width) * 1.6);
+    margin-left: calc(var(--handle-width) * -0.8);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, $color-white 0%, $color-white-soft 45%, #6f6759 100%);
+
+    &:nth-child(1) {
+      top: 9%;
+    }
+
+    &:nth-child(2) {
+      bottom: 9%;
+    }
+  }
+
+  &--left {
+    margin-right: calc(var(--slit) / 2);
+  }
+
+  &--right {
+    margin-left: calc(var(--slit) / 2);
+  }
+}
+
+// La fente de lumière entre les poignées : un trait chaud qui s'estompe vers le haut et le bas.
+.hero-open__handle-light {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 50%;
+  width: var(--slit);
+  margin-left: calc(var(--slit) / -2);
+  background: linear-gradient(to bottom, transparent 0%, rgba(255, 224, 170, 0.85) 50%, transparent 100%);
+  filter: blur(2px);
+  opacity: 0.45;
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+// Survol : les poignées s'écartent d'un souffle, la lumière s'élargit et s'intensifie.
+.hero-open__trigger--poignee:hover,
+.hero-open__trigger--poignee:focus-visible {
+  .hero-open__handle-bar--left {
+    transform: translateX(-0.45rem);
+  }
+
+  .hero-open__handle-bar--right {
+    transform: translateX(0.45rem);
+  }
+
+  .hero-open__handle-light {
+    opacity: 1;
+    transform: scaleX(3.2);
+  }
+}
+
+// Clic (le bouton est alors désactivé, voir HeroPinned.jsx) : elles s'écartent tout à fait.
+.hero-open__trigger--poignee:disabled {
+  .hero-open__handle-bar--left {
+    transform: translateX(-2.2rem);
+  }
+
+  .hero-open__handle-bar--right {
+    transform: translateX(2.2rem);
+  }
+
+  .hero-open__handle-light {
+    opacity: 1;
+    transform: scaleX(8);
+  }
+}
+
+@keyframes hero-handle-glint {
+  0%,
+  55% {
+    background-position: 0 -120%;
+  }
+
+  85%,
+  100% {
+    background-position: 0 220%;
+  }
+}
+
+// --- Style "viseur" (idée 2) --------------------------------------------------
+// Un viseur de caméra, comme celui qui cadre la carte active des vidéos : quatre coins
+// autour d'une croix fine. Il "respire" doucement ; au survol, il se resserre sur la croix
+// (la mise au point se verrouille) et s'éclaire. Le mot "Entrer" est posé dessous.
+.hero-open__trigger--viseur {
+  --size: 9rem;
+  --frame: 5.5rem;
+
+  @media (max-width: 767px) {
+    --size: 8rem;
+    --frame: 4.75rem;
+  }
+}
+
+.hero-open__finder {
+  position: relative;
+  display: block;
+  width: var(--frame);
+  height: var(--frame);
+  animation: hero-finder-breathe 3.6s ease-in-out infinite;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 0.35rem rgba(0, 0, 0, 0.55)); // lisible sur toutes les zones de l'image
+
+  // Les quatre coins.
+  span {
+    position: absolute;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 0 solid rgba($color-white, 0.85);
+    transition: border-color $transition-base, opacity 0.5s ease;
+
+    &:nth-child(1) {
+      top: 0;
+      left: 0;
+      border-top-width: 1px;
+      border-left-width: 1px;
+    }
+
+    &:nth-child(2) {
+      top: 0;
+      right: 0;
+      border-top-width: 1px;
+      border-right-width: 1px;
+    }
+
+    &:nth-child(3) {
+      bottom: 0;
+      left: 0;
+      border-bottom-width: 1px;
+      border-left-width: 1px;
+    }
+
+    &:nth-child(4) {
+      right: 0;
+      bottom: 0;
+      border-right-width: 1px;
+      border-bottom-width: 1px;
+    }
+  }
+
+  // Le cercle complet, très discret, qui n'apparaît qu'au survol (la mise au point faite).
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba($color-white, 0.4);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+
+  // Quatre arcs clairs sur ce cercle : ce sont eux qu'on voit tourner au survol.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid $color-white;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    -webkit-mask: conic-gradient(#000 0 14%, transparent 0 25%, #000 0 39%, transparent 0 50%, #000 0 64%, transparent 0 75%, #000 0 89%, transparent 0);
+    mask: conic-gradient(#000 0 14%, transparent 0 25%, #000 0 39%, transparent 0 50%, #000 0 64%, transparent 0 75%, #000 0 89%, transparent 0);
+  }
+
+  // Survol : les quatre coins s'arrondissent en arcs d'un cercle, et l'ensemble tourne en
+  // se resserrant, comme une spirale, jusqu'à la mise au point.
+  .hero-open__trigger:hover &,
+  .hero-open__trigger:focus-visible & {
+    animation: none;
+    transform: rotate(180deg) scale(0.78);
+
+    &::after,
+    &::before {
+      opacity: 1;
+    }
+
+    span {
+      opacity: 0;
+    }
+  }
+}
+
+// La croix au centre du viseur : deux traits fins.
+.hero-open__finder-cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -0.55rem 0 0 -0.55rem;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: $color-white;
+  }
+
+  &::before {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+  }
+
+  &::after {
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+  }
+
+  .hero-open__trigger:hover &,
+  .hero-open__trigger:focus-visible & {
+    transform: rotate(45deg) scale(1.15);
+  }
+}
+
+// --- Le clic, avec le viseur : verrouillage, flash, puis plongée dans l'image ---------
+// 1. Verrouillage (le bouton est alors désactivé, voir HeroPinned.jsx) : le viseur se
+//    resserre d'un coup sur la croix, avec un petit rebond, et une onde part du centre.
+// 2. Flash : une lueur chaude balaie l'écran, comme un déclencheur d'appareil photo.
+// 3. Plongée : au moment où la porte s'ouvre (`data-split`), le viseur grossit en
+//    s'effaçant, comme si la caméra passait à travers.
+.hero-open__trigger--viseur:disabled {
+  .hero-open__finder {
+    animation: hero-finder-lock 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &::after {
+      opacity: 1;
+      border-color: $color-white;
+    }
+
+    &::before {
+      opacity: 1;
+    }
+
+    span {
+      opacity: 0;
+    }
+  }
+
+  .hero-open__finder-cross {
+    transform: rotate(45deg) scale(1.3);
+  }
+
+  .hero-open__finder-label {
+    opacity: 0;
+    letter-spacing: 1em;
+    transition: opacity 0.25s ease, letter-spacing 0.5s ease;
+  }
+}
+
+[data-split='true'] .hero-open__trigger--viseur:disabled .hero-open__finder {
+  animation: hero-finder-dive 0.6s cubic-bezier(0.5, 0, 0.9, 0.4) both;
+}
+
+// L'onde qui part de la croix au verrouillage.
+.hero-open__finder-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.8rem 0 0 -0.8rem;
+  border: 1px solid $color-white;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+
+  .hero-open__trigger:disabled & {
+    animation: hero-finder-wave 0.6s ease-out 0.1s both;
+  }
+}
+
+// Le flash : un voile chaud sur toute la section, qui monte vite puis retombe.
+.hero-pinned[data-lock='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 244, 226, 0.7), rgba(255, 236, 205, 0.18) 55%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  animation: hero-flash 0.5s ease-out 0.2s both;
+}
+
+// La spirale se resserre d'un coup (elle part de la position du survol, déjà tournée).
+@keyframes hero-finder-lock {
+  0% {
+    transform: rotate(180deg) scale(0.78);
+  }
+
+  30% {
+    transform: rotate(300deg) scale(0.5);
+  }
+
+  55% {
+    transform: rotate(350deg) scale(0.62);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(0.58);
+  }
+}
+
+@keyframes hero-finder-dive {
+  0% {
+    opacity: 1;
+    transform: rotate(360deg) scale(0.58);
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(520deg) scale(3.2);
+  }
+}
+
+@keyframes hero-finder-wave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@keyframes hero-flash {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+// "Entrer", sous le viseur.
+.hero-open__finder-label {
+  position: absolute;
+  top: calc(50% + var(--frame) / 2 + 1.1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em; // compense l'espacement final, pour centrer le mot sur le viseur
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba($color-white, 0.85);
+  text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.6);
+  transition: color $transition-base, letter-spacing $transition-base;
+
+  .hero-open__trigger:hover &,
+  .hero-open__trigger:focus-visible & {
+    color: $color-white;
+    letter-spacing: 0.5em;
+  }
+}
+
+// Avec le style "orbite" : le même mot, posé juste sous l'anneau central.
+.hero-open__finder-label--orbit {
+  top: calc(50% + var(--core) / 2 + 1.25rem);
+}
+
+@keyframes hero-finder-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+// Anneau central et son "+" : il se remplit de crème au survol, le "+" prend alors le bordeaux.
+.hero-open__core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--core);
+  height: var(--core);
+  border: 1px solid rgba($color-white, 0.7);
+  border-radius: 50%;
+  background: rgba($color-black, 0.18);
+  font-size: 1.5rem;
+  font-weight: $fw-regular;
+  line-height: 1;
+  color: $color-white;
+  transition: color $transition-base, background-color $transition-base, border-color $transition-base,
+    transform $transition-base;
+
+  .hero-open__trigger:hover &,
+  .hero-open__trigger:focus-visible & {
+    border-color: $color-white;
+    background: $color-white;
+    color: $color-red-open;
+    transform: rotate(90deg) scale(1.08);
+  }
+}
+
+// Halo : un anneau qui s'élargit en s'effaçant, en boucle, depuis l'anneau central.
+.hero-open__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--core);
+  height: var(--core);
+  margin: calc(var(--core) / -2) 0 0 calc(var(--core) / -2);
+  border: 1px solid rgba($color-white, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: hero-ring-pulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes hero-ring-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-open__pulse,
+  .hero-open__finder,
+  .hero-open__handle-bar::after,
+  .hero-open__finder-ring,
+  .hero-pinned[data-lock='true']::before {
+    animation: none;
+  }
+
+  .hero-open__pulse {
+    display: none;
+  }
 }

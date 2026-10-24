@@ -12,10 +12,12 @@ $color-white-soft: #d8d3c8; // variante atténuée (liens inactifs, notes)
 $color-red-open: #774144; // fond uni révélé derrière la porte du hero (couleur échantillonnée sur le visuel fourni)
 
 // Dégradé de la page (voir pages/Home) : il descend du bordeaux ci-dessus, en haut,
-// jusqu'au noir de la section Vidéos, en bas, en passant par deux tons intermédiaires.
-$color-page-mid: #5d3336; // au début de la section Musique : encore un bordeaux riche
-$color-page-late: #4a2b2d; // à la fin de la section Musique : bordeaux sombre, avant le noir
-$color-page-end: #2b1b1b; // le noir de la section Vidéos, où le dégradé aboutit
+// jusqu'au noir de la section Vidéos, en bas, en passant par un ton par section.
+$color-page-news: #6d3b3f; // vers la fin du hero de News : déjà un peu plus sombre
+$color-page-about: #5e3236; // au début d'À propos
+$color-page-music: #3d2326; // au début de Musique : encore un bordeaux, mais profond
+$color-page-videos: #2a1a1c; // au début de Vidéos : presque brun-noir
+$color-page-end: #170e0e; // le noir du bas de page, sous les vidéos
 
 $color-error-soft: #ffd9d0; // messages d'erreur : assez clair pour rester lisible sur le fond rouge
 

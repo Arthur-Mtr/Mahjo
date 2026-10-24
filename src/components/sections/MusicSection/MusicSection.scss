@@ -2,9 +2,8 @@
 
 // Section "Musique" : à la suite de "À propos" (voir pages/Home) ; elle repose sur le
 // dégradé de la page (pas de fond propre). De haut en bas : le titre (à gauche, comme
-// "À propos"), la roue de
-// pochettes (voir components/ui/CoverflowCarousel), puis les informations du
-// morceau qui est au centre.
+// "À propos"), la roue de pochettes (voir components/ui/CoverflowCarousel), puis les
+// informations du morceau qui est au centre.
 .music {
   display: flex;
   flex-direction: column;
@@ -21,28 +20,6 @@
   min-height: 100vh;
   min-height: 100svh;
   color: $color-white-soft;
-
-  // Cadre qui regroupe la roue et les informations du morceau : un filet fin sur un
-  // fond légèrement plus sombre, aux angles arrondis. Il occupe la place restante de
-  // la section. Téléphone : de bord à bord, avec seulement un filet en haut et en
-  // bas, pour ne pas rétrécir la roue.
-  &__panel {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    margin: 0 $page-gutter;
-    padding: clamp(1rem, 2.5vh, 1.75rem) 0 clamp(1.25rem, 3vh, 2rem);
-    border: 1px solid rgba($color-white, 0.2);
-    border-radius: 0.5rem;
-    background: rgba($color-black, 0.14);
-
-    @media (max-width: 767px) {
-      margin: 0;
-      border-left: 0;
-      border-right: 0;
-      border-radius: 0;
-    }
-  }
 
   // Zone de la roue : prend la place restante et la centre en hauteur.
   &__stage {
@@ -66,13 +43,6 @@
     @media (prefers-reduced-motion: reduce) {
       animation: none;
     }
-  }
-
-  &__year {
-    font-family: $font-body;
-    font-size: 0.75rem;
-    letter-spacing: 0.3em;
-    color: $color-white-soft;
   }
 
   &__track-title {

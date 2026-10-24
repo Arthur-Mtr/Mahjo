@@ -7,8 +7,9 @@
 .videos {
   overflow-x: clip;
   // margin-top / padding-top de 1px : la section recouvre d'un pixel la précédente,
-  // pour qu'aucun filet n'apparaisse entre les deux.
+  // pour qu'aucun filet n'apparaisse entre les deux. Haut : sans titre visible, un peu
+  // d'air au-dessus du carrousel.
   margin-top: -1px;
-  padding: calc(1px + #{$space-md}) 0 calc(#{$space-xl} + #{$space-md});
+  padding: calc(1px + #{$space-lg}) 0 calc(#{$space-xl} + #{$space-md});
   color: $color-white-soft;
 }
