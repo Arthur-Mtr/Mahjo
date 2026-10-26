@@ -17,13 +17,13 @@ import appleMusicIcon from '../assets/images/social/apple-music.png'
 import youtubeIcon from '../assets/images/social/youtube.png'
 
 // Navigation horizontale sous le logo. L'ordre est celui des sections sur la page
-// (voir pages/Home), SHOP à la fin : il n'a pas encore de section.
+// (voir pages/Home), SHOP à la fin.
 export const homeNav = [
   { label: 'NEWS', href: '#news' },
   { label: 'ABOUT', href: '#about' },
   { label: 'MUSIQUE', href: '#music' },
   { label: 'VIDEOS', href: '#videos' },
-  { label: 'SHOP', href: null },
+  { label: 'SHOP', href: '#shop' },
 ]
 
 // Icônes des réseaux sociaux, en haut à droite, dans cet ordre. `href` : voir

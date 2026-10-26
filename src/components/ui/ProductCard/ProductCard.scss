@@ -1,0 +1,127 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Carte d'un produit : voir ProductCard.jsx. L'animation d'apparition au scroll (GSAP)
+// est dans ShopSection.jsx ; ici, seulement l'apparence et le survol.
+.product-card {
+  position: relative;
+  display: block;
+
+  // Cadre de la photo : le filet s'éclaircit au survol, et la photo à l'intérieur
+  // s'agrandit à peine (le cadre, lui, ne bouge pas).
+  &__frame {
+    position: relative;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px rgba($color-white, 0.1);
+    transition: box-shadow $transition-base;
+  }
+
+  &__image > * {
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover &__frame,
+  &:focus-within &__frame {
+    box-shadow: 0 0 0 1px rgba($color-white, 0.45);
+  }
+
+  &:hover &__image > *,
+  &:focus-within &__image > * {
+    transform: scale(1.04);
+  }
+
+  // « Voir » : une petite étiquette qui monte au bas de la photo, au survol.
+  &__more {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    padding: 0.55rem 1.1rem 0.55rem 1.4rem; // plus à gauche : compense l'espacement final des lettres
+    border: 1px solid rgba($color-white, 0.7);
+    border-radius: 2rem;
+    background: rgba($color-black, 0.35);
+    font-family: $font-display;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: $color-white;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0.75rem);
+    transition: opacity $transition-base, transform $transition-base;
+  }
+
+  &:hover &__more,
+  &:focus-within &__more {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  // Nom et prix, sous la photo.
+  &__info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba($color-white, 0.18);
+    transition: border-color $transition-base;
+  }
+
+  &:hover &__info,
+  &:focus-within &__info {
+    border-bottom-color: rgba($color-white, 0.7);
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: $fw-bold;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: $color-white;
+  }
+
+  &__price {
+    font-family: $font-body;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: $color-white-soft;
+  }
+
+  // Version imposante : le nom plus grand.
+  &--featured &__title {
+    font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  }
+
+  &--featured &__price {
+    font-size: 1rem;
+  }
+
+  // Le bouton qui recouvre toute la carte.
+  &__hit {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.5rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 1px solid $color-focus;
+      outline-offset: 6px;
+    }
+  }
+
+  // Sans souris (téléphone) : pas de survol, l'étiquette reste donc discrète.
+  @media (hover: none) {
+    &__more {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__image > *,
+    &__more {
+      transition: none;
+    }
+  }
+}
