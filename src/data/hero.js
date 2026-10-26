@@ -2,22 +2,26 @@ import heroClip from '../assets/videos/hero.mp4'
 import heroClipMobile from '../assets/videos/hero-mobile.mp4'
 
 // Image d'accueil, avant l'ouverture de la porte (voir components/sections/HeroPinned).
-// Un extrait du clip « Woman Ka Lead » joue en boucle, par-dessus la photo
-// `assets/images/hero/home-hero.jpg` : la photo reste affichée pendant le chargement de la
-// vidéo, et sert de repli si la vidéo ne peut pas se lancer (si le visiteur a réduit les
-// animations, la porte est remplacée par le contenu : il n'y a alors ni photo ni vidéo).
+// Un extrait du clip « Tchimbé » joue en boucle, plein écran, sur un fond noir. Deux
+// éléments habillent cet écran :
 //
-//   - `src`       : la vidéo, plein écran (format paysage 16:9) ;
-//   - `srcMobile` : (facultatif) une version plus légère pour les téléphones (moins de
-//                   768 px de large), recadrée en vertical (9:16). Sans elle, `src`
-//                   sert partout.
+//   - `heroVideo` : la vidéo en boucle. Pour la remplacer, placer le nouveau fichier dans
+//     assets/videos/ et changer les imports ci-dessus :
+//       - `src`       : la vidéo (format paysage 16:9) ;
+//       - `srcMobile` : (facultatif) une version plus légère pour les téléphones (moins de
+//                       768 px de large), recadrée en vertical (9:16). Sans elle, `src`
+//                       sert partout.
+//     Conseils pour le fichier : sans piste son (elle est de toute façon coupée), en H.264
+//     (.mp4), quelques secondes dont la fin se raccorde au début (la vidéo tourne en boucle),
+//     environ 1920 × 1080 px et moins de 6 Mo pour l'ordinateur ; 540 × 960 px et moins de 2 Mo
+//     pour le téléphone ;
+//   - `heroPhoto` : une photo plein écran, affichée sous la vidéo (pendant son chargement, ou
+//     si elle ne peut pas se lancer) ou seule. Placer le fichier dans assets/images/hero/,
+//     l'importer, puis le mettre ici.
 //
-// Pour la remplacer : placer le nouveau fichier dans assets/videos/ et changer les
-// imports ci-dessus. Conseils : sans piste son (elle est de toute façon coupée), en H.264
-// (.mp4), 5 à 12 secondes dont la fin se raccorde au début (la vidéo tourne en boucle),
-// environ 1920 × 1080 px et 2 à 4 Mo pour l'ordinateur ; 540 × 960 px et moins de 1 Mo
-// pour le téléphone. Pour retirer la vidéo et ne garder que la photo :
-// `export const heroVideo = null`.
+// Si le visiteur a réduit les animations, la porte est remplacée par le contenu : il n'y a
+// alors ni photo ni vidéo. `null` : rien.
+export const heroPhoto = null
 export const heroVideo = { src: heroClip, srcMobile: heroClipMobile }
 
 // Style du bouton qui ouvre la porte, au centre de l'écran d'accueil :

@@ -65,6 +65,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  background: $color-black; // sans photo ni vidéo, la porte fermée reste noire (et non le fond révélé dessous)
   pointer-events: none; // purement décoratif, ne doit jamais intercepter de clic
   will-change: transform; // prévient le navigateur qu'un transform va s'animer ici
 

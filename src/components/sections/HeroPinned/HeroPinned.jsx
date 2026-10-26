@@ -6,8 +6,7 @@ import HomeContent from '../HomeContent/HomeContent'
 import { REVEAL_ITEM_SELECTOR, useHeroOpenSequence } from '../../../hooks/useHeroOpenSequence'
 import { SPLIT_EVENT, useHeroVideo } from '../../../hooks/useHeroVideo'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
-import { heroButton, heroVideo } from '../../../data/hero'
-import heroPhoto from '../../../assets/images/hero/home-hero.jpg'
+import { heroButton, heroPhoto, heroVideo } from '../../../data/hero'
 import './HeroPinned.scss'
 
 // Délai entre le clic et l'ouverture de la porte, avec le bouton "viseur" : le temps du
@@ -183,13 +182,13 @@ function HeroPinned() {
           recopie sa moitié de la vidéo (voir useHeroVideo). */}
       <div ref={leftHalfRef} className="hero-open__photo-half hero-open__photo-half--left">
         <div ref={leftImgRef} className="hero-open__photo-img">
-          <img className="hero-open__media" src={heroPhoto} alt="" />
+          {heroPhoto && <img className="hero-open__media" src={heroPhoto} alt="" />}
           {heroVideo && <canvas ref={leftCanvasRef} className="hero-open__media hero-open__canvas" aria-hidden="true" />}
         </div>
       </div>
       <div ref={rightHalfRef} className="hero-open__photo-half hero-open__photo-half--right">
         <div ref={rightImgRef} className="hero-open__photo-img">
-          <img className="hero-open__media" src={heroPhoto} alt="" />
+          {heroPhoto && <img className="hero-open__media" src={heroPhoto} alt="" />}
           {heroVideo && <canvas ref={rightCanvasRef} className="hero-open__media hero-open__canvas" aria-hidden="true" />}
         </div>
       </div>
