@@ -10,7 +10,7 @@ import { shopCollections } from '../../../data/shop'
 import './ShopSection.scss'
 
 /**
- * Section "Shop", la dernière de la page unique du site (le lien SHOP du menu y mène,
+ * Section "Shop", qui suit la section "Vidéos" sur la page unique du site (le lien SHOP du menu y mène,
  * d'où son `id="shop"`). La collection est rangée en catégories, dans l'ordre de
  * data/shop.js : deux produits côte à côte (« Basiques », « Édition limitée »), puis un
  * produit mis en avant en grand (« Premium »).
@@ -115,32 +115,35 @@ function ShopSection() {
     <section ref={rootRef} id="shop" className="shop" aria-labelledby="shop-title">
       <SectionHeading id="shop-title">Shop</SectionHeading>
 
-      {shopCollections.map((collection, index) => {
-        const label = `${categoryNumber(index)} — ${collection.title}`
-        const featured = collection.layout === 'feature'
+      {/* Toutes les catégories reposent sur un fond bordeaux discret, un peu plus chaud que le noir de la page. */}
+      <div className="shop__panel">
+        {shopCollections.map((collection, index) => {
+          const label = `${categoryNumber(index)} — ${collection.title}`
+          const featured = collection.layout === 'feature'
 
-        return (
-          <div key={collection.id} className="shop__category">
-            <div className="shop__category-head">
-              <h3 className="shop__category-title">
-                <span className="shop__category-number">{categoryNumber(index)}</span>
-                <span aria-hidden="true">—</span>
-                <span className="sr-only">,</span>
-                <span>{collection.title}</span>
-              </h3>
-              <span className="shop__category-rule" aria-hidden="true" />
+          return (
+            <div key={collection.id} className="shop__category">
+              <div className="shop__category-head">
+                <h3 className="shop__category-title">
+                  <span className="shop__category-number">{categoryNumber(index)}</span>
+                  <span aria-hidden="true">—</span>
+                  <span className="sr-only">,</span>
+                  <span>{collection.title}</span>
+                </h3>
+                <span className="shop__category-rule" aria-hidden="true" />
+              </div>
+
+              <ul className={featured ? 'shop__grid shop__grid--feature' : 'shop__grid'}>
+                {collection.products.map((product) => (
+                  <li key={product.id} className="shop__item">
+                    <ProductCard product={product} featured={featured} onOpen={(item) => handleOpen(item, label)} />
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className={featured ? 'shop__grid shop__grid--feature' : 'shop__grid'}>
-              {collection.products.map((product) => (
-                <li key={product.id} className="shop__item">
-                  <ProductCard product={product} featured={featured} onOpen={(item) => handleOpen(item, label)} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      })}
+          )
+        })}
+      </div>
 
       {opened && <ProductPanel product={opened.product} categoryLabel={opened.categoryLabel} onClose={handleClose} />}
     </section>

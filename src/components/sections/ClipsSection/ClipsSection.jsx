@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import FrameMarks from '../../ui/FrameMarks/FrameMarks'
+import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { clips } from '../../../data/clips'
 import './ClipsSection.scss'
 
@@ -23,21 +24,50 @@ const handleError = (event) => {
  * dans le lecteur, et le lance.
  *
  * Au chargement de la page, le lecteur n'est qu'une image avec un bouton lecture : YouTube
- * ne charge son lecteur (version "sans cookies") qu'au clic, sur le lecteur ou sur une
- * carte. Le contenu (clips, titres) est dans data/clips.js.
+ * ne charge son lecteur (version "sans cookies") que quand on en a besoin. Le premier clip
+ * se lance tout seul, et **muet**, dès que le défilement arrive sur le lecteur : le visiteur
+ * active le son lui-même, avec le réglage du lecteur YouTube. Un clic sur le bouton lecture
+ * ou sur une carte le lance aussi, avec le son cette fois (c'est le visiteur qui le demande).
+ * Si le visiteur a réduit les animations, rien ne se lance tout seul. Le contenu (clips,
+ * titres) est dans data/clips.js.
  */
 function ClipsSection() {
+  const playerRef = useRef(null)
+  const prefersReducedMotion = usePrefersReducedMotion()
   const [selected, setSelected] = useState(0)
   // Le lecteur YouTube n'est monté qu'une fois qu'on a demandé la lecture.
   const [playing, setPlaying] = useState(false)
+  // Lancé tout seul par le défilement : muet. Lancé par un clic : avec le son.
+  const [muted, setMuted] = useState(false)
   const clip = clips[selected]
 
-  const choose = (index) => {
+  // Lecture automatique, muette : dès que la moitié du lecteur est à l'écran.
+  useEffect(() => {
+    const player = playerRef.current
+    if (!player || playing || prefersReducedMotion) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setMuted(true)
+        setPlaying(true)
+      },
+      { threshold: 0.5 },
+    )
+    observer.observe(player)
+    return () => observer.disconnect()
+  }, [playing, prefersReducedMotion])
+
+  // Un clic du visiteur (carte ou bouton lecture) : le clip se lance, avec le son.
+  const play = (index = selected) => {
     setSelected(index)
+    setMuted(false)
     setPlaying(true)
   }
 
-  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(clip.youtubeId)}?autoplay=1&playsinline=1&rel=0&modestbranding=1`
+  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(clip.youtubeId)}?autoplay=1${
+    muted ? '&mute=1' : ''
+  }&playsinline=1&rel=0&modestbranding=1`
 
   return (
     <section id="clips" className="clips" aria-labelledby="clips-title">
@@ -45,7 +75,7 @@ function ClipsSection() {
         Clips
       </h2>
 
-      <div className="clips__player" style={{ '--ratio': clip.ratio ?? 16 / 9 }}>
+      <div ref={playerRef} className="clips__player" style={{ '--ratio': clip.ratio ?? 16 / 9 }}>
         <div className="clips__frame">
           {playing ? (
             // `key` : changer de clip recrée le lecteur, qui charge alors le nouveau.
@@ -62,7 +92,7 @@ function ClipsSection() {
               type="button"
               className="clips__facade"
               aria-label={`Lire le clip : ${clip.title}`}
-              onClick={() => setPlaying(true)}
+              onClick={() => play()}
             >
               <img
                 key={clip.id}
@@ -95,7 +125,7 @@ function ClipsSection() {
                 type="button"
                 className={index === selected ? 'clips__card is-selected' : 'clips__card'}
                 aria-current={index === selected ? 'true' : undefined}
-                onClick={() => choose(index)}
+                onClick={() => play(index)}
               >
                 <span className="clips__thumb">
                   <img src={thumbnail(item, 'mqdefault')} alt="" loading="lazy" draggable={false} />

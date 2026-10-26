@@ -34,7 +34,7 @@ export const aboutColumns = [
   ],
   [
     [
-      "Actrice, réalisatrice et mannequin (connue à l'écran sous le nom de Joanna Sangua), elle prolonge naturellement ses morceaux par l'image et la mise en scène. Ses clips ne les illustrent pas : ils en déplacent le sens, à travers des univers narratifs et cinématographiques. Deux ont été sélectionnés à Clap de Paname en 2024 et 2025.",
+      "Actrice, réalisatrice et mannequin (connue à l'écran sous le nom de Joanna Sangua), elle prolonge naturellement ses morceaux par l'image et la mise en scène. Ses clips ne les illustrent pas : ils en déplacent le sens, à travers des univers narratifs et cinématographiques. Deux ont été sélectionnés à Clap de Paname en 2024 et 2025. Le dernier a été réalisé par MAHJO en collaboration avec le cinéaste Chris Nahon.",
     ],
     [
       'En 2026, MAHJO place son projet musical au premier plan et ouvre un nouveau cycle avec ',

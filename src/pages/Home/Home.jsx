@@ -16,8 +16,8 @@ import './Home.scss'
 //   3. la section "À propos" (AboutText), à la suite, depuis le lien ABOUT ;
 //   4. la section "Musique" (MusicSection), depuis le lien MUSIQUE ;
 //   5. la section "Vidéos" (VideosSection), depuis le lien VIDEOS ;
-//   6. la section "Clips" (ClipsSection), juste dessous : les clips entiers ;
-//   7. la section "Shop" (ShopSection), la dernière, depuis le lien SHOP.
+//   6. la section "Shop" (ShopSection), depuis le lien SHOP ;
+//   7. la section "Clips" (ClipsSection), la dernière : les clips entiers.
 // Tant que la porte est fermée, la page ne défile pas (voir HeroPinned.scss) :
 // les sections 2 à 7 ne se découvrent qu'après l'ouverture.
 function Home() {
@@ -30,8 +30,8 @@ function Home() {
         <AboutText />
         <MusicSection />
         <VideosSection />
-        <ClipsSection />
         <ShopSection />
+        <ClipsSection />
       </div>
     </main>
   )

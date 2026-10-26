@@ -7,11 +7,22 @@
   // qu'aucun filet n'apparaisse entre les deux.
   margin-top: -1px;
   padding: calc(1px + #{$space-md}) 0 $space-xl;
-  // Au moins un écran de haut : en dernière section de la page, elle peut ainsi
+  // Au moins un écran de haut : elle peut ainsi
   // remonter jusqu'en haut de l'écran quand on clique sur SHOP dans le menu.
   min-height: 100vh;
   min-height: 100svh;
   color: $color-white-soft;
+
+  // Le fond qui entoure toutes les catégories : un bordeaux très discret, à peine plus chaud
+  // que le noir de la page, avec un filet fin. Angles droits, comme le lecteur des clips.
+  &__panel {
+    width: calc(100% - 2 * clamp(1rem, 3vw, 3rem));
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: $space-lg clamp(1.25rem, 3vw, 3rem) $space-xl;
+    background: linear-gradient(to bottom, rgba($color-red-open, 0.26), rgba($color-red-open, 0.12));
+    box-shadow: 0 0 0 1px rgba($color-white, 0.07);
+  }
 
   // Une catégorie : son en-tête, puis ses produits. Centrée et limitée en largeur : les
   // photos restent assez grandes pour être belles, sans prendre toute la hauteur de l'écran.
@@ -19,12 +30,11 @@
   &__category {
     --category-width: 52rem;
 
-    width: min(100%, var(--category-width) + 2 * $page-gutter);
+    width: min(100%, var(--category-width));
     margin: $space-lg auto 0;
-    padding: 0 $page-gutter;
 
-    &:first-of-type {
-      margin-top: $space-md;
+    &:first-child {
+      margin-top: 0;
     }
 
     &:has(.shop__grid--feature) {

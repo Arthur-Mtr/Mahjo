@@ -16,13 +16,12 @@
   padding: calc(1px + #{$space-md}) var(--gutter) calc(#{$space-xl} + #{$space-md});
   color: $color-white-soft;
 
-  // Lecteur : cadre au format du clip, entouré des marques de coin du viseur.
+  // Lecteur : cadre au format du clip, aux angles droits, entouré des marques de coin du viseur.
   &__player {
     position: relative;
     width: min(var(--player-width), calc(88svh * var(--ratio, 1.7778)));
     margin: 0 auto;
     aspect-ratio: var(--ratio, 1.7778);
-    border-radius: 0.35rem;
     background: $color-black;
     // Un filet clair très fin, l'ombre, et une lueur bordeaux qui déborde du cadre.
     box-shadow:
@@ -35,7 +34,6 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: inherit;
   }
 
   // Vignette et lecteur remplissent le cadre.
@@ -183,7 +181,6 @@
     display: block;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 0.3rem;
     background: rgba($color-black, 0.25);
     opacity: 0.7;
     transition: opacity $transition-base;

@@ -80,7 +80,7 @@
   &__intro {
     max-width: 34rem;
     margin-top: $space-md;
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
     line-height: 1.7;
     text-wrap: balance; // évite de couper le titre WOMAN KA LEAD en fin de ligne
     color: $color-white-soft;
