@@ -31,7 +31,8 @@ function ProductPanel({ product, categoryLabel, onClose }) {
 
   const [size, setSize] = useState(null)
   const [image] = product.images
-  const sizes = product.options.find((option) => option.name === 'Taille')
+  // Le choix de la taille : l'option « Taille » (ou « Size », selon la langue de la boutique Shopify).
+  const sizes = product.options.find((option) => ['taille', 'size'].includes(option.name.toLowerCase()))
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -87,12 +88,12 @@ function ProductPanel({ product, categoryLabel, onClose }) {
               {product.title}
             </h3>
             <p className="product-panel__price">{productPrice(product)}</p>
-            <p className="product-panel__description">{product.description}</p>
+            {product.description && <p className="product-panel__description">{product.description}</p>}
 
             {sizes && (
               <fieldset className="product-panel__sizes">
-                <legend className="product-panel__label">{sizes.name}</legend>
-                <div className="product-panel__size-list" role="radiogroup" aria-label={sizes.name}>
+                <legend className="product-panel__label">Taille</legend>
+                <div className="product-panel__size-list" role="radiogroup" aria-label="Taille">
                   {sizes.values.map((value) => (
                     <button
                       key={value}

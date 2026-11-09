@@ -79,7 +79,7 @@ export const newsItems = [
       // `unavailable` s'affiche dessous.
       listen: {
         label: "LIEN D'ÉCOUTE PRIVÉ",
-        href: null,
+        href: 'https://bfan.link/woman-ka-lead', // la page de pré-sauvegarde de WOMAN KA LEAD
         unavailable: 'Lien indisponible pour le moment',
       },
     },

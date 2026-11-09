@@ -22,7 +22,6 @@ export const homeNav = [
   { label: 'NEWS', href: '#news' },
   { label: 'ABOUT', href: '#about' },
   { label: 'MUSIQUE', href: '#music' },
-  { label: 'VIDEOS', href: '#videos' },
   { label: 'SHOP', href: '#shop' },
 ]
 
@@ -45,7 +44,7 @@ export const stream = {
   eyebrow: 'Nouveau titre',
   title: 'WOMAN KA LEAD',
   label: 'STREAM',
-  href: null, // ex. lien Spotify / Apple Music / page de smart-link
+  href: 'https://bfan.link/woman-ka-lead', // la page de pré-sauvegarde de WOMAN KA LEAD
 }
 
 // Zone d'inscription à la newsletter, en bas de l'écran.

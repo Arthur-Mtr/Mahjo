@@ -1,24 +1,24 @@
 @use '../../styles/abstracts/variables' as *;
 
-// Fond commun des sections (News, À propos, Musique, Vidéos, Shop, Clips) : un dégradé
+// Fond commun des sections (News, À propos, Musique, Shop, Clips) : un dégradé
 // continu, de haut en bas de la page, du bordeaux d'accueil au noir de la fin de page. Les
 // sections n'ont pas de fond propre : elles reposent dessus, ce qui donne une
 // progression de couleur au fil du défilement : chaque section est visiblement plus
 // sombre que la précédente.
 //
 // Les pourcentages sont ceux de la hauteur de cet ensemble. Sur ordinateur, les
-// sections commencent à peu près à : News 0 %, À propos 24 %, Musique 38 %,
-// Vidéos 49 %, Shop 60 %, Clips 84 % (un peu plus bas sur téléphone). Chaque couleur (voir
+// sections commencent à peu près à : News 0 %, À propos 26 %, Musique 42 %,
+// Shop 54 %, Clips 82 % (un peu plus bas sur téléphone). Chaque couleur (voir
 // _variables.scss) est posée à l'endroit où sa section commence :
 //   - le haut de News a exactement la couleur d'accueil, et la photo de son hero
 //     s'efface dans le fond (masque d'opacité) : elle suit la couleur de la page ;
-//   - le noir est atteint à `$reach-end`, au début de Shop, et tenu jusqu'au bas de la page.
+//   - le noir est atteint à `$reach-end`, un peu après le début de Shop, et tenu jusqu'au bas de la page.
 //   Si une section change de hauteur, ces pourcentages bougent avec elle : à ajuster.
-$reach-news: 12.5%;
-$reach-about: 25%;
-$reach-music: 40%;
-$reach-videos: 51.5%;
-$reach-end: 64%;
+$reach-news: 14%;
+$reach-about: 28%;
+$reach-music: 44%;
+$reach-shop: 54%;
+$reach-end: 65%;
 
 .page-flow {
   background: linear-gradient(
@@ -27,7 +27,7 @@ $reach-end: 64%;
     $color-page-news $reach-news,
     $color-page-about $reach-about,
     $color-page-music $reach-music,
-    $color-page-videos $reach-videos,
+    $color-page-shop $reach-shop,
     $color-page-end $reach-end,
     $color-page-end 100%
   );

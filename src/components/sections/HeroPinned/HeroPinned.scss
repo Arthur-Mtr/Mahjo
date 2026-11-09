@@ -319,9 +319,9 @@
 }
 
 // --- Style "viseur" (idée 2) --------------------------------------------------
-// Un viseur de caméra, comme celui qui cadre la carte active des vidéos : quatre coins
+// Un viseur de caméra : quatre coins
 // autour d'une croix fine. Il "respire" doucement ; au survol, il se resserre sur la croix
-// (la mise au point se verrouille) et s'éclaire. Le mot "Entrer" est posé dessous.
+// (la mise au point se verrouille) et s'éclaire. Le mot "MAHJO" est posé dessous.
 .hero-open__trigger--viseur {
   --size: 9rem;
   --frame: 5.5rem;
@@ -583,7 +583,7 @@
   }
 }
 
-// "Entrer", sous le viseur.
+// "MAHJO", sous le viseur.
 .hero-open__finder-label {
   position: absolute;
   top: calc(50% + var(--frame) / 2 + 1.1rem);
@@ -622,7 +622,8 @@
   }
 }
 
-// Anneau central et son "+" : il se remplit de crème au survol, le "+" prend alors le bordeaux.
+// Anneau central et son coquillage : il se remplit de crème au survol, le coquillage prend
+// alors le bordeaux.
 .hero-open__core {
   position: relative;
   display: flex;
@@ -633,9 +634,6 @@
   border: 1px solid rgba($color-white, 0.7);
   border-radius: 50%;
   background: rgba($color-black, 0.18);
-  font-size: 1.5rem;
-  font-weight: $fw-regular;
-  line-height: 1;
   color: $color-white;
   transition: color $transition-base, background-color $transition-base, border-color $transition-base,
     transform $transition-base;
@@ -645,8 +643,18 @@
     border-color: $color-white;
     background: $color-white;
     color: $color-red-open;
-    transform: rotate(90deg) scale(1.08);
+    transform: scale(1.08);
   }
+}
+
+// Le coquillage : l'image (des traits sur fond transparent) sert de gabarit, rempli de la
+// couleur du texte (même technique que les icônes des réseaux sociaux).
+.hero-open__icon {
+  width: 62%;
+  height: 62%;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 // Halo : un anneau qui s'élargit en s'effaçant, en boucle, depuis l'anneau central.

@@ -12,7 +12,7 @@
 //   - `title`       : le titre du clip, affiché sous le lecteur et sous sa carte ;
 //   - `ratio`       : (facultatif) le format du clip, largeur / hauteur (`16 / 9` par défaut) ;
 //   - `poster`      : (facultatif) une image à la place de la vignette YouTube (importer le
-//                     fichier depuis assets/, comme pour data/videos.js) ;
+//                     fichier depuis assets/, comme pour data/music.js) ;
 //   - `placeholder` : le texte du cadre neutre.
 export const clips = [
   {

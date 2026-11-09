@@ -26,9 +26,9 @@ export const heroVideo = { src: heroClip, srcMobile: heroClipMobile }
 
 // Style du bouton qui ouvre la porte, au centre de l'écran d'accueil :
 //   - 'orbite' (idée 1) : un anneau avec un « + » et un halo qui pulse, avec
-//                         « Entrer » dessous ;
+//                         « MAHJO » dessous ;
 //   - 'viseur' (idée 2) : un viseur de caméra (quatre coins autour d'une croix), avec
-//                         « Entrer » dessous. Au survol, il s'arrondit et tourne en spirale
+//                         « MAHJO » dessous. Au survol, il s'arrondit et tourne en spirale
 //                         en se resserrant ; au clic, il se verrouille, un flash balaie
 //                         l'écran, puis le viseur plonge dans l'image pendant que la porte
 //                         s'ouvre ;

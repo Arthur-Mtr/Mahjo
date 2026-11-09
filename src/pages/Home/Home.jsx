@@ -2,7 +2,6 @@ import HeroPinned from '../../components/sections/HeroPinned/HeroPinned'
 import NewsSection from '../../components/sections/NewsSection/NewsSection'
 import AboutText from '../../components/sections/AboutText/AboutText'
 import MusicSection from '../../components/sections/MusicSection/MusicSection'
-import VideosSection from '../../components/sections/VideosSection/VideosSection'
 import ClipsSection from '../../components/sections/ClipsSection/ClipsSection'
 import ShopSection from '../../components/sections/ShopSection/ShopSection'
 import './Home.scss'
@@ -15,11 +14,10 @@ import './Home.scss'
 //      depuis le lien NEWS ;
 //   3. la section "À propos" (AboutText), à la suite, depuis le lien ABOUT ;
 //   4. la section "Musique" (MusicSection), depuis le lien MUSIQUE ;
-//   5. la section "Vidéos" (VideosSection), depuis le lien VIDEOS ;
-//   6. la section "Shop" (ShopSection), depuis le lien SHOP ;
-//   7. la section "Clips" (ClipsSection), la dernière : les clips entiers.
+//   5. la section "Shop" (ShopSection), depuis le lien SHOP ;
+//   6. la section "Clips" (ClipsSection), la dernière : les clips entiers.
 // Tant que la porte est fermée, la page ne défile pas (voir HeroPinned.scss) :
-// les sections 2 à 7 ne se découvrent qu'après l'ouverture.
+// les sections 2 à 6 ne se découvrent qu'après l'ouverture.
 function Home() {
   return (
     <main id="main-content">
@@ -29,7 +27,6 @@ function Home() {
         <NewsSection />
         <AboutText />
         <MusicSection />
-        <VideosSection />
         <ShopSection />
         <ClipsSection />
       </div>

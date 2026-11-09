@@ -1,7 +1,7 @@
 import './SectionHeading.scss'
 
 /**
- * Titre d'une section de la page (À propos, Musique, Vidéos, News) : le titre, et un
+ * Titre d'une section de la page (À propos, Musique, Shop, News) : le titre, et un
  * filet fin qui part de lui et file jusqu'au bord de la marge. Le filet est
  * décoratif : seul le titre est lu par les lecteurs d'écran.
  *

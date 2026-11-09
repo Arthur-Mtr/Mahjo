@@ -6,11 +6,11 @@ import ProductPanel from '../../ui/ProductPanel/ProductPanel'
 import SectionHeading from '../../ui/SectionHeading/SectionHeading'
 import { ScrollTrigger } from '../../../lib/scrollTrigger'
 import { categoryNumber } from '../../../lib/shop'
-import { shopCollections } from '../../../data/shop'
+import { useShopCollections } from '../../../hooks/useShopCollections'
 import './ShopSection.scss'
 
 /**
- * Section "Shop", qui suit la section "Vidéos" sur la page unique du site (le lien SHOP du menu y mène,
+ * Section "Shop", qui suit la section "Musique" sur la page unique du site (le lien SHOP du menu y mène,
  * d'où son `id="shop"`). La collection est rangée en catégories, dans l'ordre de
  * data/shop.js : deux produits côte à côte (« Basiques », « Édition limitée »), puis un
  * produit mis en avant en grand (« Premium »).
@@ -18,7 +18,8 @@ import './ShopSection.scss'
  * Un clic sur un produit ouvre un panneau de détails par-dessus la page (voir
  * ui/ProductPanel) : on ne quitte jamais la section. Pour l'instant, il n'y a ni
  * panier ni paiement : seulement le visuel et les interactions. Les produits viennent
- * de data/shop.js, dont la forme est celle de l'API Shopify.
+ * de Shopify (voir hooks/useShopCollections.js) ; tant qu'ils ne sont pas arrivés, ou si Shopify ne
+ * répond pas, ce sont les produits d'exemple de data/shop.js, de même forme.
  *
  * Au scroll (GSAP + ScrollTrigger, sur le scroll fluide de hooks/useLenis.js) : le titre
  * de chaque catégorie apparaît et son filet se dessine, puis les photos se dévoilent
@@ -28,6 +29,8 @@ import './ShopSection.scss'
  */
 function ShopSection() {
   const rootRef = useRef(null)
+  // Les catégories : les produits d'exemple, puis ceux de Shopify dès qu'ils arrivent.
+  const { collections, ready } = useShopCollections()
   // Le produit dont le panneau est ouvert (avec sa catégorie), ou null.
   const [opened, setOpened] = useState(null)
   // L'élément qui avait le focus à l'ouverture, pour le lui rendre à la fermeture.
@@ -108,16 +111,23 @@ function ShopSection() {
       })
     })
 
-    return () => mm.revert()
-  }, [])
+    // Les produits ont changé (ceux de Shopify remplacent ceux d'exemple) : la hauteur de la
+    // section aussi, donc les positions de départ des animations sont recalculées.
+    const refresh = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+
+    return () => {
+      window.cancelAnimationFrame(refresh)
+      mm.revert()
+    }
+  }, [collections])
 
   return (
     <section ref={rootRef} id="shop" className="shop" aria-labelledby="shop-title">
       <SectionHeading id="shop-title">Shop</SectionHeading>
 
       {/* Toutes les catégories reposent sur un fond bordeaux discret, un peu plus chaud que le noir de la page. */}
-      <div className="shop__panel">
-        {shopCollections.map((collection, index) => {
+      <div className={ready ? 'shop__panel' : 'shop__panel is-loading'}>
+        {collections.map((collection, index) => {
           const label = `${categoryNumber(index)} — ${collection.title}`
           const featured = collection.layout === 'feature'
 

@@ -76,33 +76,6 @@ export const COVERFLOW_GEOMETRY = {
   stepPixels: (width) => Math.max(1, GEOMETRY.radius * width * Math.sin(GEOMETRY.stepDeg * TO_RAD)),
 }
 
-// Géométrie "à plat" : les éléments sont alignés sur une ligne, sans perspective ni
-// rotation. Celui du centre est le plus grand ; les voisins rapetissent, s'estompent
-// et s'écartent d'un peu plus que leur largeur (voir ui/VideoCarousel).
-const FLAT = {
-  spacing: 1.06, // distance entre deux voisins, en largeurs d'élément
-  scaleLoss: 0.2, // taille perdue par cran d'écart
-  minScale: 0.62, // taille minimale
-  fadeSteps: 2.2, // nombre de crans au-delà duquel un élément est invisible
-}
-
-export const FLAT_GEOMETRY = {
-  poseFor(d, width, count) {
-    const absolute = Math.abs(d)
-    // Même règle que la roue 3D : avec peu d'éléments, le fondu s'achève avant que
-    // l'enroulement ne fasse passer un élément d'un côté à l'autre.
-    const fadeLimit = Math.min(FLAT.fadeSteps, count / 2)
-
-    return {
-      x: d * FLAT.spacing * width,
-      scale: Math.max(FLAT.minScale, 1 - FLAT.scaleLoss * Math.min(absolute, 2)),
-      opacity: Math.max(0, 1 - (absolute / fadeLimit) ** 2),
-      zIndex: Math.round(1000 - absolute * 100),
-    }
-  },
-  stepPixels: (width) => Math.max(1, FLAT.spacing * width),
-}
-
 /**
  * Fait tourner une roue de pochettes (coverflow 3D) : voir la géométrie
  * ci-dessus. Le hook s'occupe du mouvement ; le style (perspective, taille des
@@ -126,7 +99,7 @@ export const FLAT_GEOMETRY = {
  *                       Les gestes sont captés sur son parent (la fenêtre).
  * @param count          Nombre de pochettes.
  * @param geometry       La géométrie (pose des éléments et pas de glissement) :
- *                       COVERFLOW_GEOMETRY (roue 3D, par défaut) ou FLAT_GEOMETRY (ligne à plat).
+ *                       COVERFLOW_GEOMETRY (roue 3D, par défaut).
  * @param reducedMotion  `true` si l'utilisateur préfère un mouvement réduit :
  *                       les commandes sautent directement, sans animation (le
  *                       glissement, lui, suit le geste).

@@ -7,6 +7,7 @@ import { REVEAL_ITEM_SELECTOR, useHeroOpenSequence } from '../../../hooks/useHer
 import { SPLIT_EVENT, useHeroVideo } from '../../../hooks/useHeroVideo'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { heroButton, heroPhoto, heroVideo } from '../../../data/hero'
+import shellIcon from '../../../assets/images/brand/coquillage.png'
 import './HeroPinned.scss'
 
 // Délai entre le clic et l'ouverture de la porte, avec le bouton "viseur" : le temps du
@@ -239,19 +240,19 @@ function HeroPinned() {
               <b className="hero-open__finder-ring" />
             </span>
             <span className="hero-open__finder-label" aria-hidden="true">
-              Entrer
+              MAHJO
             </span>
           </>
         ) : (
           <>
-            {/* Un halo qui pulse, et au centre le "+" dans son anneau. */}
+            {/* Un halo qui pulse, et au centre le coquillage dans son anneau. */}
             <span className="hero-open__pulse" aria-hidden="true" />
             <span className="hero-open__core" aria-hidden="true">
-              +
+              <span className="hero-open__icon" style={{ '--icon': `url(${shellIcon})` }} />
             </span>
-            {/* « Entrer », sous l'anneau : le même mot, au même style, que sous le viseur. */}
+            {/* « MAHJO », sous l'anneau : le même mot, au même style, que sous le viseur. */}
             <span className="hero-open__finder-label hero-open__finder-label--orbit" aria-hidden="true">
-              Entrer
+              MAHJO
             </span>
           </>
         )}
