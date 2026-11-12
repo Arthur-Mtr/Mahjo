@@ -1,0 +1,42 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Pied de page : voir SiteFooter.jsx. Une seule ligne de petits libellés,
+// très atténués, séparée du contenu par un filet fin. Pas de fond propre : il
+// repose sur le noir du bas de page.
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs $space-md;
+  margin: 0 $page-gutter;
+  padding: $space-md 0;
+  border-top: 1px solid rgba($color-white, 0.12);
+  font-family: $font-body;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba($color-white, 0.45);
+
+  // Contact et mentions légales, côte à côte (l'un sous l'autre si la place manque).
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-xs $space-md;
+  }
+
+  // L'adresse e-mail reste en minuscules : en capitales, elle se lirait mal.
+  &__email {
+    text-transform: none;
+    letter-spacing: 0.08em;
+  }
+
+  &__link {
+    color: inherit;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+}

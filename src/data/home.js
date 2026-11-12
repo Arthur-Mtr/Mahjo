@@ -15,14 +15,16 @@ import instagramIcon from '../assets/images/social/instagram.png'
 import spotifyIcon from '../assets/images/social/spotify.png'
 import appleMusicIcon from '../assets/images/social/apple-music.png'
 import youtubeIcon from '../assets/images/social/youtube.png'
+import { shopEnabled } from './shop'
 
 // Navigation horizontale sous le logo. L'ordre est celui des sections sur la page
-// (voir pages/Home), SHOP à la fin.
+// (voir pages/Home), SHOP à la fin. Le lien SHOP n'apparaît que si le Shop est
+// activé (`shopEnabled`, dans data/shop.js).
 export const homeNav = [
   { label: 'NEWS', href: '#news' },
   { label: 'ABOUT', href: '#about' },
   { label: 'MUSIQUE', href: '#music' },
-  { label: 'SHOP', href: '#shop' },
+  ...(shopEnabled ? [{ label: 'SHOP', href: '#shop' }] : []),
 ]
 
 // Icônes des réseaux sociaux, en haut à droite, dans cet ordre. `href` : voir

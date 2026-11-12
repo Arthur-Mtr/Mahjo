@@ -14,21 +14,29 @@
 //     s'efface dans le fond (masque d'opacité) : elle suit la couleur de la page ;
 //   - le noir est atteint à `$reach-end`, un peu après le début de Shop, et tenu jusqu'au bas de la page.
 //   Si une section change de hauteur, ces pourcentages bougent avec elle : à ajuster.
-$reach-news: 14%;
-$reach-about: 28%;
-$reach-music: 44%;
-$reach-shop: 54%;
-$reach-end: 65%;
-
-.page-flow {
+//
+// Deux jeux d'étapes : le premier pour la page avec le Shop, le second
+// (`.page-flow--no-shop`) quand le Shop est caché (`shopEnabled`, voir
+// data/shop.js). Sans le Shop, la page est plus courte d'environ un tiers : les
+// couleurs restent posées à la même hauteur, en pixels, que dans la page complète,
+// et le noir est atteint au début des Clips.
+@mixin page-gradient($news, $about, $music, $shop, $end) {
   background: linear-gradient(
     to bottom,
     $color-red-open 0%,
-    $color-page-news $reach-news,
-    $color-page-about $reach-about,
-    $color-page-music $reach-music,
-    $color-page-shop $reach-shop,
-    $color-page-end $reach-end,
+    $color-page-news $news,
+    $color-page-about $about,
+    $color-page-music $music,
+    $color-page-shop $shop,
+    $color-page-end $end,
     $color-page-end 100%
   );
+}
+
+.page-flow {
+  @include page-gradient(14%, 28%, 44%, 54%, 65%);
+
+  &--no-shop {
+    @include page-gradient(20%, 41%, 64%, 70%, 76%);
+  }
 }

@@ -28,6 +28,12 @@
 // L'ordre des collections et des produits est celui de la page ; le numéro de chaque
 // catégorie (01, 02...) est calculé d'après cet ordre.
 
+// Interrupteur du Shop. `false` : la section Shop et le lien SHOP du menu sont
+// cachés (rien n'est supprimé, et le site n'interroge pas Shopify). Passer à
+// `true` le jour du lancement pour tout réafficher : la section, le lien du menu,
+// et le dégradé de fond prévu pour la page avec le Shop (voir pages/Home).
+export const shopEnabled = false
+
 const SIZES = { name: 'Taille', values: ['S', 'M', 'L', 'XL'] }
 
 // Un prix au format Shopify.

@@ -1,0 +1,101 @@
+@use '../../styles/abstracts/variables' as *;
+
+// Page "Mentions légales" : voir LegalNotice.jsx. Fond uni, celui du bas de la
+// homepage (posé sur l'enveloppe, pour que le footer repose dessus aussi), et
+// une colonne de texte étroite, facile à lire.
+.legal-page {
+  min-height: 100svh;
+  background: $color-page-end;
+}
+
+.legal {
+  padding: $space-md $page-gutter $space-xl;
+  color: $color-white-soft;
+
+  // Petit lien de retour, en haut à gauche, dans l'écriture des libellés d'interface.
+  &__back {
+    display: inline-block;
+    font-family: $font-body;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $color-white-soft;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+
+  &__content {
+    max-width: 44rem;
+    margin: $space-xl auto 0;
+  }
+
+  &__header {
+    margin-bottom: $space-lg;
+  }
+
+  &__title {
+    font-weight: $fw-bold;
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-white;
+  }
+
+  &__updated {
+    margin-top: $space-sm;
+    font-size: 0.8rem;
+    color: rgba($color-white, 0.5);
+  }
+
+  &__section {
+    margin-bottom: $space-md;
+  }
+
+  &__section-title {
+    margin-bottom: $space-sm;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: $color-white;
+  }
+
+  p,
+  li {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    white-space: pre-line; // les retours à la ligne de data/legal.js (adresse de l'hébergeur) sont gardés
+  }
+
+  p {
+    margin-bottom: $space-sm;
+  }
+
+  &__list {
+    margin: 0 0 $space-sm 1.1rem;
+    list-style: disc;
+
+    li::marker {
+      color: rgba($color-white, 0.4);
+    }
+  }
+
+  strong {
+    font-weight: $fw-bold;
+    color: $color-white;
+  }
+
+  a:not(.legal__back) {
+    color: $color-white;
+    text-decoration: underline;
+    text-decoration-color: rgba($color-white, 0.35);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    transition: text-decoration-color $transition-base;
+
+    &:hover {
+      text-decoration-color: $color-white;
+    }
+  }
+}

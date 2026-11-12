@@ -24,7 +24,7 @@ export const aboutImages = [
 export const aboutColumns = [
   [
     [
-      'MAHJO est une auteure-compositrice-interprète française aux racines franco-caribéennes. Elle développe une pop solaire, organique, rythmée et décloisonnée, portée par une voix grave reconnaissable et une interprétation profondément incarnée.',
+      'MAHJO est une autrice-compositrice-interprète française. Elle développe une pop solaire, organique, rythmée et décloisonnée aux influences caribéennes, portée par une voix grave reconnaissable et une interprétation profondément incarnée.',
     ],
     [
       'Chez elle, le corps et le récit avancent ensemble. ',

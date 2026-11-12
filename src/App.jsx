@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import { useLenis } from './hooks/useLenis'
 import Home from './pages/Home/Home'
+import LegalNotice from './pages/LegalNotice/LegalNotice'
 
 /**
  * Racine de l'application : met en place ce qui doit être disponible sur
@@ -12,7 +13,8 @@ import Home from './pages/Home/Home'
  *   hooks/useLenis.js). Il n'est actif qu'une fois la porte de la homepage
  *   ouverte : c'est alors qu'on peut défiler vers la section "À propos".
  * - `Routes` : le site tient sur une seule page ("/"), qui contient la
- *   homepage puis les sections "À propos", "Musique" et "News".
+ *   homepage puis les sections "À propos", "Musique" et "News". S'y ajoute
+ *   la page "Mentions légales" ("/mentions-legales"), liée depuis le footer.
  */
 function App() {
   const lenisRef = useLenis()
@@ -38,6 +40,7 @@ function App() {
       </a>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/mentions-legales" element={<LegalNotice />} />
         {/* Toute autre adresse (par ex. les anciennes /about ou /music, dont
             les pages ont été supprimées) ramène à l'accueil, directement sur
             le contenu (voir HeroPinned, `startOpen`). Pour ajouter une page :
