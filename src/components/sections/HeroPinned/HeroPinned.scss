@@ -591,8 +591,8 @@
   transform: translateX(-50%);
   font-family: $font-display;
   font-size: 0.75rem;
-  letter-spacing: 0.4em;
-  padding-left: 0.4em; // compense l'espacement final, pour centrer le mot sur le viseur
+  letter-spacing: 0.25em;
+  padding-left: 0.25em; // compense l'espacement final, pour centrer le mot sur le viseur
   text-transform: uppercase;
   white-space: nowrap;
   color: rgba($color-white, 0.85);
@@ -602,7 +602,7 @@
   .hero-open__trigger:hover &,
   .hero-open__trigger:focus-visible & {
     color: $color-white;
-    letter-spacing: 0.5em;
+    letter-spacing: 0.33em;
   }
 }
 
@@ -622,7 +622,7 @@
   }
 }
 
-// Anneau central et son coquillage : il se remplit de crème au survol, le coquillage prend
+// Anneau central et sa fleur : il se remplit de crème au survol, la fleur prend
 // alors le bordeaux.
 .hero-open__core {
   position: relative;
@@ -647,11 +647,11 @@
   }
 }
 
-// Le coquillage : l'image (des traits sur fond transparent) sert de gabarit, rempli de la
+// La fleur : la forme de l'image (sur fond transparent) sert de gabarit, remplie de la
 // couleur du texte (même technique que les icônes des réseaux sociaux).
 .hero-open__icon {
-  width: 62%;
-  height: 62%;
+  width: 42%;
+  height: 42%;
   background-color: currentColor;
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
