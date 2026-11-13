@@ -20,11 +20,14 @@ import { shopEnabled } from './shop'
 // Navigation horizontale sous le logo. L'ordre est celui des sections sur la page
 // (voir pages/Home), SHOP à la fin. Le lien SHOP n'apparaît que si le Shop est
 // activé (`shopEnabled`, dans data/shop.js).
+//
+// Le texte de chaque lien est une clé de traduction (`labelKey`, voir i18n/locales) :
+// il est écrit dans chaque langue.
 export const homeNav = [
-  { label: 'NEWS', href: '#news' },
-  { label: 'ABOUT', href: '#about' },
-  { label: 'MUSIQUE', href: '#music' },
-  ...(shopEnabled ? [{ label: 'SHOP', href: '#shop' }] : []),
+  { labelKey: 'nav.news', href: '#news' },
+  { labelKey: 'nav.about', href: '#about' },
+  { labelKey: 'nav.music', href: '#music' },
+  ...(shopEnabled ? [{ labelKey: 'nav.shop', href: '#shop' }] : []),
 ]
 
 // Icônes des réseaux sociaux, en haut à droite, dans cet ordre. `href` : voir
@@ -39,13 +42,12 @@ export const socials = [
 ]
 
 // Bouton d'appel à l'action principal, au centre de l'écran.
-// `eyebrow` et `title` forment la petite ligne de contexte au-dessus du
-// bouton (ex. "NOUVEAU TITRE · WOMAN KA LEAD") : ce qu'on va écouter. Les
-// laisser vides (`''`) fait disparaître la ligne.
+// `title` (le nom du morceau, jamais traduit) et le texte « Nouveau titre » (clé
+// `stream.eyebrow`, voir i18n/locales) forment la petite ligne de contexte au-dessus
+// du bouton : ce qu'on va écouter. Laisser `title` vide (`''`) fait disparaître la
+// ligne. Le libellé du bouton vient de la clé `stream.label`.
 export const stream = {
-  eyebrow: 'Nouveau titre',
   title: 'WOMAN KA LEAD',
-  label: 'STREAM',
   href: 'https://bfan.link/woman-ka-lead', // la page de pré-sauvegarde de WOMAN KA LEAD
 }
 

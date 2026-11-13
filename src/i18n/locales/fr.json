@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "MAHJO — Site officiel",
+    "description": "Site officiel de MAHJO : retrouvez sa musique, ses clips et son actualité, avec les liens vers Spotify, Apple Music et YouTube."
+  },
+  "common": {
+    "skipToContent": "Aller au contenu"
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English"
+  },
+  "hero": {
+    "discover": "Découvrir MAHJO"
+  },
+  "header": {
+    "logoBack": "MAHJO, revenir à la photo d'accueil",
+    "mainNav": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "menu": "Menu",
+    "social": "Réseaux sociaux"
+  },
+  "nav": {
+    "news": "NEWS",
+    "about": "ABOUT",
+    "music": "MUSIQUE",
+    "shop": "SHOP"
+  },
+  "stream": {
+    "eyebrow": "Nouveau titre",
+    "label": "STREAM"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "form": "Inscription à la newsletter",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "Votre adresse e-mail",
+    "submit": "S'inscrire à la newsletter",
+    "consent": "J'accepte de recevoir la newsletter",
+    "privacy": "Confidentialité",
+    "errors": {
+      "emailRequired": "Veuillez saisir votre adresse e-mail.",
+      "emailInvalid": "Cette adresse e-mail ne semble pas valide.",
+      "consentRequired": "Veuillez accepter de recevoir la newsletter pour vous inscrire."
+    },
+    "status": {
+      "success": "Merci, votre inscription est bien enregistrée.",
+      "unavailable": "L'inscription à la newsletter n'est pas encore disponible. Revenez bientôt.",
+      "error": "Une erreur est survenue, votre inscription n'a pas pu être enregistrée. Veuillez réessayer."
+    }
+  },
+  "news": {
+    "heading": "News",
+    "eyebrow": "NOUVEAU SINGLE — NOVEMBRE 2026 | CLIP",
+    "intro": "Après une première trilogie introspective, WOMAN KA LEAD est le premier single d'un nouveau cycle.",
+    "heroAlt": "MAHJO, assise sur une chaise pliante dans une pièce aux rideaux dorés, tout en rouge, le visage caché par une couronne de fleurs rouges",
+    "manifestoCaption": "Avec WOMAN KA LEAD, MAHJO ne demande pas sa place : elle la prend.",
+    "articleTitle": "Présentation du morceau",
+    "paragraphs": [
+      [
+        "Plus direct, affirmé et solaire, le morceau aborde assurance, désir, limites, regard social et légitimité sans se transformer en manifeste. WOMAN KA LEAD avance, décide et met le corps en mouvement."
+      ]
+    ],
+    "imageAlt": "Portrait de profil de MAHJO, yeux fermés, un bâton de sucre d'orge rouge et blanc contre les lèvres, la main gantée de cuir bordeaux",
+    "listen": "LIEN D'ÉCOUTE PRIVÉ",
+    "listenUnavailable": "Lien indisponible pour le moment"
+  },
+  "about": {
+    "heading": "À propos",
+    "photoSoon": "Photo à venir",
+    "firstPhotoAlt": "Gros plan du visage de MAHJO, regard levé, sous un chapeau noir",
+    "secondPhotoAlt": "Portrait en noir et blanc de MAHJO, tresses autour du visage",
+    "columns": [
+      [
+        [
+          "MAHJO est une autrice-compositrice-interprète française. Elle développe une pop solaire, organique, rythmée et décloisonnée aux influences caribéennes, portée par une voix grave reconnaissable et une interprétation profondément incarnée."
+        ],
+        [
+          "Chez elle, le corps et le récit avancent ensemble. ",
+          { "italic": "Le groove ouvre la porte ; les mots restent." },
+          " MAHJO transforme l'intime et ce qu'elle observe du monde en chansons physiques, visuelles, capables de faire danser autant que raconter."
+        ]
+      ],
+      [
+        [
+          "Actrice, réalisatrice et mannequin (connue à l'écran sous le nom de Joanna Sangua), elle prolonge naturellement ses morceaux par l'image et la mise en scène. Ses clips ne les illustrent pas : ils en déplacent le sens, à travers des univers narratifs et cinématographiques. Deux ont été sélectionnés à Clap de Paname en 2024 et 2025. Elle a notamment coréalisé l'un de ses clips avec le cinéaste Chris Nahon."
+        ],
+        [
+          "En 2026, MAHJO place son projet musical au premier plan et ouvre un nouveau cycle avec ",
+          { "bold": "WOMAN KA LEAD" },
+          "."
+        ]
+      ]
+    ]
+  },
+  "music": {
+    "heading": "Musique",
+    "carousel": "Morceaux",
+    "listen": "Écouter",
+    "listenOn": "Écouter sur",
+    "previous": "Morceau précédent",
+    "next": "Morceau suivant",
+    "show": "Afficher {{title}}",
+    "coverAlt": "Pochette de « {{title}} »",
+    "coverSoon": "Pochette à venir",
+    "position": "{{title}}, morceau {{current}} sur {{total}}"
+  },
+  "clips": {
+    "heading": "Clips",
+    "official": "Clip officiel",
+    "choose": "Choisir un clip",
+    "play": "Lire le clip : {{title}}",
+    "player": "Clip : {{title}}",
+    "notice": "Au clic, le lecteur YouTube (Google) se charge."
+  },
+  "shop": {
+    "heading": "Shop",
+    "categories": {
+      "basiques": "Basiques",
+      "edition-limitee": "Édition limitée",
+      "premium": "Premium"
+    },
+    "view": "Voir",
+    "viewDetails": "Voir le détail : {{title}}, {{price}}",
+    "soldOut": "Épuisé",
+    "close": "Fermer",
+    "size": "Taille",
+    "addToCart": "Ajouter au panier",
+    "comingSoon": "Boutique en ligne bientôt disponible.",
+    "examples": {
+      "t-shirt-basique": "Un essentiel de la collection MAHJO. Description détaillée (matière, coupe) à venir.",
+      "tote-bag": "Un essentiel de la collection MAHJO. Description détaillée (matière, dimensions) à venir.",
+      "t-shirt-edition-limitee": "Une pièce de l'édition limitée MAHJO. Description détaillée (matière, tirage) à venir.",
+      "mug": "Une pièce de l'édition limitée MAHJO. Description détaillée (matière, contenance) à venir.",
+      "hoodie": "La pièce signature de la collection MAHJO. Description détaillée (matière, coupe) à venir."
+    }
+  },
+  "footer": {
+    "contact": "Contact :",
+    "legal": "Mentions légales",
+    "cookies": "Cookies"
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "Ce site utilise des cookies pour diffuser les clips YouTube (Google) et les lancer automatiquement. Sans votre accord, un clip ne se charge qu'au clic sur lecture.",
+    "refuse": "Tout refuser",
+    "accept": "Tout accepter"
+  },
+  "legal": {
+    "back": "Retour au site",
+    "frenchOnly": "Cette page n'est disponible qu'en français pour le moment."
+  }
+}

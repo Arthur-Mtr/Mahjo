@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
 
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
+import LanguageSwitcher from '../../ui/LanguageSwitcher/LanguageSwitcher'
 import SocialLinks from '../SocialLinks/SocialLinks'
 import { homeNav } from '../../../data/home'
 import logoImage from '../../../assets/images/brand/logo-mahjo.webp'
@@ -31,6 +33,7 @@ const DESKTOP_QUERY = '(min-width: 768px)'
  *                     pas), le logo n'est qu'un titre, sans action.
  */
 function HomeHeader({ onLogoClick }) {
+  const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
   const burgerRef = useRef(null)
   const overlayRef = useRef(null)
@@ -85,39 +88,45 @@ function HomeHeader({ onLogoClick }) {
 
   return (
     <header className="home-header">
-      {/* Le logo est le titre principal de la page (h1). Le <button> à
-          l'intérieur reste le seul élément interactif : un h1 ne doit pas
-          lui-même être cliquable. */}
-      <h1 className="home-header__logo">
+      {/* Le logo n'est plus le titre principal de la page : le h1 « MAHJO » (masqué) est
+          posé dans Home.jsx, présent dès le chargement, avant l'ouverture de la porte. Le
+          <button> à l'intérieur reste le seul élément interactif. */}
+      <div className="home-header__logo">
         {onLogoClick ? (
-          <button type="button" onClick={onLogoClick} aria-label="MAHJO, revenir à la photo d'accueil">
+          <button type="button" onClick={onLogoClick} aria-label={t('header.logoBack')}>
             {/* Le bouton porte déjà le nom accessible : l'image est décorative. */}
             <img className="home-header__logo-img" src={logoImage} width="2000" height="668" alt="" />
           </button>
         ) : (
           <img className="home-header__logo-img" src={logoImage} width="2000" height="668" alt="MAHJO" />
         )}
-      </h1>
+      </div>
 
       {/* Menu permanent (tablette, desktop). Masqué en CSS sur téléphone. */}
-      <nav className="home-header__nav" aria-label="Navigation principale">
+      <nav className="home-header__nav" aria-label={t('header.mainNav')}>
         <ul>
           {homeNav.map((item) => (
-            <li key={item.label}>
+            <li key={item.labelKey}>
               <ConfigLink href={item.href} className="home-header__link">
-                {item.label}
+                {t(item.labelKey)}
               </ConfigLink>
             </li>
           ))}
         </ul>
+
+        {/* Sélecteur de langue sous le menu (tablette et desktop). */}
+        <LanguageSwitcher className="home-header__language home-header__language--nav" />
       </nav>
+
+      {/* Sélecteur de langue dans la barre du haut (téléphone, où le menu est masqué). */}
+      <LanguageSwitcher className="home-header__language home-header__language--bar" />
 
       {/* Bouton hamburger : visible uniquement sur téléphone. */}
       <button
         ref={burgerRef}
         type="button"
         className="home-header__burger"
-        aria-label="Ouvrir le menu"
+        aria-label={t('header.openMenu')}
         aria-expanded={menuOpen}
         aria-haspopup="dialog"
         onClick={() => setMenuOpen(true)}
@@ -134,13 +143,13 @@ function HomeHeader({ onLogoClick }) {
             className="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Menu"
+            aria-label={t('header.menu')}
           >
             <button
               ref={closeRef}
               type="button"
               className="mobile-menu__close"
-              aria-label="Fermer le menu"
+              aria-label={t('header.closeMenu')}
               onClick={closeMenu}
             >
               <span aria-hidden="true" />
@@ -149,7 +158,7 @@ function HomeHeader({ onLogoClick }) {
 
             <ul className="mobile-menu__list">
               {homeNav.map((item) => (
-                <li key={item.label}>
+                <li key={item.labelKey}>
                   {/* Un clic sur un lien ferme le menu (nécessaire pour ABOUT,
                       qui reste sur la même page). Un lien encore sans
                       destination ne fait rien. */}
@@ -158,7 +167,7 @@ function HomeHeader({ onLogoClick }) {
                     className="mobile-menu__link"
                     onClick={item.href ? closeMenu : undefined}
                   >
-                    {item.label}
+                    {t(item.labelKey)}
                   </ConfigLink>
                 </li>
               ))}

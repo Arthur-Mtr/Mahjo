@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import SectionHeading from '../../ui/SectionHeading/SectionHeading'
 import NewsHero from '../NewsHero/NewsHero'
@@ -22,7 +23,30 @@ import './NewsSection.scss'
  * ScrollTrigger, sur le scroll fluide de hooks/useLenis.js).
  */
 function NewsSection() {
-  const item = newsItems[0]
+  const { t } = useTranslation()
+  const base = newsItems[0]
+
+  // La structure de l'actualité vient de data/news.js, ses textes des traductions (clés
+  // `news.*`) : on les assemble ici, pour que NewsHero, NewsManifesto et NewsArticle reçoivent un
+  // objet complet, comme avant. Les paragraphes (listes de morceaux : texte, gras, italique) sont
+  // lus tels quels depuis les traductions.
+  const item = {
+    ...base,
+    eyebrow: t('news.eyebrow'),
+    intro: t('news.intro'),
+    heroImage: { ...base.heroImage, alt: t('news.heroAlt') },
+    manifesto: { ...base.manifesto, caption: t('news.manifestoCaption') },
+    article: {
+      ...base.article,
+      paragraphs: t('news.paragraphs', { returnObjects: true }),
+      image: { ...base.article.image, alt: t('news.imageAlt') },
+      listen: {
+        ...base.article.listen,
+        label: t('news.listen'),
+        unavailable: t('news.listenUnavailable'),
+      },
+    },
+  }
 
   // Les polices et les images changent la hauteur de la page après le premier
   // affichage : les positions de départ et d'arrivée des animations sont alors
@@ -37,7 +61,7 @@ function NewsSection() {
   return (
     <section id="news" className="news-section" aria-labelledby="news-title">
       <SectionHeading id="news-title" align="center">
-        News
+        {t('news.heading')}
       </SectionHeading>
 
       <NewsHero item={item} />

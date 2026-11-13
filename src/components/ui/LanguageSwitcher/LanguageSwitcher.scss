@@ -1,0 +1,42 @@
+@use '../../../styles/abstracts/variables' as *;
+
+// Sélecteur de langue « FR / EN » : voir LanguageSwitcher.jsx. Même écriture que les liens
+// du menu (capitales espacées, police des titres), en plus petit. La langue en cours est en
+// blanc plein et soulignée d'un filet ; l'autre est atténuée, et s'éclaire au survol.
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  font-family: $font-display;
+  font-weight: $fw-regular;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  line-height: 1;
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__separator {
+    margin: 0 0.1rem;
+    color: rgba($color-white, 0.4);
+  }
+
+  &__button {
+    padding: 0.55rem 0.5rem;
+    color: rgba($color-white, 0.6);
+    transition: color $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+    }
+
+    &.is-active {
+      color: $color-white;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.45em;
+    }
+  }
+}

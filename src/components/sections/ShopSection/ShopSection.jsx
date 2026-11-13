@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { useTranslation } from 'react-i18next'
 
 import ProductCard from '../../ui/ProductCard/ProductCard'
 import ProductPanel from '../../ui/ProductPanel/ProductPanel'
@@ -28,6 +29,7 @@ import './ShopSection.scss'
  * mouvement réduit.
  */
 function ShopSection() {
+  const { t } = useTranslation()
   const rootRef = useRef(null)
   // Les catégories : les produits d'exemple, puis ceux de Shopify dès qu'ils arrivent.
   const { collections, ready } = useShopCollections()
@@ -123,12 +125,15 @@ function ShopSection() {
 
   return (
     <section ref={rootRef} id="shop" className="shop" aria-labelledby="shop-title">
-      <SectionHeading id="shop-title">Shop</SectionHeading>
+      <SectionHeading id="shop-title">{t('shop.heading')}</SectionHeading>
 
       {/* Toutes les catégories reposent sur un fond bordeaux discret, un peu plus chaud que le noir de la page. */}
       <div className={ready ? 'shop__panel' : 'shop__panel is-loading'}>
         {collections.map((collection, index) => {
-          const label = `${categoryNumber(index)} — ${collection.title}`
+          // Le nom de la catégorie s'écrit dans la langue en cours ; la recherche de la collection
+          // Shopify correspondante (voir lib/shop.js) se fait, elle, sur le nom d'origine.
+          const categoryTitle = t(`shop.categories.${collection.handle}`, { defaultValue: collection.title })
+          const label = `${categoryNumber(index)} — ${categoryTitle}`
           const featured = collection.layout === 'feature'
 
           return (
@@ -138,7 +143,7 @@ function ShopSection() {
                   <span className="shop__category-number">{categoryNumber(index)}</span>
                   <span aria-hidden="true">—</span>
                   <span className="sr-only">,</span>
-                  <span>{collection.title}</span>
+                  <span>{categoryTitle}</span>
                 </h3>
                 <span className="shop__category-rule" aria-hidden="true" />
               </div>

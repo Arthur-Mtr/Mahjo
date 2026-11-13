@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next'
+
 import SectionHeading from '../../ui/SectionHeading/SectionHeading'
-import { aboutColumns, aboutImages } from '../../../data/about'
+import { aboutImages } from '../../../data/about'
 import './AboutText.scss'
 
 // Un paragraphe est une liste de morceaux (voir data/about.js) : texte
@@ -20,26 +22,30 @@ function renderSegment(segment, index) {
  *      n'est renseignée dans data/about.js) ;
  *   3. le texte en deux colonnes, séparées par un fin trait vertical.
  *
- * Le contenu (photos, paragraphes) vient entièrement de data/about.js.
+ * Les photos viennent de data/about.js, les textes des traductions (clés `about.*`).
  */
 function AboutText() {
+  const { t } = useTranslation()
+  // Les deux colonnes de paragraphes, dans la langue en cours (voir data/about.js).
+  const aboutColumns = t('about.columns', { returnObjects: true })
+
   return (
     <section id="about" className="about-text" aria-labelledby="about-title">
       {/* Le titre est hors du conteneur centré : il se cale sur le bord
           gauche de la page, comme le logo de la homepage. */}
       <SectionHeading id="about-title">
-        À propos
+        {t('about.heading')}
       </SectionHeading>
 
       <div className="about-text__container">
         <div className="about-text__images">
           {aboutImages.map((image, i) =>
             image.src ? (
-              <img key={i} className="about-text__image" src={image.src} alt={image.alt} />
+              <img key={i} className="about-text__image" src={image.src} alt={t(image.altKey)} />
             ) : (
               // Emplacement vide : purement décoratif, d'où aria-hidden.
               <div key={i} className="about-text__image about-text__image--empty" aria-hidden="true">
-                <span>Photo à venir</span>
+                <span>{t('about.photoSoon')}</span>
               </div>
             ),
           )}

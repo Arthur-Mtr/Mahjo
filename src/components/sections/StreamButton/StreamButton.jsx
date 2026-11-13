@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
 import { stream } from '../../../data/home'
 import './StreamButton.scss'
@@ -13,7 +15,9 @@ import './StreamButton.scss'
  * avance légèrement — un seul mouvement, discret.
  */
 function StreamButton() {
-  const hasContext = Boolean(stream.eyebrow || stream.title)
+  const { t } = useTranslation()
+  // « Nouveau titre » est toujours affiché ; la ligne entière disparaît si `stream.title` est vide.
+  const hasContext = Boolean(stream.title)
 
   return (
     <div className="stream">
@@ -21,8 +25,8 @@ function StreamButton() {
           (aria-describedby) pour que les lecteurs d'écran la lisent avec lui. */}
       {hasContext && (
         <p id="stream-context" className="stream__context">
-          {stream.eyebrow && <span className="stream__eyebrow">{stream.eyebrow}</span>}
-          {stream.title && <span className="stream__title">{stream.title}</span>}
+          <span className="stream__eyebrow">{t('stream.eyebrow')}</span>
+          <span className="stream__title">{stream.title}</span>
         </p>
       )}
 
@@ -35,7 +39,7 @@ function StreamButton() {
         <svg className="stream-button__icon" viewBox="0 0 10 12" aria-hidden="true" focusable="false">
           <path d="M0 0 L10 6 L0 12 Z" fill="currentColor" />
         </svg>
-        <span className="stream-button__label">{stream.label}</span>
+        <span className="stream-button__label">{t('stream.label')}</span>
       </ConfigLink>
     </div>
   )

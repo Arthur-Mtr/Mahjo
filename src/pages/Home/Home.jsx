@@ -1,3 +1,6 @@
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import HeroPinned from '../../components/sections/HeroPinned/HeroPinned'
 import NewsSection from '../../components/sections/NewsSection/NewsSection'
 import AboutText from '../../components/sections/AboutText/AboutText'
@@ -24,8 +27,23 @@ import './Home.scss'
 // Tant que la porte est fermée, la page ne défile pas (voir HeroPinned.scss) :
 // les sections 2 à 6 ne se découvrent qu'après l'ouverture.
 function Home() {
+  const { t, i18n } = useTranslation()
+
+  // Titre de l'onglet et description de la page dans la langue en cours. Attention : ce sont
+  // des mises à jour faites par le navigateur, après le chargement. Les moteurs de recherche et
+  // les réseaux sociaux lisent le HTML de départ (index.html), qui reste en français : le site n'a
+  // qu'une seule adresse pour les deux langues.
+  useEffect(() => {
+    document.title = t('meta.title')
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'))
+  }, [t, i18n.language])
+
   return (
     <main id="main-content">
+      {/* Le titre principal de la page : masqué à l'écran, mais présent dès le chargement
+          (avant l'ouverture de la porte, le logo n'est pas encore affiché). Lu par les
+          moteurs de recherche et les lecteurs d'écran. */}
+      <h1 className="sr-only">MAHJO</h1>
       <HeroPinned />
       {/* Les sections reposent sur un dégradé commun, du bordeaux au noir (voir Home.scss).
           Sans le Shop, la page est plus courte : le dégradé a ses propres étapes. */}

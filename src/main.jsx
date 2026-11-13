@@ -13,6 +13,7 @@ import '@fontsource/libre-baskerville/400-italic.css' // numéros d'index (01, 0
 import '@fontsource/work-sans/400.css' // texte courant
 import '@fontsource/work-sans/700.css' // petits libellés d'interface (boutons, liens)
 import './styles/main.scss'
+import './i18n' // traductions FR / EN : doit être chargé avant l'application
 
 import App from './App.jsx'
 

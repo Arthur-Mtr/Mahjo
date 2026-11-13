@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "MAHJO — Official website",
+    "description": "Official website of MAHJO: discover her music, her videos and her news, with links to Spotify, Apple Music and YouTube."
+  },
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "language": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "hero": {
+    "discover": "Discover MAHJO"
+  },
+  "header": {
+    "logoBack": "MAHJO, back to the opening screen",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "social": "Social media"
+  },
+  "nav": {
+    "news": "NEWS",
+    "about": "ABOUT",
+    "music": "MUSIC",
+    "shop": "SHOP"
+  },
+  "stream": {
+    "eyebrow": "New single",
+    "label": "STREAM"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "form": "Newsletter sign-up",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Your email address",
+    "submit": "Subscribe to the newsletter",
+    "consent": "I agree to receive the newsletter",
+    "privacy": "Privacy",
+    "errors": {
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "This email address doesn't look valid.",
+      "consentRequired": "Please agree to receive the newsletter to subscribe."
+    },
+    "status": {
+      "success": "Thank you, your subscription has been recorded.",
+      "unavailable": "Newsletter sign-up isn't available yet. Please check back soon.",
+      "error": "Something went wrong and your subscription couldn't be saved. Please try again."
+    }
+  },
+  "news": {
+    "heading": "News",
+    "eyebrow": "NEW SINGLE — NOVEMBER 2026 | MUSIC VIDEO",
+    "intro": "After an introspective first trilogy, WOMAN KA LEAD is the first single of a new cycle.",
+    "heroAlt": "MAHJO, sitting on a folding chair in a room with golden curtains, dressed all in red, her face hidden by a crown of red flowers",
+    "manifestoCaption": "With WOMAN KA LEAD, MAHJO doesn't ask for her place: she takes it.",
+    "articleTitle": "About the track",
+    "paragraphs": [
+      [
+        "More direct, assertive and sunlit, the song deals with confidence, desire, boundaries, the social gaze and legitimacy without turning into a manifesto. WOMAN KA LEAD moves forward, makes decisions and sets the body in motion."
+      ]
+    ],
+    "imageAlt": "Profile portrait of MAHJO, eyes closed, a red and white candy cane against her lips, her hand in a burgundy leather glove",
+    "listen": "PRIVATE LISTENING LINK",
+    "listenUnavailable": "Link unavailable at the moment"
+  },
+  "about": {
+    "heading": "About",
+    "photoSoon": "Photo coming soon",
+    "firstPhotoAlt": "Close-up of MAHJO's face, eyes looking up, under a black hat",
+    "secondPhotoAlt": "Black-and-white portrait of MAHJO, braids framing her face",
+    "columns": [
+      [
+        [
+          "MAHJO is a French singer-songwriter. She builds a sunlit, organic, rhythmic and boundary-crossing pop with Caribbean influences, carried by a recognisable low voice and a deeply embodied performance."
+        ],
+        [
+          "With her, body and story move together. ",
+          { "italic": "The groove opens the door; the words stay." },
+          " MAHJO turns the intimate and what she observes of the world into physical, visual songs that can make you dance as much as tell a story."
+        ]
+      ],
+      [
+        [
+          "An actress, director and model (known on screen as Joanna Sangua), she naturally extends her songs through image and staging. Her videos don't illustrate them: they shift their meaning, through narrative and cinematic worlds. Two were selected at Clap de Paname in 2024 and 2025. She notably co-directed one of her videos with filmmaker Chris Nahon."
+        ],
+        [
+          "In 2026, MAHJO puts her musical project front and centre and opens a new cycle with ",
+          { "bold": "WOMAN KA LEAD" },
+          "."
+        ]
+      ]
+    ]
+  },
+  "music": {
+    "heading": "Music",
+    "carousel": "Tracks",
+    "listen": "Listen",
+    "listenOn": "Listen on",
+    "previous": "Previous track",
+    "next": "Next track",
+    "show": "Show {{title}}",
+    "coverAlt": "Cover art for “{{title}}”",
+    "coverSoon": "Cover coming soon",
+    "position": "{{title}}, track {{current}} of {{total}}"
+  },
+  "clips": {
+    "heading": "Videos",
+    "official": "Official video",
+    "choose": "Choose a video",
+    "play": "Play the video: {{title}}",
+    "player": "Video: {{title}}",
+    "notice": "Pressing play loads the YouTube (Google) player."
+  },
+  "shop": {
+    "heading": "Shop",
+    "categories": {
+      "basiques": "Basics",
+      "edition-limitee": "Limited edition",
+      "premium": "Premium"
+    },
+    "view": "View",
+    "viewDetails": "View details: {{title}}, {{price}}",
+    "soldOut": "Sold out",
+    "close": "Close",
+    "size": "Size",
+    "addToCart": "Add to cart",
+    "comingSoon": "Online shop coming soon.",
+    "examples": {
+      "t-shirt-basique": "An essential of the MAHJO collection. Detailed description (material, fit) coming soon.",
+      "tote-bag": "An essential of the MAHJO collection. Detailed description (material, dimensions) coming soon.",
+      "t-shirt-edition-limitee": "A piece from the MAHJO limited edition. Detailed description (material, print run) coming soon.",
+      "mug": "A piece from the MAHJO limited edition. Detailed description (material, capacity) coming soon.",
+      "hoodie": "The signature piece of the MAHJO collection. Detailed description (material, fit) coming soon."
+    }
+  },
+  "footer": {
+    "contact": "Contact:",
+    "legal": "Legal notice",
+    "cookies": "Cookies"
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "This site uses cookies to serve YouTube (Google) videos and play them automatically. Without your consent, a video only loads when you press play.",
+    "refuse": "Reject all",
+    "accept": "Accept all"
+  },
+  "legal": {
+    "back": "Back to the site",
+    "frenchOnly": "This page is currently available in French only."
+  }
+}

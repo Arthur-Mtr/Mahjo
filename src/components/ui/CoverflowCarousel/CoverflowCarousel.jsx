@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useCoverflow } from '../../../hooks/useCoverflow'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
@@ -28,6 +29,7 @@ import './CoverflowCarousel.scss'
  * @param label           Nom du carrousel, pour les lecteurs d'écran.
  */
 function CoverflowCarousel({ items, onActiveChange, label = 'Carrousel' }) {
+  const { t } = useTranslation()
   const stageRef = useRef(null)
   const prefersReducedMotion = usePrefersReducedMotion()
   const { prev, next, goTo, activeIndex } = useCoverflow({
@@ -58,7 +60,7 @@ function CoverflowCarousel({ items, onActiveChange, label = 'Carrousel' }) {
       <button
         type="button"
         className="coverflow__arrow coverflow__arrow--prev"
-        aria-label="Morceau précédent"
+        aria-label={t('music.previous')}
         onClick={prev}
       >
         <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false">
@@ -75,16 +77,16 @@ function CoverflowCarousel({ items, onActiveChange, label = 'Carrousel' }) {
               <button
                 type="button"
                 className="coverflow__cover"
-                aria-label={index === activeIndex ? item.label : `Afficher ${item.label}`}
+                aria-label={index === activeIndex ? item.label : t('music.show', { title: item.label })}
                 aria-current={index === activeIndex ? 'true' : undefined}
                 onClick={() => goTo(index)}
               >
                 {item.cover ? (
-                  <img className="coverflow__image" src={item.cover} alt="" draggable={false} />
+                  <img className="coverflow__image" src={item.cover} alt={t('music.coverAlt', { title: item.label })} draggable={false} />
                 ) : (
                   // Emplacement vide : purement décoratif (le bouton a son nom).
                   <span className="coverflow__image coverflow__image--empty" aria-hidden="true">
-                    <span>Pochette à venir</span>
+                    <span>{t('music.coverSoon')}</span>
                   </span>
                 )}
               </button>
@@ -96,7 +98,7 @@ function CoverflowCarousel({ items, onActiveChange, label = 'Carrousel' }) {
       <button
         type="button"
         className="coverflow__arrow coverflow__arrow--next"
-        aria-label="Morceau suivant"
+        aria-label={t('music.next')}
         onClick={next}
       >
         <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false">
@@ -107,7 +109,9 @@ function CoverflowCarousel({ items, onActiveChange, label = 'Carrousel' }) {
       {/* Annonce, pour les lecteurs d'écran, la pochette qui vient d'arriver au
           centre. */}
       <p className="sr-only" role="status" aria-live="polite">
-        {items[activeIndex] ? `${items[activeIndex].label}, morceau ${activeIndex + 1} sur ${items.length}` : ''}
+        {items[activeIndex]
+          ? t('music.position', { title: items[activeIndex].label, current: activeIndex + 1, total: items.length })
+          : ''}
       </p>
     </div>
   )

@@ -31,6 +31,15 @@
     letter-spacing: 0.08em;
   }
 
+  // Le lien « Cookies » est un <button> : il reprend l'écriture des liens.
+  &__button {
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+
   &__link {
     color: inherit;
     transition: color $transition-base;

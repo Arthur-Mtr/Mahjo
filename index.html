@@ -6,9 +6,65 @@
     <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="MAHJO — site officiel. Musique, clips, concerts et actualités de l'univers de MAHJO." />
     <meta name="theme-color" content="#0b0b0a" />
+
     <title>MAHJO — Site officiel</title>
+    <meta
+      name="description"
+      content="Site officiel de MAHJO : retrouvez sa musique, ses clips et son actualité, avec les liens vers Spotify, Apple Music et YouTube."
+    />
+    <link rel="canonical" href="https://mahjomusic.com/" />
+
+    <!-- Aperçu du lien quand on le partage (WhatsApp, Instagram, X, LinkedIn…). Ces balises doivent
+         rester ici, dans le HTML de départ : les réseaux sociaux ne lisent pas le JavaScript. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MAHJO" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="MAHJO — Site officiel" />
+    <meta
+      property="og:description"
+      content="Site officiel de MAHJO : retrouvez sa musique, ses clips et son actualité, avec les liens vers Spotify, Apple Music et YouTube."
+    />
+    <meta property="og:url" content="https://mahjomusic.com/" />
+    <meta property="og:image" content="https://mahjomusic.com/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="MAHJO, assise sur une chaise pliante dans une pièce aux rideaux dorés, tout en rouge, le visage caché par une couronne de fleurs rouges"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MAHJO — Site officiel" />
+    <meta
+      name="twitter:description"
+      content="Site officiel de MAHJO : retrouvez sa musique, ses clips et son actualité, avec les liens vers Spotify, Apple Music et YouTube."
+    />
+    <meta name="twitter:image" content="https://mahjomusic.com/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="MAHJO, assise sur une chaise pliante dans une pièce aux rideaux dorés, tout en rouge, le visage caché par une couronne de fleurs rouges"
+    />
+
+    <!-- Données structurées : la carte d'identité de MAHJO pour les moteurs de recherche. Seulement des
+         informations réelles. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "MAHJO",
+        "url": "https://mahjomusic.com/",
+        "description": "Site officiel de MAHJO : retrouvez sa musique, ses clips et son actualité, avec les liens vers Spotify, Apple Music et YouTube.",
+        "image": "https://mahjomusic.com/og-image.jpg",
+        "genre": "Pop",
+        "sameAs": [
+          "https://www.instagram.com/mahjo__music/",
+          "https://open.spotify.com/intl-fr/artist/74mmy5p9smVtJW08WVs9UQ",
+          "https://music.apple.com/fr/artist/mahjo/1728676731",
+          "https://www.youtube.com/@MAHJO__music"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
 import CoverflowCarousel from '../../ui/CoverflowCarousel/CoverflowCarousel'
@@ -28,18 +29,19 @@ const PLATFORMS = [
  * morceau.
  */
 function MusicSection() {
+  const { t } = useTranslation()
   const [activeIndex, setActiveIndex] = useState(0)
   const track = musicTracks[activeIndex] ?? musicTracks[0]
 
   return (
     <section id="music" className="music" aria-labelledby="music-title">
       <SectionHeading id="music-title">
-        Musique
+        {t('music.heading')}
       </SectionHeading>
 
       <div className="music__stage">
         <CoverflowCarousel
-          label="Morceaux"
+          label={t('music.carousel')}
           items={musicTracks.map(({ id, title, cover }) => ({ id, label: title, cover }))}
           onActiveChange={setActiveIndex}
         />
@@ -55,10 +57,10 @@ function MusicSection() {
             <svg className="music__listen-icon" viewBox="0 0 10 12" aria-hidden="true" focusable="false">
               <path d="M0 0 L10 6 L0 12 Z" fill="currentColor" />
             </svg>
-            <span>Écouter</span>
+            <span>{t('music.listen')}</span>
           </ConfigLink>
 
-          <ul className="music__platforms" aria-label="Écouter sur">
+          <ul className="music__platforms" aria-label={t('music.listenOn')}>
             {PLATFORMS.map(({ key, label, icon, size = 1 }) => (
               <li key={key}>
                 <ConfigLink href={track.links?.[key]} className="music__platform" aria-label={label} title={label}>

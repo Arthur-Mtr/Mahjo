@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 
@@ -30,6 +31,7 @@ const LOCK_DELAY_MS = 550
  *   fond uni, sans photo, sans porte, sans bouton à actionner.
  */
 function HeroPinned() {
+  const { t } = useTranslation()
   // Refs vers les éléments que useHeroOpenSequence anime directement en
   // manipulant le DOM (voir ce hook pour le détail des tweens GSAP).
   const buttonRef = useRef(null) // le bouton "+" central
@@ -209,7 +211,7 @@ function HeroPinned() {
         ref={buttonRef}
         type="button"
         className={`hero-open__trigger hero-open__trigger--${heroButton}`}
-        aria-label="Découvrir MAHJO"
+        aria-label={t('hero.discover')}
         onClick={handleTriggerClick}
       >
         {/* Tout le décor du bouton est décoratif : le bouton a son propre nom (aria-label).

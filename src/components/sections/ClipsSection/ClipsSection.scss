@@ -94,6 +94,24 @@
     color: $color-red-open;
   }
 
+  // Note sous le bouton lecture, tant que le visiteur n'a pas accepté les vidéos YouTube : elle
+  // dit ce que le clic charge. Posée sur la vignette, sur un voile sombre pour rester lisible ;
+  // elle ne capte pas le clic (il va au bouton dessous).
+  &__notice {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 1.6rem 1rem 0.8rem;
+    background: linear-gradient(to top, rgba($color-black, 0.7), transparent);
+    font-family: $font-body;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    color: $color-white;
+    pointer-events: none;
+  }
+
   // Titre du clip, sous le lecteur : même écriture que le titre des morceaux.
   &__caption {
     display: flex;

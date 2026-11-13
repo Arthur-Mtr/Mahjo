@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
 import { newsletter } from '../../../data/home'
@@ -9,14 +10,12 @@ import './NewsletterForm.scss'
 // la vraie vérification d'une adresse se fait côté service d'emailing.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-// Messages affichés selon la réponse de services/newsletter.js. Le message
-// "unavailable" est celui qu'on voit tant qu'aucun service n'est connecté :
-// il est volontairement neutre, jamais présenté comme une réussite.
-const STATUS_MESSAGES = {
-  success: 'Merci, votre inscription est bien enregistrée.',
-  unavailable: "L'inscription à la newsletter n'est pas encore disponible. Revenez bientôt.",
-  error: "Une erreur est survenue, votre inscription n'a pas pu être enregistrée. Veuillez réessayer.",
-}
+// Les messages (erreurs de saisie et réponse de services/newsletter.js) sont des clés de
+// traduction (`newsletter.errors.*`, `newsletter.status.*`) : on garde la clé dans l'état et on la
+// traduit à l'affichage, pour qu'un message déjà affiché suive un changement de langue. Le
+// statut "unavailable" est celui qu'on voit tant qu'aucun service n'est connecté : il est
+// volontairement neutre, jamais présenté comme une réussite.
+const STATUS_KEYS = ['success', 'unavailable', 'error']
 
 /**
  * Petite carte d'inscription à la newsletter de la homepage : un titre, le
@@ -35,9 +34,10 @@ const STATUS_MESSAGES = {
  * succès.
  */
 function NewsletterForm() {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
-  const [errors, setErrors] = useState({}) // { email?: string, consent?: string }
+  const [errors, setErrors] = useState({}) // { email?: clé, consent?: clé } (voir newsletter.errors)
   const [status, setStatus] = useState('idle') // 'idle' | 'submitting' | 'success' | 'unavailable' | 'error'
   const emailRef = useRef(null)
   const consentRef = useRef(null)
@@ -45,9 +45,9 @@ function NewsletterForm() {
   const validate = () => {
     const next = {}
     const trimmed = email.trim()
-    if (!trimmed) next.email = 'Veuillez saisir votre adresse e-mail.'
-    else if (!EMAIL_PATTERN.test(trimmed)) next.email = "Cette adresse e-mail ne semble pas valide."
-    if (!consent) next.consent = 'Veuillez accepter de recevoir la newsletter pour vous inscrire.'
+    if (!trimmed) next.email = 'emailRequired'
+    else if (!EMAIL_PATTERN.test(trimmed)) next.email = 'emailInvalid'
+    if (!consent) next.consent = 'consentRequired'
     return next
   }
 
@@ -69,17 +69,17 @@ function NewsletterForm() {
     }
   }
 
-  const statusMessage = STATUS_MESSAGES[status]
+  const statusMessage = STATUS_KEYS.includes(status) ? t(`newsletter.status.${status}`) : ''
 
   return (
-    // noValidate : on affiche nos propres messages (en français, intégrés au
+    // noValidate : on affiche nos propres messages (dans la langue du site, intégrés au
     // design) plutôt que les bulles natives du navigateur.
-    <form className="newsletter" onSubmit={handleSubmit} noValidate aria-label="Inscription à la newsletter">
-      <p className="newsletter__intro">Newsletter</p>
+    <form className="newsletter" onSubmit={handleSubmit} noValidate aria-label={t('newsletter.form')}>
+      <p className="newsletter__intro">{t('newsletter.title')}</p>
 
       <div className="newsletter__row">
         <label className="sr-only" htmlFor="newsletter-email">
-          Adresse e-mail
+          {t('newsletter.emailLabel')}
         </label>
         <input
           ref={emailRef}
@@ -88,7 +88,7 @@ function NewsletterForm() {
           type="email"
           name="email"
           autoComplete="email"
-          placeholder="Votre adresse e-mail"
+          placeholder={t('newsletter.emailPlaceholder')}
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           aria-invalid={Boolean(errors.email)}
@@ -97,7 +97,7 @@ function NewsletterForm() {
         <button
           type="submit"
           className="newsletter__submit"
-          aria-label="S'inscrire à la newsletter"
+          aria-label={t('newsletter.submit')}
           disabled={status === 'submitting'}
         >
           <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false">
@@ -107,7 +107,7 @@ function NewsletterForm() {
       </div>
       {errors.email && (
         <p id="newsletter-email-error" className="newsletter__error">
-          {errors.email}
+          {t(`newsletter.errors.${errors.email}`)}
         </p>
       )}
 
@@ -124,16 +124,16 @@ function NewsletterForm() {
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? 'newsletter-consent-error' : undefined}
           />
-          <span>J'accepte de recevoir la newsletter</span>
+          <span>{t('newsletter.consent')}</span>
         </label>
 
         <ConfigLink href={newsletter.privacyHref} className="newsletter__privacy">
-          Confidentialité
+          {t('newsletter.privacy')}
         </ConfigLink>
       </div>
       {errors.consent && (
         <p id="newsletter-consent-error" className="newsletter__error">
-          {errors.consent}
+          {t(`newsletter.errors.${errors.consent}`)}
         </p>
       )}
 

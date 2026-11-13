@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import NewsImage from '../NewsImage/NewsImage'
-import { productPrice } from '../../../lib/shop'
+import { currentLanguage } from '../../../i18n'
+import { priceLocale, productPrice } from '../../../lib/shop'
 import './ProductPanel.scss'
 
 /**
@@ -22,6 +24,7 @@ import './ProductPanel.scss'
  * @param onClose        Appelée quand le panneau se ferme (croix, Échap, clic à côté).
  */
 function ProductPanel({ product, categoryLabel, onClose }) {
+  const { t, i18n } = useTranslation()
   const dialogRef = useRef(null)
   // Toujours la dernière `onClose` reçue, sans relancer l'effet d'ouverture.
   const onCloseRef = useRef(onClose)
@@ -30,6 +33,11 @@ function ProductPanel({ product, categoryLabel, onClose }) {
   })
 
   const [size, setSize] = useState(null)
+  // La description d'un produit d'EXEMPLE est traduite ; celle d'un vrai produit de Shopify s'affiche
+  // telle que Shopify la fournit (on ne fabrique pas de traduction de ses contenus).
+  const description = product.example
+    ? t(`shop.examples.${product.handle}`, { defaultValue: product.description })
+    : product.description
   const [image] = product.images
   // Le choix de la taille : l'option « Taille » (ou « Size », selon la langue de la boutique Shopify).
   const sizes = product.options.find((option) => ['taille', 'size'].includes(option.name.toLowerCase()))
@@ -65,7 +73,7 @@ function ProductPanel({ product, categoryLabel, onClose }) {
       onClick={handleClick}
     >
       <div className="product-panel__sheet">
-        <button type="button" className="product-panel__close" aria-label="Fermer" onClick={onClose}>
+        <button type="button" className="product-panel__close" aria-label={t('shop.close')} onClick={onClose}>
           <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
             <path d="M1 1 L11 11 M11 1 L1 11" fill="none" stroke="currentColor" strokeWidth="1.2" />
           </svg>
@@ -87,13 +95,13 @@ function ProductPanel({ product, categoryLabel, onClose }) {
             <h3 id="product-panel-title" className="product-panel__title">
               {product.title}
             </h3>
-            <p className="product-panel__price">{productPrice(product)}</p>
-            {product.description && <p className="product-panel__description">{product.description}</p>}
+            <p className="product-panel__price">{productPrice(product, priceLocale(currentLanguage(i18n)))}</p>
+            {description && <p className="product-panel__description">{description}</p>}
 
             {sizes && (
               <fieldset className="product-panel__sizes">
-                <legend className="product-panel__label">Taille</legend>
-                <div className="product-panel__size-list" role="radiogroup" aria-label="Taille">
+                <legend className="product-panel__label">{t('shop.size')}</legend>
+                <div className="product-panel__size-list" role="radiogroup" aria-label={t('shop.size')}>
                   {sizes.values.map((value) => (
                     <button
                       key={value}
@@ -111,9 +119,9 @@ function ProductPanel({ product, categoryLabel, onClose }) {
             )}
 
             <button type="button" className="product-panel__cta" aria-disabled="true">
-              Ajouter au panier
+              {t('shop.addToCart')}
             </button>
-            <p className="product-panel__note">Boutique en ligne bientôt disponible.</p>
+            <p className="product-panel__note">{t('shop.comingSoon')}</p>
           </div>
         </div>
       </div>

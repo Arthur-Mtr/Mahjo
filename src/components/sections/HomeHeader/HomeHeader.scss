@@ -205,6 +205,50 @@
   }
 }
 
+// Sélecteur de langue (voir ui/LanguageSwitcher). Deux exemplaires, un seul visible à la
+// fois : sous le menu sur tablette et desktop (`--nav`, dans la navigation), et dans la
+// barre du haut sur téléphone, à gauche du hamburger (`--bar`), là où le menu est masqué.
+.home-header {
+  // La navigation devient une colonne : la liste des liens, puis le sélecteur dessous.
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+
+    @include from(lg) {
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+  }
+
+  // Desktop : « FR » s'aligne sur le bord gauche du texte des liens, et non sur la zone de
+  // toucher de son bouton (d'où la marge négative, égale au padding du bouton).
+  &__language--nav {
+    @include from(lg) {
+      margin-left: -0.5rem;
+    }
+  }
+
+  &__language--bar {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    // Doit rester APRÈS le `display: flex` de `&__nav` ci-dessus (même poids : le dernier gagne),
+    // sinon le menu permanent réapparaît sur téléphone en plus du hamburger.
+    &__nav {
+      display: none;
+    }
+
+    &__language--bar {
+      display: inline-flex;
+      margin-left: auto;
+      margin-right: 0.35rem;
+    }
+  }
+}
+
 // Menu plein écran du téléphone (ouvert par le hamburger de HomeHeader). Rendu
 // dans <body>, donc hors de `.home-header` : d'où ces règles à la racine. Même
 // rouge que le fond du site, qui recouvre entièrement la page.

@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
+import { reopenConsent } from '../../../consent/consent'
 import { contactEmail } from '../../../data/contact'
 import './SiteFooter.scss'
 
@@ -9,6 +11,7 @@ import './SiteFooter.scss'
  * (data/contact.js) et le lien vers /mentions-legales.
  */
 function SiteFooter() {
+  const { t } = useTranslation()
   const year = new Date().getFullYear()
 
   return (
@@ -16,11 +19,15 @@ function SiteFooter() {
       <p className="site-footer__copy">© {year} MAHJO</p>
       <div className="site-footer__links">
         <a className="site-footer__link" href={`mailto:${contactEmail}`}>
-          Contact : <span className="site-footer__email">{contactEmail}</span>
+          {t('footer.contact')} <span className="site-footer__email">{contactEmail}</span>
         </a>
         <Link className="site-footer__link" to="/mentions-legales">
-          Mentions légales
+          {t('footer.legal')}
         </Link>
+        {/* Rouvre le bandeau de consentement : changer d'avis doit rester aussi simple que de choisir. */}
+        <button type="button" className="site-footer__link site-footer__button" onClick={reopenConsent}>
+          {t('footer.cookies')}
+        </button>
       </div>
     </footer>
   )

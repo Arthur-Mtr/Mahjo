@@ -2,14 +2,19 @@
 // que les renvoie l'API Storefront de Shopify (voir services/shopify.js) : les produits
 // d'exemple de data/shop.js ont la même forme.
 
+/** Réglage régional des prix pour une langue du site : « 35 € » en français, « €35 » en anglais. */
+export const priceLocale = (language) => (language === 'en' ? 'en-GB' : 'fr-FR')
+
 /**
- * Prix d'un produit, prêt à afficher : « 35 € », « 18,50 € ».
+ * Prix d'un produit, prêt à afficher : « 35 € », « 18,50 € » (ou « €35 », « €18.50 » en anglais).
+ * Seule l'écriture change : le montant et la devise viennent de Shopify, sans conversion.
  *
- * @param money  { amount: '35.00', currencyCode: 'EUR' } (format Shopify).
+ * @param money   { amount: '35.00', currencyCode: 'EUR' } (format Shopify).
+ * @param locale  Réglage régional (voir `priceLocale`) ; français par défaut.
  */
-export function formatPrice({ amount, currencyCode }) {
+export function formatPrice({ amount, currencyCode }, locale = 'fr-FR') {
   const value = Number(amount)
-  return new Intl.NumberFormat('fr-FR', {
+  return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: currencyCode,
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
@@ -17,7 +22,7 @@ export function formatPrice({ amount, currencyCode }) {
 }
 
 /** Prix à afficher pour un produit (le plus bas de ses variantes). */
-export const productPrice = (product) => formatPrice(product.priceRange.minVariantPrice)
+export const productPrice = (product, locale) => formatPrice(product.priceRange.minVariantPrice, locale)
 
 /** « 01 », « 02 »... : le numéro d'une catégorie d'après sa place dans la liste. */
 export const categoryNumber = (index) => String(index + 1).padStart(2, '0')
@@ -39,7 +44,7 @@ const normalizeName = (name) =>
  */
 export function fromShopifyProduct(product) {
   const images = product.images.length
-    ? product.images.map(({ url, altText }) => ({ url, altText: altText ?? '' }))
+    ? product.images.map(({ url, altText }) => ({ url, altText: altText || product.title }))
     : [{ url: null, altText: '', placeholder: `Photo ${product.title}` }]
 
   return { ...product, images }

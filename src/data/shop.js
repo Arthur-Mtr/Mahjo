@@ -12,6 +12,11 @@
 //                 on le gardera ici, indexé par `handle`.
 //   product     ← un produit de la collection :
 //                   - `id`, `handle`, `title`, `description` : comme chez Shopify ;
+//                   - `example: true`       : propre au site. Marque un produit d'EXEMPLE : sa
+//                                             description est traduite par le site (clés
+//                                             `shop.examples.<handle>`). Un vrai produit de Shopify
+//                                             n'a pas ce champ : son texte s'affiche tel que Shopify
+//                                             le fournit, sans traduction fabriquée ;
 //                   - `availableForSale`    : `false` grise le produit (« Épuisé ») ;
 //                   - `priceRange.minVariantPrice` : { amount: '35.00', currencyCode: 'EUR' } ;
 //                   - `options`             : [{ name: 'Taille', values: ['S', 'M'] }].
@@ -48,6 +53,7 @@ export const shopCollections = [
     products: [
       {
         id: 'gid://shopify/Product/t-shirt-basique',
+        example: true, // produit d'exemple : sa description est traduite (voir i18n/locales, `shop.examples`)
         handle: 't-shirt-basique',
         title: 'T-shirt',
         description: 'Un essentiel de la collection MAHJO. Description détaillée (matière, coupe) à venir.',
@@ -58,6 +64,7 @@ export const shopCollections = [
       },
       {
         id: 'gid://shopify/Product/tote-bag',
+        example: true, // produit d'exemple : sa description est traduite (voir i18n/locales, `shop.examples`)
         handle: 'tote-bag',
         title: 'Tote bag',
         description: 'Un essentiel de la collection MAHJO. Description détaillée (matière, dimensions) à venir.',
@@ -76,6 +83,7 @@ export const shopCollections = [
     products: [
       {
         id: 'gid://shopify/Product/t-shirt-edition-limitee',
+        example: true, // produit d'exemple : sa description est traduite (voir i18n/locales, `shop.examples`)
         handle: 't-shirt-edition-limitee',
         title: 'T-shirt',
         description: 'Une pièce de l’édition limitée MAHJO. Description détaillée (matière, tirage) à venir.',
@@ -86,6 +94,7 @@ export const shopCollections = [
       },
       {
         id: 'gid://shopify/Product/mug',
+        example: true, // produit d'exemple : sa description est traduite (voir i18n/locales, `shop.examples`)
         handle: 'mug',
         title: 'Mug',
         description: 'Une pièce de l’édition limitée MAHJO. Description détaillée (matière, contenance) à venir.',
@@ -104,6 +113,7 @@ export const shopCollections = [
     products: [
       {
         id: 'gid://shopify/Product/hoodie',
+        example: true, // produit d'exemple : sa description est traduite (voir i18n/locales, `shop.examples`)
         handle: 'hoodie',
         title: 'Hoodie',
         description: 'La pièce signature de la collection MAHJO. Description détaillée (matière, coupe) à venir.',

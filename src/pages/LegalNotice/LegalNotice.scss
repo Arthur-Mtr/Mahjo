@@ -12,6 +12,26 @@
   padding: $space-md $page-gutter $space-xl;
   color: $color-white-soft;
 
+  // Ligne du haut : le lien de retour à gauche, le sélecteur de langue à droite.
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-sm;
+  }
+
+  // Message affiché en anglais : le texte juridique n'existe qu'en français.
+  &__notice {
+    max-width: 44rem;
+    margin: $space-md auto 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba($color-white, 0.25);
+    font-family: $font-body;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: $color-white-soft;
+  }
+
   // Petit lien de retour, en haut à gauche, dans l'écriture des libellés d'interface.
   &__back {
     display: inline-block;

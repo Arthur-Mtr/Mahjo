@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import FrameMarks from '../../ui/FrameMarks/FrameMarks'
+import { useConsent } from '../../../consent/consent'
+import { currentLanguage } from '../../../i18n'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { clips } from '../../../data/clips'
 import './ClipsSection.scss'
@@ -30,10 +33,17 @@ const handleError = (event) => {
  * ou sur une carte le lance aussi, avec le son cette fois (c'est le visiteur qui le demande).
  * Si le visiteur a réduit les animations, rien ne se lance tout seul. Le contenu (clips,
  * titres) est dans data/clips.js.
+ *
+ * Le lecteur est fourni par YouTube (Google) : la lecture automatique n'a donc lieu que si le
+ * visiteur a ACCEPTÉ les vidéos YouTube (bandeau de consentement, voir consent/consent.js). Sans
+ * accord, rien n'est chargé tout seul ; le bouton lecture reste utilisable, et une courte note
+ * précise ce que le clic charge.
  */
 function ClipsSection() {
+  const { t, i18n } = useTranslation()
   const playerRef = useRef(null)
   const prefersReducedMotion = usePrefersReducedMotion()
+  const consented = useConsent().media === true
   const [selected, setSelected] = useState(0)
   // Le lecteur YouTube n'est monté qu'une fois qu'on a demandé la lecture.
   const [playing, setPlaying] = useState(false)
@@ -41,10 +51,11 @@ function ClipsSection() {
   const [muted, setMuted] = useState(false)
   const clip = clips[selected]
 
-  // Lecture automatique, muette : dès que la moitié du lecteur est à l'écran.
+  // Lecture automatique, muette : dès que la moitié du lecteur est à l'écran, si le visiteur a
+  // accepté les vidéos YouTube.
   useEffect(() => {
     const player = playerRef.current
-    if (!player || playing || prefersReducedMotion) return undefined
+    if (!player || playing || prefersReducedMotion || !consented) return undefined
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -56,7 +67,12 @@ function ClipsSection() {
     )
     observer.observe(player)
     return () => observer.disconnect()
-  }, [playing, prefersReducedMotion])
+  }, [playing, prefersReducedMotion, consented])
+
+  // Le lecteur est à l'écran s'il a été demandé. Exception : le visiteur retire son accord (lien
+  // « Cookies » du pied de page) alors qu'un clip s'était lancé tout seul (muet) : le lecteur est
+  // retiré. Un clip lancé par un clic (avec le son) reste affiché.
+  const showPlayer = playing && (consented || !muted)
 
   // Un clic du visiteur (carte ou bouton lecture) : le clip se lance, avec le son.
   const play = (index = selected) => {
@@ -67,23 +83,23 @@ function ClipsSection() {
 
   const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(clip.youtubeId)}?autoplay=1${
     muted ? '&mute=1' : ''
-  }&playsinline=1&rel=0&modestbranding=1`
+  }&playsinline=1&rel=0&modestbranding=1&hl=${currentLanguage(i18n)}`
 
   return (
     <section id="clips" className="clips" aria-labelledby="clips-title">
       <h2 id="clips-title" className="sr-only">
-        Clips
+        {t('clips.heading')}
       </h2>
 
       <div ref={playerRef} className="clips__player" style={{ '--ratio': clip.ratio ?? 16 / 9 }}>
         <div className="clips__frame">
-          {playing ? (
+          {showPlayer ? (
             // `key` : changer de clip recrée le lecteur, qui charge alors le nouveau.
             <iframe
               key={clip.id}
               className="clips__media"
               src={src}
-              title={`Clip : ${clip.title}`}
+              title={t('clips.player', { title: clip.title })}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               referrerPolicy="strict-origin-when-cross-origin"
             />
@@ -91,7 +107,8 @@ function ClipsSection() {
             <button
               type="button"
               className="clips__facade"
-              aria-label={`Lire le clip : ${clip.title}`}
+              aria-label={t('clips.play', { title: clip.title })}
+              aria-describedby={consented ? undefined : 'clips-notice'}
               onClick={() => play()}
             >
               <img
@@ -108,16 +125,21 @@ function ClipsSection() {
               </span>
             </button>
           )}
+          {!showPlayer && !consented && (
+            <p id="clips-notice" className="clips__notice">
+              {t('clips.notice')}
+            </p>
+          )}
         </div>
         <FrameMarks className="clips__marks" />
       </div>
 
       <p className="clips__caption">
-        <span className="clips__kind">Clip officiel</span>
+        <span className="clips__kind">{t('clips.official')}</span>
         <span className="clips__title">{clip.title}</span>
       </p>
 
-      <ul className="clips__list" aria-label="Choisir un clip" style={{ '--count': clips.length }}>
+      <ul className="clips__list" aria-label={t('clips.choose')} style={{ '--count': clips.length }}>
         {clips.map((item, index) => (
           <li key={item.id} className="clips__item">
             {item.youtubeId ? (

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
 import { socials } from '../../../data/home'
 import './SocialLinks.scss'
@@ -15,8 +17,10 @@ import './SocialLinks.scss'
  * qu'à donner à l'icône sa largeur (selon le format de l'image).
  */
 function SocialLinks() {
+  const { t } = useTranslation()
+
   return (
-    <nav className="social-nav" aria-label="Réseaux sociaux">
+    <nav className="social-nav" aria-label={t('header.social')}>
       <ul className="social">
         {socials.map(({ label, href, icon, size = 1 }) => (
           <li key={label}>

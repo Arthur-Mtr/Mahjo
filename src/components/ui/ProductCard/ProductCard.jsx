@@ -1,5 +1,8 @@
+import { useTranslation } from 'react-i18next'
+
 import NewsImage from '../NewsImage/NewsImage'
-import { productPrice } from '../../../lib/shop'
+import { currentLanguage } from '../../../i18n'
+import { priceLocale, productPrice } from '../../../lib/shop'
 import './ProductCard.scss'
 
 /**
@@ -14,8 +17,9 @@ import './ProductCard.scss'
  * @param className  Classe(s) supplémentaires, pour que le parent positionne ou anime la carte.
  */
 function ProductCard({ product, featured = false, onOpen, className = '' }) {
+  const { t, i18n } = useTranslation()
   const [image] = product.images
-  const price = productPrice(product)
+  const price = productPrice(product, priceLocale(currentLanguage(i18n)))
   const classes = ['product-card', featured ? 'product-card--featured' : '', className].filter(Boolean).join(' ')
 
   return (
@@ -30,13 +34,13 @@ function ProductCard({ product, featured = false, onOpen, className = '' }) {
           className="product-card__image"
         />
         <span className="product-card__more" aria-hidden="true">
-          Voir
+          {t('shop.view')}
         </span>
       </div>
 
       <div className="product-card__info">
         <h4 className="product-card__title">{product.title}</h4>
-        <p className="product-card__price">{product.availableForSale ? price : 'Épuisé'}</p>
+        <p className="product-card__price">{product.availableForSale ? price : t('shop.soldOut')}</p>
       </div>
 
       {/* Le bouton qui recouvre la carte : un seul élément à atteindre au clavier. */}
@@ -44,7 +48,7 @@ function ProductCard({ product, featured = false, onOpen, className = '' }) {
         type="button"
         className="product-card__hit"
         aria-haspopup="dialog"
-        aria-label={`Voir le détail : ${product.title}, ${price}`}
+        aria-label={t('shop.viewDetails', { title: product.title, price })}
         onClick={() => onOpen(product)}
       />
     </article>

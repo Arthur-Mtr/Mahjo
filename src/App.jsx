@@ -1,6 +1,10 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
+import { Analytics } from '@vercel/analytics/react'
+
+import ConsentBanner from './components/ui/ConsentBanner/ConsentBanner'
 import { useLenis } from './hooks/useLenis'
 import Home from './pages/Home/Home'
 import LegalNotice from './pages/LegalNotice/LegalNotice'
@@ -17,6 +21,7 @@ import LegalNotice from './pages/LegalNotice/LegalNotice'
  *   la page "Mentions légales" ("/mentions-legales"), liée depuis le footer.
  */
 function App() {
+  const { t } = useTranslation()
   const lenisRef = useLenis()
   const { pathname } = useLocation()
 
@@ -36,7 +41,7 @@ function App() {
           sauter directement au contenu sans devoir tabuler sur le logo à
           chaque page. Voir la classe .skip-link. */}
       <a className="skip-link" href="#main-content">
-        Aller au contenu
+        {t('common.skipToContent')}
       </a>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -47,6 +52,12 @@ function App() {
             déclarer sa route ci-dessus, avant celle-ci qui capte tout le reste. */}
         <Route path="*" element={<Navigate to="/" replace state={{ startOpen: true }} />} />
       </Routes>
+      {/* Bandeau de consentement aux vidéos YouTube (voir consent/consent.js). */}
+      <ConsentBanner />
+      {/* Mesure d'audience Vercel : sans cookie, donc sans consentement à demander. À activer aussi
+          dans le tableau de bord Vercel (projet > Analytics). Si on la remplace un jour par un
+          outil à cookies (Google Analytics...), il faudra le soumettre au consentement. */}
+      <Analytics />
     </>
   )
 }

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { useTranslation } from 'react-i18next'
 
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
 import NewsImage from '../../ui/NewsImage/NewsImage'
@@ -30,6 +31,7 @@ function renderSegment(segment, index) {
  * @param manifesto  { quote, caption } (voir data/news.js).
  */
 function NewsArticle({ article, manifesto }) {
+  const { t } = useTranslation()
   const rootRef = useRef(null)
   const { paragraphs, image, listen } = article
 
@@ -78,7 +80,7 @@ function NewsArticle({ article, manifesto }) {
   return (
     <section ref={rootRef} className="news-article" aria-labelledby="news-article-title">
       <h3 id="news-article-title" className="sr-only">
-        Présentation du morceau
+        {t('news.articleTitle')}
       </h3>
 
       <div className="news-article__inner">
