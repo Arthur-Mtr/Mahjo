@@ -13,8 +13,8 @@ import secondaryWomanKaLead from '../assets/images/news/secondary-woman-ka-lead.
 //   - `title` / `titleLines` : le titre (le nom du morceau, jamais traduit), et sa coupe en lignes
 //                  sur téléphone (sur grand écran, les lignes se suivent sur une seule) ;
 //   - `heroImage`, `article.image` : les deux emplacements photo (voir ci-dessous) ;
-//   - `manifesto.quote` : la citation, dans sa langue d'origine (le créole de MAHJO) : elle n'est
-//                  pas traduite ;
+//   - la citation du manifeste (créole de MAHJO, jamais traduite) : dans les textes des deux
+//                  langues (`news.quote`), car sa mise en forme (guillemets, retour à la ligne) change ;
 //   - `article`  : la photo secondaire et l'adresse du bouton d'écoute.
 //
 // Emplacements photo (composant ui/NewsImage) :
@@ -46,10 +46,6 @@ export const newsItems = [
       mobileRatio: '4 / 5', // sur téléphone, un cadre plus haut : 16/9 y serait une bande très basse
       position: '12% 50%', // sur téléphone, le cadrage garde la chaise et MAHJO (à gauche de la photo)
       placeholder: 'IMAGE HERO — WOMAN KA LEAD',
-    },
-
-    manifesto: {
-      quote: '« MWEN PA KA SUIV, MWEN KA LEAD. »',
     },
 
     article: {

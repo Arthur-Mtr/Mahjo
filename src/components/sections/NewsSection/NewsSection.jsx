@@ -35,7 +35,7 @@ function NewsSection() {
     eyebrow: t('news.eyebrow'),
     intro: t('news.intro'),
     heroImage: { ...base.heroImage, alt: t('news.heroAlt') },
-    manifesto: { ...base.manifesto, caption: t('news.manifestoCaption') },
+    manifesto: { quote: t('news.quote'), caption: t('news.manifestoCaption') },
     article: {
       ...base.article,
       paragraphs: t('news.paragraphs', { returnObjects: true }),

@@ -19,9 +19,10 @@ import './NewsManifesto.scss'
 function NewsManifesto({ manifesto }) {
   const rootRef = useRef(null)
 
-  // Les espaces insécables de la citation (autour des guillemets) restent
-  // attachés à leur mot : on ne coupe que sur les espaces normaux.
-  const words = manifesto.quote.split(' ')
+  // La citation peut s'écrire sur plusieurs lignes (un retour à la ligne dans le texte). Les
+  // espaces insécables (autour des guillemets) restent attachés à leur mot : on ne coupe que
+  // sur les espaces normaux.
+  const lines = manifesto.quote.split('\n').map((line) => line.split(' '))
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -47,12 +48,17 @@ function NewsManifesto({ manifesto }) {
   return (
     <div ref={rootRef} className="news-manifesto">
       <blockquote className="news-manifesto__quote">
-        {words.map((word, index) => (
-          <span key={index}>
-            {index > 0 && ' '}
-            <span className="news-manifesto__word">
-              <span className="news-manifesto__word-inner">{word}</span>
-            </span>
+        {lines.map((words, lineIndex) => (
+          <span key={lineIndex}>
+            {lineIndex > 0 && <br />}
+            {words.map((word, index) => (
+              <span key={index}>
+                {index > 0 && ' '}
+                <span className="news-manifesto__word">
+                  <span className="news-manifesto__word-inner">{word}</span>
+                </span>
+              </span>
+            ))}
           </span>
         ))}
       </blockquote>
