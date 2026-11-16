@@ -54,5 +54,5 @@ export const stream = {
 // Zone d'inscription à la newsletter, en bas de l'écran.
 export const newsletter = {
   // Page "politique de confidentialité" liée sous le formulaire.
-  privacyHref: null,
+  privacyHref: '/confidentialite',
 }

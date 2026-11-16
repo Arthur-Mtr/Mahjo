@@ -46,10 +46,16 @@
       "consentRequired": "Please agree to receive the newsletter to subscribe."
     },
     "status": {
-      "success": "Thank you, your subscription has been recorded.",
-      "unavailable": "Newsletter sign-up isn't available yet. Please check back soon.",
-      "error": "Something went wrong and your subscription couldn't be saved. Please try again."
+      "submitting": "Sending…",
+      "accepted": "If your request can be processed, you'll receive a confirmation email. Please check your spam folder too.",
+      "tooMany": "Too many attempts. Please try again in a few minutes.",
+      "unavailable": "The service is temporarily unavailable. Please try again in a few moments.",
+      "error": "Something went wrong and your request couldn't be sent. Please try again."
     }
+  },
+  "newsletterConfirmation": {
+    "title": "Subscription confirmed",
+    "text": "Thank you, your address is confirmed: you'll now receive MAHJO's news by email. You can unsubscribe at any time using the link in every message."
   },
   "news": {
     "heading": "News",
@@ -141,6 +147,7 @@
   "footer": {
     "contact": "Contact:",
     "legal": "Legal notice",
+    "privacy": "Privacy",
     "cookies": "Cookies"
   },
   "consent": {

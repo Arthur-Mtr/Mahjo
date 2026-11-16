@@ -28,6 +28,10 @@ function renderSegment(segment, index) {
  * Route "/mentions-legales" : page de texte simple, accessible depuis le
  * footer. Tout le contenu vient de data/legal.js.
  *
+ * La même mise en page sert aussi à la politique de confidentialité (pages/PrivacyPolicy) : elle
+ * lui passe son propre contenu (data/privacy.js) par les props `title`, `updatedAt` et `sections`.
+ * Sans props, c'est la page « Mentions légales ».
+ *
  * Le texte juridique n'est écrit qu'en français : il n'est volontairement pas traduit (une
  * traduction juridique approximative serait pire que pas de traduction, et elle doit être
  * validée). Quand le site est en anglais, un court message l'indique, et le texte est marqué
@@ -39,7 +43,7 @@ function renderSegment(segment, index) {
  * page n'a pas de porte : elle déclare donc le défilement actif tant qu'elle
  * est affichée.
  */
-function LegalNotice() {
+function LegalNotice({ title = legalTitle, updatedAt = legalUpdatedAt, sections = legalSections }) {
   const { t, i18n } = useTranslation()
   const isFrench = currentLanguage(i18n) === 'fr'
 
@@ -47,12 +51,12 @@ function LegalNotice() {
     const root = document.documentElement
     root.dataset.heroOpen = 'true'
     const previousTitle = document.title
-    document.title = `${legalTitle} — MAHJO`
+    document.title = `${title} — MAHJO`
     return () => {
       delete root.dataset.heroOpen
       document.title = previousTitle
     }
-  }, [])
+  }, [title])
 
   return (
     <div className="legal-page">
@@ -73,11 +77,11 @@ function LegalNotice() {
 
         <article className="legal__content" lang="fr">
           <header className="legal__header">
-            <h1 className="legal__title">{legalTitle}</h1>
-            <p className="legal__updated">{legalUpdatedAt}</p>
+            <h1 className="legal__title">{title}</h1>
+            <p className="legal__updated">{updatedAt}</p>
           </header>
 
-          {legalSections.map((section) => (
+          {sections.map((section) => (
             <section key={section.title} className="legal__section">
               <h2 className="legal__section-title">{section.title}</h2>
               {section.blocks.map((block, i) =>

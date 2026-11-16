@@ -8,7 +8,8 @@ import './SiteFooter.scss'
 /**
  * Pied de page discret, tout en bas de la page d'accueil et de la page
  * "Mentions légales" : la mention de copyright, l'adresse de contact
- * (data/contact.js) et le lien vers /mentions-legales.
+ * (data/contact.js), les liens vers /mentions-legales et /confidentialite, et le lien « Cookies »
+ * qui rouvre le bandeau de consentement.
  */
 function SiteFooter() {
   const { t } = useTranslation()
@@ -23,6 +24,9 @@ function SiteFooter() {
         </a>
         <Link className="site-footer__link" to="/mentions-legales">
           {t('footer.legal')}
+        </Link>
+        <Link className="site-footer__link" to="/confidentialite">
+          {t('footer.privacy')}
         </Link>
         {/* Rouvre le bandeau de consentement : changer d'avis doit rester aussi simple que de choisir. */}
         <button type="button" className="site-footer__link site-footer__button" onClick={reopenConsent}>

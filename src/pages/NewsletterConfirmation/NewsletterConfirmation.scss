@@ -1,0 +1,35 @@
+@use '../../styles/abstracts/variables' as *;
+
+// Page « Inscription confirmée » : voir NewsletterConfirmation.jsx. Elle réutilise la mise en page
+// des mentions légales (classes .legal*) ; ne s'ajoutent ici que le texte et le bouton de retour.
+.newsletter-confirmation {
+  &__text {
+    margin-top: $space-md;
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  // Bouton de retour : même écriture que les boutons du site (filet fin, capitales espacées).
+  &__cta {
+    display: inline-block;
+    margin-top: $space-lg;
+    padding: 0.85rem 1.6rem;
+    border: 1px solid rgba($color-white, 0.55);
+    font-family: $font-body;
+    font-weight: $fw-bold;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $color-white;
+    transition:
+      background $transition-base,
+      color $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      background: $color-white;
+      color: $color-black;
+    }
+  }
+}

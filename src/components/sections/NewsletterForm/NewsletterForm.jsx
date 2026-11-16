@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import ConfigLink from '../../ui/ConfigLink/ConfigLink'
+import { currentLanguage } from '../../../i18n'
 import { newsletter } from '../../../data/home'
 import { subscribeToNewsletter } from '../../../services/newsletter'
 import './NewsletterForm.scss'
@@ -12,10 +13,10 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 // Les messages (erreurs de saisie et réponse de services/newsletter.js) sont des clés de
 // traduction (`newsletter.errors.*`, `newsletter.status.*`) : on garde la clé dans l'état et on la
-// traduit à l'affichage, pour qu'un message déjà affiché suive un changement de langue. Le
-// statut "unavailable" est celui qu'on voit tant qu'aucun service n'est connecté : il est
-// volontairement neutre, jamais présenté comme une réussite.
-const STATUS_KEYS = ['success', 'unavailable', 'error']
+// traduit à l'affichage, pour qu'un message déjà affiché suive un changement de langue.
+// `accepted` est une réponse volontairement neutre (« si votre demande peut être traitée, vous
+// recevrez un e-mail ») : elle ne dit jamais si l'adresse était déjà connue.
+const STATUS_KEYS = ['submitting', 'accepted', 'tooMany', 'unavailable', 'error']
 
 /**
  * Petite carte d'inscription à la newsletter de la homepage : un titre, le
@@ -26,19 +27,24 @@ const STATUS_KEYS = ['success', 'unavailable', 'error']
  * 1. À la soumission, on valide côté navigateur l'adresse e-mail et la case
  *    de consentement, et on affiche l'erreur sous le champ concerné.
  * 2. Si tout est valide, on appelle `subscribeToNewsletter` (services/
- *    newsletter.js — le seul fichier à modifier pour brancher un vrai
- *    service d'emailing) et on affiche un message selon son statut.
+ *    newsletter.js), qui contacte la fonction serveur api/subscribe.js (double opt-in
+ *    Brevo), et on affiche un message selon son statut. Un envoi déjà en cours bloque
+ *    toute nouvelle soumission.
  *
- * Aucun service n'est connecté pour l'instant : le statut est donc toujours
- * "unavailable", et le formulaire le dit honnêtement au lieu de simuler un
- * succès.
+ * Contre les robots : un champ piège invisible (`newsletter__trap`, que seul un robot remplit) et le
+ * temps passé sur le formulaire sont transmis à la fonction serveur.
  */
 function NewsletterForm() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const openedAt = useRef(null) // quand le formulaire s'est affiché (voir « elapsed »)
+  const [trap, setTrap] = useState('') // champ piège : doit rester vide
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState({}) // { email?: clé, consent?: clé } (voir newsletter.errors)
   const [status, setStatus] = useState('idle') // 'idle' | 'submitting' | 'success' | 'unavailable' | 'error'
+  useEffect(() => {
+    openedAt.current = Date.now()
+  }, [])
   const emailRef = useRef(null)
   const consentRef = useRef(null)
 
@@ -53,6 +59,7 @@ function NewsletterForm() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+    if (status === 'submitting') return // pas de double envoi
     setStatus('idle')
 
     const nextErrors = validate()
@@ -62,8 +69,18 @@ function NewsletterForm() {
 
     setStatus('submitting')
     try {
-      const result = await subscribeToNewsletter(email.trim())
+      const result = await subscribeToNewsletter({
+        email: email.trim(),
+        language: currentLanguage(i18n),
+        honeypot: trap,
+        elapsed: openedAt.current === null ? 0 : Date.now() - openedAt.current,
+      })
       setStatus(result.status)
+      if (result.status === 'accepted') {
+        // Demande prise en compte : on vide le formulaire, pour ne pas renvoyer la même demande.
+        setEmail('')
+        setConsent(false)
+      }
     } catch {
       setStatus('error')
     }
@@ -76,6 +93,22 @@ function NewsletterForm() {
     // design) plutôt que les bulles natives du navigateur.
     <form className="newsletter" onSubmit={handleSubmit} noValidate aria-label={t('newsletter.form')}>
       <p className="newsletter__intro">{t('newsletter.title')}</p>
+
+      {/* Champ piège : invisible et ignoré des lecteurs d'écran et du clavier (`inert`, `aria-hidden`),
+          mais présent pour les robots, qui remplissent tous les champs. Un visiteur ne le voit jamais. */}
+      <div className="sr-only" aria-hidden="true" inert>
+        <label>
+          Leave this field empty
+          <input
+            type="text"
+            name="extra_note"
+            tabIndex={-1}
+            autoComplete="off"
+            value={trap}
+            onChange={(event) => setTrap(event.target.value)}
+          />
+        </label>
+      </div>
 
       <div className="newsletter__row">
         <label className="sr-only" htmlFor="newsletter-email">

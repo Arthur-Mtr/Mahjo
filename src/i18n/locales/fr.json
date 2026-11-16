@@ -46,10 +46,16 @@
       "consentRequired": "Veuillez accepter de recevoir la newsletter pour vous inscrire."
     },
     "status": {
-      "success": "Merci, votre inscription est bien enregistrée.",
-      "unavailable": "L'inscription à la newsletter n'est pas encore disponible. Revenez bientôt.",
-      "error": "Une erreur est survenue, votre inscription n'a pas pu être enregistrée. Veuillez réessayer."
+      "submitting": "Envoi en cours…",
+      "accepted": "Si votre demande peut être traitée, vous recevrez un e-mail de confirmation. Pensez à vérifier vos courriers indésirables.",
+      "tooMany": "Trop de tentatives. Veuillez réessayer dans quelques minutes.",
+      "unavailable": "Le service est temporairement indisponible. Veuillez réessayer dans quelques instants.",
+      "error": "Une erreur est survenue, votre demande n'a pas pu être envoyée. Veuillez réessayer."
     }
+  },
+  "newsletterConfirmation": {
+    "title": "Inscription confirmée",
+    "text": "Merci, votre adresse est bien confirmée : vous recevrez désormais les nouvelles de MAHJO par e-mail. Vous pouvez vous désinscrire à tout moment grâce au lien présent dans chaque message."
   },
   "news": {
     "heading": "News",
@@ -141,6 +147,7 @@
   "footer": {
     "contact": "Contact :",
     "legal": "Mentions légales",
+    "privacy": "Confidentialité",
     "cookies": "Cookies"
   },
   "consent": {

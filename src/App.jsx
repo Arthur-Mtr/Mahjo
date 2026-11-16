@@ -8,6 +8,8 @@ import ConsentBanner from './components/ui/ConsentBanner/ConsentBanner'
 import { useLenis } from './hooks/useLenis'
 import Home from './pages/Home/Home'
 import LegalNotice from './pages/LegalNotice/LegalNotice'
+import NewsletterConfirmation from './pages/NewsletterConfirmation/NewsletterConfirmation'
+import PrivacyPolicy from './pages/PrivacyPolicy/PrivacyPolicy'
 
 /**
  * Racine de l'application : met en place ce qui doit être disponible sur
@@ -18,7 +20,9 @@ import LegalNotice from './pages/LegalNotice/LegalNotice'
  *   ouverte : c'est alors qu'on peut défiler vers la section "À propos".
  * - `Routes` : le site tient sur une seule page ("/"), qui contient la
  *   homepage puis les sections "À propos", "Musique" et "News". S'y ajoute
- *   la page "Mentions légales" ("/mentions-legales"), liée depuis le footer.
+ *   la page "Mentions légales" ("/mentions-legales"), liée depuis le footer, la "Politique de
+ *   confidentialité" ("/confidentialite") et la page de remerciement de la newsletter
+ *   ("/newsletter/confirmation").
  */
 function App() {
   const { t } = useTranslation()
@@ -46,6 +50,9 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/mentions-legales" element={<LegalNotice />} />
+        <Route path="/confidentialite" element={<PrivacyPolicy />} />
+        {/* Page où Brevo renvoie le visiteur après le clic de confirmation (voir api/subscribe.js). */}
+        <Route path="/newsletter/confirmation" element={<NewsletterConfirmation />} />
         {/* Toute autre adresse (par ex. les anciennes /about ou /music, dont
             les pages ont été supprimées) ramène à l'accueil, directement sur
             le contenu (voir HeroPinned, `startOpen`). Pour ajouter une page :
