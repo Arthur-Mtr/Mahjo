@@ -103,6 +103,47 @@ await test('accepte le site avec ou sans www, et le déploiement en cours', asyn
     assert.equal((await call({ headers: { origin }, env })).code, 200, origin)
   }
 })
+await test('le site officiel reste autorisé quelle que soit la valeur de SITE_URL (même mal réglée)', async () => {
+  for (const SITE_URL of [undefined, '', 'https://mahjomusic.com', 'https://www.mahjomusic.com/', 'www.mahjomusic.com', 'n importe quoi', 'https://mahjo-abc.vercel.app', 'http://www.mahjomusic.com']) {
+    for (const origin of ['https://www.mahjomusic.com', 'https://mahjomusic.com']) {
+      mockBrevo({ lookup: json(200, {}) })
+      const res = await call({ headers: { origin }, env: { ...baseEnv, SITE_URL } })
+      assert.equal(res.code, 200, `${origin} avec SITE_URL=${SITE_URL}`)
+    }
+  }
+})
+await test("SITE_URL AJOUTE son adresse aux origines autorisées et sert de base à la page de retour", async () => {
+  mockBrevo({ lookup: json(404), doi: json(201) })
+  const env = { ...baseEnv, SITE_URL: 'https://mahjo-abc.vercel.app/' }
+  assert.equal((await call({ headers: { origin: 'https://mahjo-abc.vercel.app' }, env })).code, 200)
+  assert.equal(JSON.parse(calls[1].init.body).redirectionUrl, 'https://mahjo-abc.vercel.app/newsletter/confirmation?lang=en')
+  assert.equal((await call({ headers: { origin: 'https://autre-site.example' }, env })).code, 403)
+})
+await test("repli sur Referer sans Origin (ou avec Origin « null »), mais Origin l'emporte quand il est là", async () => {
+  const official = 'https://www.mahjomusic.com/?x=1'
+  for (const [headers, expected] of [
+    [{ referer: official }, 200],
+    [{ origin: 'null', referer: official }, 200],
+    [{ referer: 'https://autre-site.example/page' }, 403],
+    [{ origin: 'null', referer: 'https://autre-site.example/' }, 403],
+    [{ origin: 'https://autre-site.example', referer: official }, 403], // Origin étranger : le Referer légitime ne rattrape rien
+    [{ referer: 'pas une adresse' }, 403],
+    [{ origin: 'null' }, 403],
+    [{}, 403],
+  ]) {
+    mockBrevo({ lookup: json(200, {}) })
+    assert.equal((await call({ headers })).code, expected, JSON.stringify(headers))
+  }
+})
+await test("une origine refusée est notée dans le journal (diagnostic), sans clé ni adresse e-mail", async () => {
+  mockBrevo({})
+  await call({ headers: { origin: 'https://autre-site.example' } })
+  const line = outputs.find((o) => o.includes('origin_rejected'))
+  assert.ok(line, 'événement origin_rejected absent')
+  assert.ok(line.includes('https://autre-site.example'))
+  assert.ok(!line.includes(SECRET) && !/visiteur/i.test(line))
+  noBrevoCall()
+})
 await test("localhost refusé, sauf s'il est listé dans ALLOWED_ORIGINS (essai avec vercel dev)", async () => {
   mockBrevo({ lookup: json(200, {}) })
   for (const env of [baseEnv, { ...baseEnv, VERCEL_ENV: 'development' }, { ...baseEnv, VERCEL_ENV: 'production' }]) {

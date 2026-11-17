@@ -25,7 +25,7 @@ Les campagnes, modèles et listes se gèrent dans Brevo : aucune intervention da
 | --- | --- | --- |
 | `BREVO_API_KEY` | oui | Clé API Brevo (type **Secret**). Déjà enregistrée en Production. |
 | `BREVO_DOI_TEMPLATE_ID` | oui | Identifiant **numérique** du modèle de confirmation. **À ajouter** quand le modèle existera. |
-| `SITE_URL` | non | Adresse du site pour la page de retour. Défaut : `https://www.mahjomusic.com`. |
+| `SITE_URL` | non | Adresse du site pour la page de retour après confirmation. Défaut : `https://www.mahjomusic.com`. **Inutile à régler** pour le site officiel. Elle **s'ajoute** aux origines autorisées sans jamais remplacer le site officiel. |
 | `ALLOWED_ORIGINS` | non | Autres origines autorisées à appeler la fonction (séparées par des virgules). Le site (avec ou sans `www`) est toujours autorisé ; `localhost` ne l'est **jamais** par défaut (voir « En local »). |
 
 Ne **jamais** préfixer ces variables par `VITE_` : elles seraient incluses dans le code envoyé aux visiteurs.
@@ -74,7 +74,11 @@ fonction ne s'en remet pas à Brevo et applique elle-même cette règle prudente
 En place :
 
 - Méthode `POST` seulement, taille limitée, validation de l'e-mail et du consentement côté serveur.
-- Vérification de l'origine de la requête : un garde-fou, **pas** une authentification (un script peut l'imiter).
+- Vérification de l'origine de la requête : un garde-fou, **pas** une authentification (un script peut l'imiter). L'en-tête `Origin` est
+  comparé à une liste fermée : `https://www.mahjomusic.com` et `https://mahjomusic.com` (toujours autorisés, quelle que soit la
+  configuration), plus ce qu'ajoutent `SITE_URL`, `ALLOWED_ORIGINS` et l'adresse du déploiement en cours. Sans `Origin` (ou avec
+  `null`), l'origine du `Referer` sert de repli ; un `Origin` étranger n'est jamais rattrapé par un `Referer` légitime. Une origine
+  refusée est notée dans le journal (`origin_rejected`, avec l'adresse refusée) pour le diagnostic.
 - Champ piège invisible (`extraNote`, au nom neutre pour que les gestionnaires de mots de passe ne le remplissent pas) et temps minimal de remplissage : un robot repéré reçoit la réponse neutre, sans appel à Brevo.
   Ces deux indices viennent du navigateur et restent contournables.
 - Délai maximal de 4 s par appel à Brevo (deux appels de suite : le total reste sous les 10 s d'une fonction Vercel) ; erreurs de Brevo jamais transmises au visiteur ; aucun journal contenant clé ou adresse.

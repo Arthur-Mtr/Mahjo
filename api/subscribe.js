@@ -11,8 +11,9 @@
 // Variables d'environnement (SERVEUR uniquement, jamais préfixées VITE_) :
 //   - BREVO_API_KEY           (obligatoire) clé API Brevo ;
 //   - BREVO_DOI_TEMPLATE_ID   (obligatoire) identifiant numérique du modèle de confirmation ;
-//   - SITE_URL                (facultatif)  adresse du site, pour la page de retour.
-//                                           Par défaut : https://www.mahjomusic.com ;
+//   - SITE_URL                (facultatif)  adresse du site, pour la page de retour du double opt-in.
+//                                           Par défaut : https://www.mahjomusic.com. Elle s'AJOUTE aux origines
+//                                           autorisées : le site officiel reste toujours autorisé ;
 //   - ALLOWED_ORIGINS         (facultatif)  autres origines autorisées, séparées par des virgules
 //                                           (par ex. http://localhost:3000 pour un essai avec `vercel dev`).
 // Si l'une des deux premières manque, la fonction répond « indisponible » SANS contacter Brevo.
@@ -53,13 +54,36 @@ function siteUrl(env) {
   }
 }
 
-/** Origines autorisées à appeler la fonction (le site, sa variante avec/sans « www », le déploiement en cours). */
+/** L'origine d'une adresse, avec et sans « www » : https://www.exemple.fr → [https://www.exemple.fr, https://exemple.fr]. */
+function withAndWithoutWww(url) {
+  const { protocol, hostname, origin } = new URL(url)
+  return [origin, `${protocol}//${hostname.startsWith('www.') ? hostname.slice(4) : `www.${hostname}`}`]
+}
+
+/**
+ * D'où vient la demande : l'en-tête Origin (envoyé par les navigateurs pour un POST) ; à défaut (ou si le
+ * navigateur envoie « null »), l'origine de l'en-tête Referer. Si les deux sont absents : chaîne vide.
+ * Quand Origin est présent il prime : un Referer légitime ne rattrape jamais un Origin étranger.
+ */
+function requestOrigin(req) {
+  const origin = req.headers.origin
+  if (origin && origin !== 'null') return origin
+  try {
+    return req.headers.referer ? new URL(req.headers.referer).origin : ''
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Origines autorisées à appeler la fonction :
+ *   - le site OFFICIEL (DEFAULT_SITE_URL), avec et sans « www » : toujours autorisé, quelle que soit la
+ *     configuration (une variable mal réglée ne doit jamais empêcher le vrai site de fonctionner) ;
+ *   - ce que SITE_URL, ALLOWED_ORIGINS et les adresses du déploiement en cours AJOUTENT à cette liste.
+ */
 function isAllowedOrigin(origin, env) {
   if (!origin) return false
-  const allowed = new Set()
-  const site = new URL(siteUrl(env))
-  allowed.add(site.origin)
-  allowed.add(`${site.protocol}//${site.hostname.startsWith('www.') ? site.hostname.slice(4) : `www.${site.hostname}`}`)
+  const allowed = new Set([...withAndWithoutWww(DEFAULT_SITE_URL), ...withAndWithoutWww(siteUrl(env))])
   for (const host of [env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL]) {
     if (host) allowed.add(`https://${host}`)
   }
@@ -102,9 +126,27 @@ function brevoFetch(path, { method, body }, env) {
   })
 }
 
+/**
+ * Ce que Brevo répond en cas d'erreur, SANS donnée personnelle, pour le journal du serveur (diagnostic) :
+ * son code et son message, dont les adresses e-mail et la clé API sont masquées, et raccourcis.
+ * Ce détail n'est JAMAIS transmis au visiteur.
+ */
+function brevoErrorDetails(body, env) {
+  const mask = (text) => {
+    let safe = String(text).replace(/[^\s@"']+@[^\s@"']+/g, '<email>')
+    if (env.BREVO_API_KEY) safe = safe.split(env.BREVO_API_KEY).join('<key>')
+    return safe.slice(0, 200)
+  }
+  return {
+    brevoCode: typeof body?.code === 'string' ? mask(body.code) : undefined,
+    brevoMessage: typeof body?.message === 'string' ? mask(body.message) : undefined,
+  }
+}
+
 /** Réponse d'erreur du visiteur d'après le statut HTTP de Brevo (le détail n'est jamais transmis). */
-function failFromBrevo(res, httpStatus, event) {
-  log(event, { brevoStatus: httpStatus })
+async function failFromBrevo(res, response, event, env) {
+  const httpStatus = response.status
+  log(event, { brevoStatus: httpStatus, ...brevoErrorDetails(await response.json().catch(() => null), env) })
   if (httpStatus === 429) return reply(res, 429, 'tooMany')
   // Clé refusée ou droits insuffisants : un problème de configuration, pas du visiteur.
   if (httpStatus === 401 || httpStatus === 403 || httpStatus >= 500) return reply(res, 503, 'unavailable')
@@ -124,8 +166,14 @@ export default async function handler(req, res) {
 
   // 2. Origine de la requête : un garde-fou contre les appels depuis d'autres sites, PAS une
   // authentification (un script peut écrire n'importe quelle origine).
-  if (!isAllowedOrigin(req.headers.origin, env)) {
-    log('origin_rejected')
+  const origin = requestOrigin(req)
+  if (!isAllowedOrigin(origin, env)) {
+    // Ce sont des adresses de sites, pas des données personnelles : on les note pour le diagnostic.
+    log('origin_rejected', {
+      origin: origin.slice(0, 100) || 'absent',
+      originHeader: String(req.headers.origin ?? 'absent').slice(0, 100),
+      siteUrlSet: Boolean(env.SITE_URL),
+    })
     return reply(res, 403, 'error')
   }
 
@@ -180,7 +228,7 @@ export default async function handler(req, res) {
     })
     return reply(res, 200, 'accepted')
   }
-  if (lookup.status !== 404) return failFromBrevo(res, lookup.status, 'lookup_error')
+  if (lookup.status !== 404) return failFromBrevo(res, lookup, 'lookup_error', env)
 
   // 8. Contact inconnu : on demande à Brevo d'envoyer l'e-mail de confirmation (double opt-in).
   // Brevo n'ajoute le contact à la liste 3 qu'après le clic sur le lien du visiteur.
@@ -212,8 +260,8 @@ export default async function handler(req, res) {
     if (error.code === 'duplicate_request' || /already processed/i.test(String(error.message))) {
       return reply(res, 200, 'accepted')
     }
-    log('doi_rejected', { brevoStatus: 400, brevoCode: typeof error.code === 'string' ? error.code : undefined })
+    log('doi_rejected', { brevoStatus: 400, ...brevoErrorDetails(error, env) })
     return reply(res, 502, 'error')
   }
-  return failFromBrevo(res, doi.status, 'doi_error')
+  return failFromBrevo(res, doi, 'doi_error', env)
 }
