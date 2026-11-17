@@ -17,7 +17,7 @@ const contactEmail = { text: 'contact@mahjomusic.com', href: 'mailto:contact@mah
 
 export const legalTitle = 'Mentions légales'
 
-export const legalUpdatedAt = 'Dernière mise à jour : 12 novembre 2026'
+export const legalUpdatedAt = 'Dernière mise à jour : 17 novembre 2026'
 
 export const legalSections = [
   {
@@ -142,12 +142,17 @@ export const legalSections = [
     blocks: [
       {
         p: [
-          "Le site peut utiliser des cookies ou autres traceurs nécessaires à son fonctionnement, ainsi que, selon les services effectivement activés, des traceurs de mesure d'audience ou de services tiers.",
+          "Le site ne dépose aucun cookie de lui-même. Il enregistre seulement, dans le stockage local du navigateur du visiteur (sans cookie), son choix de langue lorsqu'il le fait, et son choix concernant les vidéos YouTube, conservé six mois.",
         ],
       },
       {
         p: [
-          'Les informations sur ces technologies et les modalités de gestion du consentement sont présentées dans la politique relative aux cookies, lorsque celle-ci est applicable.',
+          "Les clips sont diffusés par YouTube (Google) : leur lecteur n'est chargé automatiquement qu'avec l'accord du visiteur, donné dans le bandeau « Cookies », ou lorsqu'il clique sur le bouton de lecture. YouTube peut alors déposer des cookies ou collecter des données. Les images d'aperçu des clips sont chargées depuis les serveurs de YouTube dès l'affichage de la page, ce qui leur transmet l'adresse IP du visiteur.",
+        ],
+      },
+      {
+        p: [
+          "La mesure d'audience (Vercel Web Analytics) fonctionne sans cookie. Le visiteur peut modifier son choix à tout moment avec le lien « Cookies » du pied de page. Pour plus d'informations, voir la Politique de confidentialité, accessible depuis le site.",
         ],
       },
     ],

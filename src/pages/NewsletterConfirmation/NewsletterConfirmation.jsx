@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 
@@ -35,18 +35,22 @@ function NewsletterConfirmation() {
     if (LANGUAGES.includes(requestedLanguage) && !hasChosenLanguage()) i18n.changeLanguage(requestedLanguage)
   }, [requestedLanguage, i18n])
 
-  // Même défilement que les mentions légales : pas de porte d'accueil sur cette page.
-  useEffect(() => {
+  // Même défilement que les mentions légales : pas de porte d'accueil sur cette page. Effet « layout »
+  // pour que son retrait passe avant le signal que l'accueil pose en y revenant (voir LegalNotice).
+  useLayoutEffect(() => {
     const root = document.documentElement
     root.dataset.heroOpen = 'true'
+    return () => {
+      delete root.dataset.heroOpen
+    }
+  }, [])
+
+  useEffect(() => {
     const robots = document.createElement('meta')
     robots.name = 'robots'
     robots.content = 'noindex'
     document.head.appendChild(robots)
-    return () => {
-      delete root.dataset.heroOpen
-      robots.remove()
-    }
+    return () => robots.remove()
   }, [])
 
   const title = t('newsletterConfirmation.title')

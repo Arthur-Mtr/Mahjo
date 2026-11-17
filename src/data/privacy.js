@@ -1,24 +1,24 @@
 // Contenu de la page « Politique de confidentialité » (voir pages/PrivacyPolicy), à l'adresse
 // /confidentialite. Même format que data/legal.js : voir l'explication en tête de ce fichier.
 //
-// ⚠️ BROUILLON — À FAIRE VALIDER AVANT PUBLICATION.
-// Ce texte n'a pas de valeur juridique tant qu'il n'a pas été relu par une personne compétente
-// (juriste, ou le délégué à la protection des données s'il y en a un). Il ne reprend que :
-//   - les faits connus du site (formulaire, double opt-in, Brevo, Vercel, identité de l'éditeur, déjà
-//     présente dans les mentions légales) ;
-//   - les droits prévus par le RGPD, qui sont les mêmes pour tous les sites.
-// Tout ce qui dépend d'une décision ou d'un fait non vérifié est écrit en gras sous la forme
-// « [À VALIDER : ...] » : il faut le compléter, puis supprimer la mention. Les repérer avec
-// la recherche « À VALIDER » (ou « À DÉFINIR »). Liste complète dans docs/newsletter-brevo.md.
+// Ce texte ne contient que :
+//   - des faits connus du site (formulaire, double opt-in, services utilisés, identité de l'éditeur, déjà
+//     présente dans les mentions légales) et du code (cookies, stockage local, services tiers) ;
+//   - des informations PUBLIÉES par les prestataires (Brevo, Vercel, OVHcloud), relevées sur leurs pages
+//     officielles le 17 novembre 2026 : leurs sources sont dans docs/newsletter-brevo.md ;
+//   - les droits prévus par le RGPD, identiques pour tous les sites.
+// Rien n'y est supposé : ce que les prestataires ne publient pas (durées de conservation de leurs journaux, lieu
+// d'hébergement de la messagerie...) n'est pas affirmé. À RELIRE si un prestataire, un service ou une pratique
+// change (par exemple l'ouverture de la boutique Shopify, un nouvel outil de mesure d'audience, une suppression
+// manuelle des contacts désinscrits dans Brevo) : le texte doit toujours décrire ce qui se passe réellement.
 //
 // Texte en français seulement (comme les mentions légales) : l'anglais affiche l'avis habituel.
 
 const contactEmail = { text: 'contact@mahjomusic.com', href: 'mailto:contact@mahjomusic.com' }
-const toValidate = (text) => ({ bold: `[À VALIDER : ${text}]` })
 
 export const privacyTitle = 'Politique de confidentialité'
 
-export const privacyUpdatedAt = 'Version provisoire — en attente de validation'
+export const privacyUpdatedAt = 'Dernière mise à jour : 17 novembre 2026'
 
 export const privacySections = [
   {
@@ -26,69 +26,57 @@ export const privacySections = [
     blocks: [
       {
         p: [
-          'Le responsable du traitement des données collectées par le formulaire de newsletter du site MAHJO est la société ',
+          'Le responsable du traitement des données personnelles collectées par le site MAHJO est la société ',
           { bold: 'MILLESIXCENTHUIT' },
           ", société par actions simplifiée dont le siège social est situé Chez SOFRADOM, 282 rue des Pyrénées, 75020 Paris, France (voir les mentions légales du site).",
         ],
       },
       { p: ['Contact pour toute question relative aux données personnelles : ', contactEmail] },
-      { p: [toValidate('désignation ou non d’un délégué à la protection des données, et ses coordonnées le cas échéant')] },
+      { p: ["Aucun délégué à la protection des données n'a été désigné."] },
     ],
   },
   {
-    title: '2. Données collectées',
+    title: '2. Données collectées et finalités',
     blocks: [
+      { p: [{ bold: 'Newsletter.' }, " Votre adresse e-mail est la seule information demandée par le formulaire d'inscription. Elle est utilisée uniquement pour vous envoyer la newsletter de MAHJO : ses actualités, ses concerts, sa boutique et des offres commerciales."] },
       {
         p: [
-          "Lorsque vous vous inscrivez à la newsletter, votre adresse e-mail est la seule information que vous renseignez. Le site ne vous demande ni nom, ni autre donnée.",
+          { bold: 'Preuves de votre inscription.' },
+          " Selon la documentation publiée par Brevo, le service qui envoie nos e-mails, la procédure de double opt-in enregistre la date et l'heure d'envoi de l'e-mail de confirmation ainsi que son contenu, puis, lorsque vous confirmez, la date et l'heure de la confirmation, votre adresse e-mail et votre adresse IP. Ces informations servent à prouver votre consentement.",
         ],
       },
+      { p: [{ bold: 'Messages.' }, " Si vous écrivez à l'adresse de contact, votre adresse e-mail et le contenu de votre message sont utilisés pour vous répondre."] },
       {
         p: [
-          "Le prestataire d'envoi enregistre également les informations liées à la gestion de votre inscription (par exemple l'état de votre inscription et la date de votre confirmation).",
-          ' ',
-          toValidate('liste exacte des données de preuve conservées par Brevo (date et heure, adresse IP éventuelle...)'),
-        ],
-      },
-      { p: ["Le formulaire d'inscription ne dépose aucun cookie."] },
-    ],
-  },
-  {
-    title: '3. Finalité du traitement',
-    blocks: [
-      {
-        p: [
-          "Votre adresse e-mail est utilisée uniquement pour vous envoyer la newsletter de MAHJO et vous informer de ses actualités.",
-          ' ',
-          toValidate('nature précise des envois (sorties, concerts, boutique, autres) et éventuelle mention des offres commerciales'),
+          { bold: 'Visite du site.' },
+          " Comme pour tout site internet, l'hébergeur du site (Vercel) traite des données techniques de connexion, dont votre adresse IP, pour acheminer les pages. Le site mesure aussi sa fréquentation avec Vercel Web Analytics, un outil qui fonctionne sans cookie : selon Vercel, les visiteurs y sont identifiés par une empreinte (hash) créée à partir de la requête, la durée d'une session n'est pas conservée au-delà de 24 heures, et les données enregistrées (date, page consultée, site d'origine, localisation géographique approximative, type d'appareil, système et navigateur) ne sont pas associées à une personne ni à une adresse IP.",
         ],
       },
     ],
   },
   {
-    title: '4. Base légale : votre consentement',
+    title: '3. Base légale : votre consentement',
     blocks: [
       {
         p: [
-          "Le traitement repose sur votre consentement (article 6.1.a du RGPD). Il est recueilli en cochant la case « J'accepte de recevoir la newsletter », qui n'est jamais cochée par défaut, puis confirmé par e-mail (voir ci-dessous).",
+          "L'envoi de la newsletter repose sur votre consentement (article 6.1.a du RGPD). Il est recueilli en cochant la case « J'accepte de recevoir la newsletter », qui n'est jamais cochée par défaut, puis confirmé par e-mail (voir ci-dessous). Le chargement automatique des clips YouTube repose lui aussi sur votre consentement, donné ou refusé dans le bandeau « Cookies ».",
         ],
       },
       { p: ["Vous pouvez retirer votre consentement à tout moment, sans que cela remette en cause les envois déjà effectués."] },
     ],
   },
   {
-    title: '5. Confirmation de l’inscription (double opt-in)',
+    title: '4. Confirmation de l’inscription (double opt-in)',
     blocks: [
       {
         p: [
-          "Après avoir validé le formulaire, vous recevez un e-mail de confirmation. Votre adresse n'est ajoutée à la liste d'envoi qu'une fois que vous avez cliqué sur le lien qu'il contient. Sans ce clic, aucune newsletter ne vous est envoyée.",
+          "Après avoir validé le formulaire, vous recevez un e-mail de confirmation. Votre adresse n'est ajoutée à la liste d'envoi qu'une fois que vous avez cliqué sur le lien qu'il contient ; selon Brevo, ce lien expire au bout de 30 jours. Tant que vous n'avez pas confirmé, aucune newsletter ne vous est envoyée.",
         ],
       },
-      { p: [toValidate('durée de conservation d’une demande jamais confirmée')] },
     ],
   },
   {
-    title: '6. Désinscription',
+    title: '5. Désinscription',
     blocks: [
       {
         p: [
@@ -99,46 +87,72 @@ export const privacySections = [
       },
       {
         p: [
-          "Une fois désinscrit, vous ne recevez plus de newsletter et vous n'êtes pas réinscrit automatiquement.",
-          ' ',
-          toValidate('conservation éventuelle de l’adresse sur une liste de suppression pour respecter votre choix, et sa durée'),
+          "Une fois désinscrit, vous ne recevez plus de newsletter. Pour respecter votre choix et ne jamais vous réinscrire sans votre accord, votre adresse reste enregistrée dans la liste des contacts désinscrits de Brevo, sans autre utilisation. Vous pouvez demander son effacement complet en nous écrivant. Vous n'êtes jamais réinscrit automatiquement : une nouvelle inscription suppose une nouvelle demande, confirmée par e-mail.",
         ],
       },
     ],
   },
   {
-    title: '7. Destinataires et prestataires techniques',
+    title: '6. Destinataires et prestataires techniques',
     blocks: [
-      { p: ["Vos données sont accessibles à la société MILLESIXCENTHUIT, ainsi qu'aux prestataires techniques suivants, qui les traitent pour son compte :"] },
+      { p: ["Vos données sont accessibles à la société MILLESIXCENTHUIT, ainsi qu'aux prestataires techniques suivants, qui interviennent pour son compte :"] },
       {
         list: [
-          [{ bold: 'Brevo' }, " (société Sendinblue SAS) : envoi des e-mails et gestion de la liste d'inscription."],
-          [{ bold: 'Vercel Inc.' }, " : hébergement du site et du service qui transmet votre adresse à Brevo."],
-        ],
-      },
-      { p: [toValidate('contrats de sous-traitance conclus avec chaque prestataire, et autres destinataires éventuels')] },
-    ],
-  },
-  {
-    title: '8. Transferts de données hors de l’Union européenne',
-    blocks: [
-      {
-        p: [
-          "Vercel Inc. est établie aux États-Unis (voir les mentions légales).",
-          ' ',
-          toValidate('lieu d’hébergement des données chez Brevo, et garanties encadrant les transferts hors Union européenne (clauses contractuelles types, cadre de protection des données UE–États-Unis...)'),
+          [{ bold: 'Brevo' }, " (société mère : Brevo SAS, Paris, France) : envoi des e-mails et gestion de la liste d'inscription. Dans son contrat de services, Brevo agit comme sous-traitant pour ces traitements."],
+          [{ bold: 'Vercel Inc.' }, " (États-Unis) : hébergement du site, service qui transmet votre adresse à Brevo lors de l'inscription, et mesure d'audience sans cookie."],
+          [{ bold: 'OVH SAS' }, " (Roubaix, France) : nom de domaine et messagerie de l'adresse de contact."],
+          [{ bold: 'YouTube (Google)' }, " : diffusion des clips vidéo (voir la section Cookies et stockage local)."],
         ],
       },
     ],
   },
   {
-    title: '9. Durée de conservation',
+    title: '7. Transferts de données hors de l’Union européenne',
     blocks: [
       {
         p: [
-          toValidate('durée de conservation des adresses inscrites (par exemple jusqu’à la désinscription, avec suppression après une période d’inactivité à fixer) — À DÉFINIR'),
+          { bold: 'Brevo.' },
+          " Brevo indique stocker les données sur des serveurs sécurisés ; dans la liste publique de ses sous-traitants d'infrastructure, il mentionne, pour l'hébergement, OVH (France) et Google Cloud Platform (France, Belgique). Il indique également que des données personnelles peuvent être transférées hors de l'Espace économique européen, notamment vers les États-Unis et l'Inde, avec des garanties appropriées, et que Brevo, Inc. adhère au cadre de protection des données UE–États-Unis (Data Privacy Framework).",
         ],
       },
+      {
+        p: [
+          { bold: 'Vercel.' },
+          " Vercel Inc. est établie aux États-Unis et indique adhérer au cadre de protection des données UE–États-Unis (Data Privacy Framework) et s'appuyer sur les clauses contractuelles types de la Commission européenne. Par défaut, les fonctions de Vercel s'exécutent à Washington, D.C. (États-Unis) : l'adresse saisie dans le formulaire de newsletter transite donc par ce service avant d'être transmise à Brevo.",
+        ],
+      },
+      {
+        p: [
+          { bold: 'OVH et YouTube (Google).' },
+          " OVH SAS est une société française. Pour YouTube (Google), voir la section suivante.",
+        ],
+      },
+    ],
+  },
+  {
+    title: '8. Cookies et stockage local',
+    blocks: [
+      { p: ["Le site ne dépose aucun cookie de lui-même. Il enregistre seulement, dans le stockage local de votre navigateur (donc sans cookie, et sans quitter votre appareil), deux informations :"] },
+      {
+        list: [
+          ["votre choix de langue (français ou anglais), uniquement lorsque vous le faites vous-même ;"],
+          ["votre choix concernant les clips YouTube, conservé six mois (vous pouvez le modifier à tout moment grâce au lien « Cookies » du pied de page)."],
+        ],
+      },
+      {
+        p: [
+          "Les clips sont diffusés par YouTube (Google). Leur lecteur n'est chargé automatiquement qu'avec votre accord, donné dans le bandeau « Cookies » ; sans accord, il ne se charge que lorsque vous cliquez sur le bouton de lecture. YouTube peut alors déposer des cookies et collecter des données selon sa propre politique. Les images d'aperçu des clips sont, elles, chargées depuis les serveurs de YouTube dès l'affichage de la page, ce qui leur transmet votre adresse IP.",
+        ],
+      },
+      { p: ["La mesure d'audience du site (Vercel Web Analytics) fonctionne sans cookie et ne demande donc pas de consentement. Les polices du site sont hébergées sur le site lui-même."] },
+    ],
+  },
+  {
+    title: '9. Durées de conservation',
+    blocks: [
+      { p: ["Les adresses inscrites à la newsletter sont conservées jusqu'à votre désinscription ; ensuite, votre adresse n'est gardée que dans la liste des désinscrits (voir la section 5), ou effacée si vous le demandez."] },
+      { p: ["Une demande d'inscription que vous ne confirmez pas n'est pas ajoutée à la liste d'envoi (le lien de confirmation expire après 30 jours)."] },
+      { p: ["Les prestataires indiquent leurs propres durées de conservation dans leurs politiques de confidentialité."] },
     ],
   },
   {
@@ -169,17 +183,6 @@ export const privacySections = [
           ').',
         ],
       },
-    ],
-  },
-  {
-    title: '11. Cookies',
-    blocks: [
-      {
-        p: [
-          "L'inscription à la newsletter n'utilise aucun cookie. Le choix de la langue du site est mémorisé sur votre appareil. Les clips YouTube ne se chargent automatiquement qu'avec votre accord, donné ou refusé dans le bandeau « Cookies », que vous pouvez rouvrir à tout moment depuis le pied de page.",
-        ],
-      },
-      { p: [toValidate('articulation avec la politique relative aux cookies mentionnée dans les mentions légales')] },
     ],
   },
 ]

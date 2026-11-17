@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
@@ -47,13 +47,23 @@ function LegalNotice({ title = legalTitle, updatedAt = legalUpdatedAt, sections 
   const { t, i18n } = useTranslation()
   const isFrench = currentLanguage(i18n) === 'fr'
 
-  useEffect(() => {
+  // Défilement actif tant que la page est affichée. C'est un effet « layout » (et non un useEffect) pour
+  // une raison d'ordre : en revenant à l'accueil, HeroPinned pose son propre `data-hero-open` dans un effet
+  // layout de la nouvelle page ; le retrait de celui-ci doit donc avoir lieu AVANT (effets layout de la
+  // page qui part), et non après comme le ferait un useEffect, qui effacerait alors celui de l'accueil et
+  // laisserait la page bloquée.
+  useLayoutEffect(() => {
     const root = document.documentElement
     root.dataset.heroOpen = 'true'
+    return () => {
+      delete root.dataset.heroOpen
+    }
+  }, [])
+
+  useEffect(() => {
     const previousTitle = document.title
     document.title = `${title} — MAHJO`
     return () => {
-      delete root.dataset.heroOpen
       document.title = previousTitle
     }
   }, [title])

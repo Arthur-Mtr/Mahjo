@@ -137,20 +137,40 @@ Utiliser des adresses à soi, jamais celles de tiers. Voir la liste de contrôle
 
 Les variables ne s'appliquent qu'à l'environnement choisi dans Vercel : avec les variables en **Production** seulement, un déploiement de prévisualisation répond « indisponible ». Pour y tester, ajouter aussi les variables en Preview (les inscriptions seraient alors réelles) et activer, dans le projet, l'option « Enable access to System Environment Variables » : la fonction s'en sert (`VERCEL_URL`) pour autoriser l'adresse du déploiement. Si la protection de déploiement de Vercel est active, elle bloque aussi les appels à `/api`.
 
-## Points juridiques à faire valider
+## Politique de confidentialité et mentions légales : ce qui est écrit, et d'où ça vient
 
-La politique de confidentialité (`/confidentialite`, texte dans `src/data/privacy.js`) est un **brouillon**. Les mentions
-`[À VALIDER : …]` y sont visibles : à compléter avec une personne compétente, puis à supprimer **avant la mise en ligne**.
+Le texte (`src/data/privacy.js`, page `/confidentialite`) ne contient que des faits connus du site, des informations publiées par les
+prestataires (relevées sur leurs pages officielles le **17 novembre 2026**) et les droits prévus par le RGPD. Ce n'est pas un avis
+juridique. À relire si un service, un prestataire ou une pratique change.
 
-- Désignation (ou non) d'un délégué à la protection des données.
-- Données de preuve conservées par Brevo (date et heure, adresse IP éventuelle).
-- Nature exacte des envois (actualités, concerts, boutique, offres commerciales).
-- Durée de conservation d'une demande jamais confirmée.
-- Conservation éventuelle d'une adresse désinscrite sur une liste de suppression, et sa durée.
-- Contrats de sous-traitance avec Brevo et Vercel ; autres destinataires éventuels.
-- Lieu d'hébergement des données chez Brevo ; garanties pour les transferts hors Union européenne.
-- Durée de conservation des adresses inscrites.
-- Articulation avec la politique cookies mentionnée dans les mentions légales (article 7).
+| Sujet | Ce que dit le texte | Source officielle |
+| --- | --- | --- |
+| Preuves du double opt-in | Date et heure d'envoi et contenu de l'e-mail de confirmation ; à la confirmation : date et heure, adresse e-mail, adresse IP. Lien valable 30 jours ; avant confirmation, le contact n'est pas ajouté à la liste. | Brevo, article d'aide « Double opt-in (DOI) : what it is and how to track user sign-ups » (help.brevo.com, article 208733449). Il décrit la procédure par formulaire ; la même logique est supposée pour l'appel API utilisé ici. |
+| Rôle de Brevo | Sous-traitant pour l'envoi et la liste. | Conditions d'utilisation de Brevo (brevo.com/legal/termsofuse), annexe 3 « Data Processing Agreement », qui fait partie des conditions. |
+| Hébergement chez Brevo | OVH (France), Google Cloud Platform (France, Belgique) pour l'hébergement. | Même page, tableau « Brevo Infrastructure Sub-Processors ». |
+| Transferts Brevo | Possibles hors EEE, notamment États-Unis et Inde, avec garanties ; Brevo, Inc. adhère au Data Privacy Framework. | Politique de confidentialité de Brevo (brevo.com/legal/privacypolicy). |
+| Vercel | Établi aux États-Unis ; Data Privacy Framework et clauses contractuelles types ; fonctions exécutées par défaut à Washington, D.C. | vercel.com/legal/privacy-policy, vercel.com/docs/security/compliance, vercel.com/docs/functions/configuring-functions/region. |
+| Vercel Web Analytics | Sans cookie ; visiteurs identifiés par une empreinte ; session non conservée au-delà de 24 h ; données non associées à une personne ni à une adresse IP. | vercel.com/docs/analytics/privacy-policy. |
+| OVH | OVH SAS, Roubaix (France), nom de domaine et messagerie. Aucune affirmation sur le lieu d'hébergement de la messagerie ni sur le contrat de sous-traitance (pages non lisibles). | ovhcloud.com/fr/terms-and-conditions/ (mentions légales). |
+| Cookies et stockage | Aucun cookie du site ; stockage local : langue (si choisie) et choix YouTube (6 mois) ; YouTube après accord ou clic ; aperçus des clips chargés depuis YouTube dès l'affichage ; polices auto-hébergées ; Shopify désactivé. | Analyse du code (`grep` de `document.cookie`, `localStorage`, appels réseau). |
 
-Vérifier aussi que les mentions légales (article 6) renvoient correctement vers cette politique (le texte parle déjà d'une
-« Politique de confidentialité, accessible depuis le site »), et traduire la page en anglais seulement après validation.
+### Informations à confirmer personnellement
+
+1. **Désinscrits : conservés ou supprimés ?** Brevo conserve par défaut les contacts désinscrits (« blocklistés ») et **déconseille de les
+   supprimer**, pour éviter de les réimporter et de leur écrire par erreur (page d'aide « Why not delete contacts who are blocklisted? »,
+   help.brevo.com, article 208732189). Le texte dit donc : l'adresse reste dans la liste des désinscrits, sans autre usage, et peut être
+   effacée sur demande. Si vous préférez les supprimer systématiquement, il faudra le faire à la main (ou par automatisation) et changer la
+   section 5 ; un contact supprimé redevient « introuvable » pour le formulaire, donc la personne peut se réinscrire (nouvelle demande confirmée).
+2. **Demande jamais confirmée.** Brevo documente un lien valable 30 jours et l'absence d'ajout à la liste ; il ne documente pas la durée de
+   conservation de l'e-mail de confirmation dans ses journaux. Le texte ne promet donc pas de « suppression au bout d'un mois ».
+3. **Forfait Vercel.** Le contrat de sous-traitance de Vercel (DPA) se déclare applicable aux clients des forfaits **Pro et Enterprise**.
+   À vérifier si le projet est en Hobby. Le texte n'affirme rien sur ce contrat.
+4. **Région des fonctions Vercel.** Par défaut Washington, D.C. ; le texte le dit. Elle se change dans les réglages Vercel (un forfait Hobby
+   n'autorise qu'une région) : si vous la passez en Europe, mettre à jour la section 7.
+
+### À refaire si…
+
+- la boutique Shopify est activée (cookies de panier et de paiement, appels vers Shopify) ;
+- un outil de mesure d'audience à cookies ou un autre service tiers est ajouté (nouveau consentement et nouvelle mention) ;
+- les images d'aperçu des clips sont hébergées sur le site (la phrase sur l'adresse IP transmise à YouTube disparaît) ;
+- le texte doit être traduit en anglais (à faire relire).
