@@ -37,6 +37,11 @@ pas contacté**. Après avoir ajouté ou modifié une variable dans Vercel, il f
 1. Créer le **modèle d'e-mail de confirmation (double opt-in)**, expéditeur `MAHJO <contact@mahjomusic.com>`.
    Il doit contenir le lien de confirmation `{{ params.DOIurl }}` (bouton ou lien) et une phrase indiquant qu'en cas
    de demande non voulue, on peut ignorer l'e-mail. Un seul modèle, éventuellement bilingue FR/EN, convient pour commencer.
+   **Il doit être dans Transactional > Templates, actif, avec le tag `optin`** (réglages avancés du modèle, champ « Tag »).
+   Constaté lors des essais : sans ce tag, même actif et avec un bouton de type « Lien double opt-in », Brevo répond
+   « 400 invalid_parameter : An active DOI template does not exist » et le formulaire affiche une erreur (502). L'aide de Brevo
+   présente ce tag comme facultatif ; pour cet appel API, il est indispensable. **À ne pas oublier si le modèle est recréé ou dupliqué.**
+   Les modifications faites dans Brevo (tag, contenu, activation) s'appliquent tout de suite, sans redéploiement.
 2. Relever son **identifiant numérique**, l'enregistrer dans Vercel sous `BREVO_DOI_TEMPLATE_ID` (Production), puis redéployer.
 3. Vérifier que la **restriction d'adresses IP** de Brevo (Sécurité → Adresses IP autorisées) ne bloque pas les IP inconnues :
    Vercel n'a pas d'IP de sortie fixe, et une requête d'IP non autorisée est rejetée même avec une clé valide.
