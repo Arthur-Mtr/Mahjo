@@ -7,7 +7,8 @@ import womanKaLeadCover from '../assets/images/music/woman-ka-lead.jpg'
 // Tout ce qui change selon le contenu du site est ici, jamais dans le composant :
 // ajouter une sortie, c'est ajouter une entrée à ce tableau.
 //
-// Une entrée par morceau, dans l'ordre de la roue :
+// Une entrée par morceau, dans l'ordre de la roue (le même que celui des clips, voir
+// data/clips.js). La première est celle sur laquelle la roue s'ouvre :
 //   - `id`       : identifiant unique (sans espace) ;
 //   - `title`    : le nom du morceau ;
 //   - `cover`    : la pochette. Pour la renseigner, importer le fichier puis le
@@ -23,20 +24,33 @@ import womanKaLeadCover from '../assets/images/music/woman-ka-lead.jpg'
 // encore de destination (l'élément reste visible mais inactif) ; "https://..." =
 // lien externe, ouvert dans un nouvel onglet.
 //
-// Morceaux actuels : "Prélude", "L'Ombre" et "Tchimbé". Pour en ajouter un, copier
-// une entrée ci-dessous et changer ses valeurs.
+// Morceaux actuels, dans l'ordre : "Woman Ka Lead", "Tchimbé", "L'Ombre" et "Prélude". Pour en
+// ajouter un, copier une entrée ci-dessous et changer ses valeurs.
 //
 // Les pochettes sont carrées (c'est le format d'affichage) : une image qui ne
 // l'est pas est recadrée au centre. Pour choisir soi-même le cadrage, la
 // recadrer en carré avant de la placer dans assets/images/music/ (c'est ce qui a
-// été fait pour les trois morceaux actuels, dont les photos d'origine ne sont
-// pas carrées).
+// été fait pour les morceaux actuels, dont les photos d'origine ne sont pas
+// carrées).
 export const musicTracks = [
+  // Le nouveau single, en tête : c'est lui que la roue affiche à l'ouverture. `listen` est la page de
+  // pré-sauvegarde (la même adresse que le bouton STREAM, voir data/home.js, et que le bouton de la section
+  // News) : à remplacer par le lien d'écoute définitif à la sortie. Les liens par plateforme (`links`) restent
+  // à renseigner. Un morceau dont `title` serait `null` afficherait « Nouveau titre à venir » (texte traduit :
+  // voir `music.newTitle`), et une `cover` à `null` la carte « Pochette à venir » : c'est l'état d'un
+  // emplacement vide.
   {
-    id: 'prelude',
-    title: 'Prélude',
-    cover: preludeCover,
-    listen: 'https://social.tunecore.com/linkShare?linkid=Mnh607vTPlP8f9lH4a2rqA',
+    id: 'woman-ka-lead',
+    title: 'Woman Ka Lead',
+    cover: womanKaLeadCover,
+    listen: 'https://bfan.link/woman-ka-lead',
+    links: { spotify: null, appleMusic: null, youtube: null },
+  },
+  {
+    id: 'tchimbe',
+    title: 'Tchimbé',
+    cover: tchimbeCover,
+    listen: 'https://social.tunecore.com/linkShare?linkid=GflnKsWRUbUejr5p-yg3FA',
     links: { spotify: null, appleMusic: null, youtube: null },
   },
   {
@@ -47,23 +61,10 @@ export const musicTracks = [
     links: { spotify: null, appleMusic: null, youtube: null },
   },
   {
-    id: 'tchimbe',
-    title: 'Tchimbé',
-    cover: tchimbeCover,
-    listen: 'https://social.tunecore.com/linkShare?linkid=GflnKsWRUbUejr5p-yg3FA',
-    links: { spotify: null, appleMusic: null, youtube: null },
-  },
-  // Le nouveau single. `listen` est la page de pré-sauvegarde (la même adresse que le bouton STREAM, voir
-  // data/home.js, et que le bouton de la section News) : à remplacer par le lien d'écoute définitif à la
-  // sortie. Les liens par plateforme (`links`) restent à renseigner. Un morceau dont `title` serait `null`
-  // afficherait « Nouveau titre à venir » (texte traduit : voir `music.newTitle`), et une `cover` à `null` la
-  // carte « Pochette à venir » : c'est l'état d'un emplacement vide. Il est placé en dernier pour que la
-  // roue démarre sur un morceau déjà sorti ; pour le mettre en tête, le déplacer au début du tableau.
-  {
-    id: 'woman-ka-lead',
-    title: 'Woman Ka Lead',
-    cover: womanKaLeadCover,
-    listen: 'https://bfan.link/woman-ka-lead',
+    id: 'prelude',
+    title: 'Prélude',
+    cover: preludeCover,
+    listen: 'https://social.tunecore.com/linkShare?linkid=Mnh607vTPlP8f9lH4a2rqA',
     links: { spotify: null, appleMusic: null, youtube: null },
   },
 ]
