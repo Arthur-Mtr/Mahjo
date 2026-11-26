@@ -606,11 +606,6 @@
   }
 }
 
-// Avec le style "orbite" : le même mot, posé juste sous l'anneau central.
-.hero-open__finder-label--orbit {
-  top: calc(50% + var(--core) / 2 + 1.25rem);
-}
-
 @keyframes hero-finder-breathe {
   0%,
   100% {
@@ -622,7 +617,7 @@
   }
 }
 
-// Anneau central et sa fleur : il se remplit de crème au survol, la fleur prend
+// Anneau central et son logo : il se remplit de crème au survol, le logo prend
 // alors le bordeaux.
 .hero-open__core {
   position: relative;
@@ -647,11 +642,17 @@
   }
 }
 
-// La fleur : la forme de l'image (sur fond transparent) sert de gabarit, remplie de la
-// couleur du texte (même technique que les icônes des réseaux sociaux).
+// Le logo MJ : la forme de l'image (sur fond transparent) sert de gabarit, remplie de la
+// couleur du texte (même technique que les icônes des réseaux sociaux). Plus large que haut
+// (640 × 538), avec des traits fins : il est plus grand que ne l'était la fleur (42 %) pour
+// rester net dans l'anneau.
 .hero-open__icon {
-  width: 42%;
-  height: 42%;
+  width: 74%;
+  aspect-ratio: 640 / 538;
+  // Centrage optique : l'image comprend la boucle du J, qui descend sous les lettres. Centrée en
+  // hauteur, l'image place donc les lettres un peu trop haut ; on la descend très légèrement (5 % de
+  // sa hauteur, soit environ 2 px) pour que les lettres paraissent centrées dans l'anneau.
+  transform: translateY(5%);
   background-color: currentColor;
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;

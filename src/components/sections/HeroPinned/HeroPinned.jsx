@@ -8,7 +8,7 @@ import { REVEAL_ITEM_SELECTOR, useHeroOpenSequence } from '../../../hooks/useHer
 import { SPLIT_EVENT, useHeroVideo } from '../../../hooks/useHeroVideo'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { heroButton, heroPhoto, heroVideo } from '../../../data/hero'
-import flowerIcon from '../../../assets/images/brand/fleur.png'
+import logoIcon from '../../../assets/images/brand/logo-mj.png'
 import './HeroPinned.scss'
 
 // Délai entre le clic et l'ouverture de la porte, avec le bouton "viseur" : le temps du
@@ -247,14 +247,10 @@ function HeroPinned() {
           </>
         ) : (
           <>
-            {/* Un halo qui pulse, et au centre la fleur dans son anneau. */}
+            {/* Un halo qui pulse, et au centre le logo MJ dans son anneau. */}
             <span className="hero-open__pulse" aria-hidden="true" />
             <span className="hero-open__core" aria-hidden="true">
-              <span className="hero-open__icon" style={{ '--icon': `url(${flowerIcon})` }} />
-            </span>
-            {/* « MAHJO », sous l'anneau : le même mot, au même style, que sous le viseur. */}
-            <span className="hero-open__finder-label hero-open__finder-label--orbit" aria-hidden="true">
-              MAHJO
+              <span className="hero-open__icon" style={{ '--icon': `url(${logoIcon})` }} />
             </span>
           </>
         )}
