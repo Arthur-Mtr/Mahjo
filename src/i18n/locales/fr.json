@@ -112,12 +112,16 @@
     "show": "Afficher {{title}}",
     "coverAlt": "Pochette de « {{title}} »",
     "coverSoon": "Pochette à venir",
+    "newTitle": "Nouveau titre à venir",
     "position": "{{title}}, morceau {{current}} sur {{total}}"
   },
   "clips": {
     "heading": "Clips",
     "official": "Clip officiel",
+    "soon": "Clip à venir",
     "choose": "Choisir un clip",
+    "previous": "Clips précédents",
+    "next": "Clips suivants",
     "play": "Lire le clip : {{title}}",
     "player": "Clip : {{title}}",
     "notice": "Au clic, le lecteur YouTube (Google) se charge."

@@ -2,7 +2,7 @@ import heroClip from '../assets/videos/hero.mp4'
 import heroClipMobile from '../assets/videos/hero-mobile.mp4'
 
 // Image d'accueil, avant l'ouverture de la porte (voir components/sections/HeroPinned).
-// Un extrait du clip « Tchimbé » joue en boucle, plein écran, sur un fond noir. Deux
+// Un montage du clip « Woman Ka Lead » joue en boucle, plein écran, sur un fond noir. Deux
 // éléments habillent cet écran :
 //
 //   - `heroVideo` : la vidéo en boucle. Pour la remplacer, placer le nouveau fichier dans

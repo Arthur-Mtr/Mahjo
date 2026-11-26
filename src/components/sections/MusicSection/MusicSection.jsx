@@ -32,6 +32,8 @@ function MusicSection() {
   const { t } = useTranslation()
   const [activeIndex, setActiveIndex] = useState(0)
   const track = musicTracks[activeIndex] ?? musicTracks[0]
+  // Un morceau sans titre est l'emplacement du prochain titre (voir data/music.js).
+  const titleOf = (item) => item.title ?? t('music.newTitle')
 
   return (
     <section id="music" className="music" aria-labelledby="music-title">
@@ -42,7 +44,7 @@ function MusicSection() {
       <div className="music__stage">
         <CoverflowCarousel
           label={t('music.carousel')}
-          items={musicTracks.map(({ id, title, cover }) => ({ id, label: title, cover }))}
+          items={musicTracks.map((item) => ({ id: item.id, label: titleOf(item), cover: item.cover }))}
           onActiveChange={setActiveIndex}
         />
       </div>
@@ -50,7 +52,7 @@ function MusicSection() {
       {/* Informations du morceau au centre. `key` : à chaque changement de
           morceau, le bloc est recréé et rejoue son apparition (voir le SCSS). */}
       <div key={track.id} className="music__info">
-        <h3 className="music__track-title">{track.title}</h3>
+        <h3 className="music__track-title">{titleOf(track)}</h3>
 
         <div className="music__actions">
           <ConfigLink href={track.listen} className="music__listen">

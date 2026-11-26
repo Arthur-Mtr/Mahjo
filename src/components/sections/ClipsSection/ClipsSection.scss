@@ -140,40 +140,100 @@
     color: $color-white;
   }
 
-  // Rangée de cartes, de la largeur du lecteur (une colonne par clip de data/clips.js).
-  // Sur téléphone, elle défile sur le côté.
-  &__list {
-    display: grid;
-    grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
-    gap: 1rem;
+  // Rangée de cartes, de la largeur du lecteur : trois cartes visibles à la fois, les autres se
+  // découvrent en faisant défiler la rangée (flèches, doigt, trackpad ou clavier). `container-type` : la
+  // largeur de la rangée sert à placer les flèches au milieu des vignettes (voir &__arrow).
+  &__rail {
+    --card-gap: 1rem;
+    position: relative;
+    container-type: inline-size;
     width: var(--player-width);
     margin: $space-md auto 0;
-    list-style: none;
 
     @media (max-width: 767px) {
-      display: flex;
-      gap: 0.75rem;
-      width: auto;
-      margin-right: calc(var(--gutter) * -1);
-      margin-left: calc(var(--gutter) * -1);
-      padding: 0 var(--gutter) 0.25rem;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      scroll-padding: 0 var(--gutter);
-      scrollbar-width: none;
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
+      --card-gap: 0.75rem;
     }
   }
 
+  &__list {
+    display: flex;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // Téléphone : la rangée déborde jusqu'aux bords de l'écran, et on la fait glisser au doigt.
+    @media (max-width: 767px) {
+      margin-right: calc(var(--gutter) * -1);
+      margin-left: calc(var(--gutter) * -1);
+      padding: 0 var(--gutter) 0.25rem;
+      scroll-snap-type: x proximity;
+      scroll-padding: 0 var(--gutter);
+    }
+  }
+
+  // Une carte vaut un tiers de la rangée (moins les écarts) : trois cartes tiennent pile.
   &__item {
     min-width: 0;
+    flex: 0 0 calc((100% - 2 * var(--card-gap)) / 3);
+    scroll-snap-align: start;
 
     @media (max-width: 767px) {
       flex: 0 0 min(62vw, 15rem);
-      scroll-snap-align: start;
+    }
+  }
+
+  // Flèches : même dessin que celles de la roue de la section Musique, posées sur les bords de la rangée,
+  // à mi-hauteur des vignettes (une vignette fait 16 / 9 : sa hauteur vaut 0,5625 fois la largeur d'une
+  // carte, d'où 0,28125 pour la moitié). Absentes sur téléphone, où l'on glisse au doigt.
+  &__arrow {
+    --arrow-size: 2.5rem;
+    position: absolute;
+    top: calc((100cqw - 2 * var(--card-gap)) / 3 * 0.28125 - var(--arrow-size) / 2);
+    z-index: 2;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--arrow-size);
+    height: var(--arrow-size);
+    border: 1px solid rgba($color-white, 0.55);
+    border-radius: 50%;
+    background: rgba($color-black, 0.45);
+    color: $color-white;
+    transition: border-color $transition-base, background-color $transition-base, opacity $transition-base;
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+
+    svg {
+      width: 1.2rem;
+      height: 0.6rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-white;
+      background: rgba($color-black, 0.7);
+    }
+
+    // En bout de course : grisée et sans effet (le bouton reste atteignable au clavier).
+    &[aria-disabled='true'] {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    &--prev {
+      left: 0.75rem;
+    }
+
+    &--next {
+      right: 0.75rem;
     }
   }
 

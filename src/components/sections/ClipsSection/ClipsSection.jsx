@@ -38,6 +38,10 @@ const handleError = (event) => {
  * visiteur a ACCEPTÉ les vidéos YouTube (bandeau de consentement, voir consent/consent.js). Sans
  * accord, rien n'est chargé tout seul ; le bouton lecture reste utilisable, et une courte note
  * précise ce que le clic charge.
+ *
+ * La rangée de cartes montre trois clips à la fois ; les suivants se découvrent en la faisant
+ * défiler : avec les flèches (ordinateur et tablette), au doigt ou au trackpad, ou au clavier
+ * (Tab amène chaque carte dans le cadre).
  */
 function ClipsSection() {
   const { t, i18n } = useTranslation()
@@ -50,6 +54,42 @@ function ClipsSection() {
   // Lancé tout seul par le défilement : muet. Lancé par un clic : avec le son.
   const [muted, setMuted] = useState(false)
   const clip = clips[selected]
+
+  // Rangée de cartes défilante : où elle en est, pour montrer les flèches seulement quand il y a de
+  // quoi défiler, et griser celle du côté où l'on ne peut plus aller.
+  const listRef = useRef(null)
+  const [scroll, setScroll] = useState({ scrollable: false, atStart: true, atEnd: true })
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return undefined
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth
+      const next = { scrollable: max > 1, atStart: list.scrollLeft <= 1, atEnd: list.scrollLeft >= max - 1 }
+      // Même état : on garde l'objet précédent, pour ne pas redessiner à chaque cran de défilement.
+      setScroll((prev) => (prev.scrollable === next.scrollable && prev.atStart === next.atStart && prev.atEnd === next.atEnd ? prev : next))
+    }
+    list.addEventListener('scroll', update, { passive: true })
+    // L'observateur appelle `update` dès qu'il est posé, puis à chaque changement de taille.
+    const observer = new ResizeObserver(update)
+    observer.observe(list)
+    return () => {
+      list.removeEventListener('scroll', update)
+      observer.disconnect()
+    }
+  }, [])
+
+  // Une flèche fait avancer (ou reculer) la rangée d'une carte. On lit ici la position RÉELLE de la rangée
+  // (et non l'état gardé plus haut, mis à jour par les événements de défilement) : un clic n'est jamais ignoré
+  // à tort parce qu'un événement serait arrivé en retard. En bout de course, il ne fait rien.
+  const scrollCards = (direction) => {
+    const list = listRef.current
+    const card = list?.firstElementChild
+    if (!card) return
+    const maxLeft = list.scrollWidth - list.clientWidth
+    if ((direction < 0 && list.scrollLeft <= 1) || (direction > 0 && list.scrollLeft >= maxLeft - 1)) return
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0
+    list.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+  }
 
   // Lecture automatique, muette : dès que la moitié du lecteur est à l'écran, si le visiteur a
   // accepté les vidéos YouTube.
@@ -139,38 +179,69 @@ function ClipsSection() {
         <span className="clips__title">{clip.title}</span>
       </p>
 
-      <ul className="clips__list" aria-label={t('clips.choose')} style={{ '--count': clips.length }}>
-        {clips.map((item, index) => (
-          <li key={item.id} className="clips__item">
-            {item.youtubeId ? (
-              <button
-                type="button"
-                className={index === selected ? 'clips__card is-selected' : 'clips__card'}
-                aria-current={index === selected ? 'true' : undefined}
-                onClick={() => play(index)}
-              >
-                <span className="clips__thumb">
-                  <img src={thumbnail(item, 'mqdefault')} alt="" loading="lazy" draggable={false} />
-                  <span className="clips__mini-play" aria-hidden="true">
-                    <svg viewBox="0 0 10 12" focusable="false">
-                      <path d="M0 0 L10 6 L0 12 Z" fill="currentColor" />
-                    </svg>
+      <div className="clips__rail">
+        <ul ref={listRef} className="clips__list" aria-label={t('clips.choose')}>
+          {clips.map((item, index) => (
+            <li key={item.id} className="clips__item">
+              {item.youtubeId ? (
+                <button
+                  type="button"
+                  className={index === selected ? 'clips__card is-selected' : 'clips__card'}
+                  aria-current={index === selected ? 'true' : undefined}
+                  onClick={() => play(index)}
+                >
+                  <span className="clips__thumb">
+                    <img src={thumbnail(item, 'mqdefault')} alt="" loading="lazy" draggable={false} />
+                    <span className="clips__mini-play" aria-hidden="true">
+                      <svg viewBox="0 0 10 12" focusable="false">
+                        <path d="M0 0 L10 6 L0 12 Z" fill="currentColor" />
+                      </svg>
+                    </span>
                   </span>
-                </span>
-                <span className="clips__card-title">{item.title}</span>
-              </button>
-            ) : (
-              // Cadre neutre, en attendant le clip : purement décoratif.
-              <div className="clips__card clips__card--empty" aria-hidden="true">
-                <span className="clips__thumb">
-                  <span>{item.placeholder}</span>
-                </span>
-                <span className="clips__card-title" />
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
+                  <span className="clips__card-title">{item.title}</span>
+                </button>
+              ) : (
+                // Cadre neutre, en attendant le clip : purement décoratif.
+                <div className="clips__card clips__card--empty" aria-hidden="true">
+                  <span className="clips__thumb">
+                    <span>{item.placeholder ?? t('clips.soon')}</span>
+                  </span>
+                  <span className="clips__card-title" />
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        {/* Flèches : seulement s'il y a plus de clips que de place (et masquées sur téléphone, où l'on glisse
+            au doigt). `aria-disabled` plutôt que `disabled` : le bouton garde le focus du clavier en bout de course. */}
+        {scroll.scrollable && (
+          <>
+            <button
+              type="button"
+              className="clips__arrow clips__arrow--prev"
+              aria-label={t('clips.previous')}
+              aria-disabled={scroll.atStart}
+              onClick={() => scrollCards(-1)}
+            >
+              <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false">
+                <path d="M24 6 H2 M7 1 L2 6 L7 11" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="clips__arrow clips__arrow--next"
+              aria-label={t('clips.next')}
+              aria-disabled={scroll.atEnd}
+              onClick={() => scrollCards(1)}
+            >
+              <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false">
+                <path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+            </button>
+          </>
+        )}
+      </div>
     </section>
   )
 }

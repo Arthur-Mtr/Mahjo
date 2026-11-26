@@ -112,12 +112,16 @@
     "show": "Show {{title}}",
     "coverAlt": "Cover art for “{{title}}”",
     "coverSoon": "Cover coming soon",
+    "newTitle": "New track coming soon",
     "position": "{{title}}, track {{current}} of {{total}}"
   },
   "clips": {
     "heading": "Videos",
     "official": "Official video",
+    "soon": "Video coming soon",
     "choose": "Choose a video",
+    "previous": "Previous videos",
+    "next": "Next videos",
     "play": "Play the video: {{title}}",
     "player": "Video: {{title}}",
     "notice": "Pressing play loads the YouTube (Google) player."

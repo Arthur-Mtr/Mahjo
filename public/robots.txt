@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mahjomusic.com/sitemap.xml
+Sitemap: https://www.mahjomusic.com/sitemap.xml

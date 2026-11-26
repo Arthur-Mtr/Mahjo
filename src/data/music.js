@@ -1,6 +1,7 @@
 import preludeCover from '../assets/images/music/prelude.jpg'
 import lOmbreCover from '../assets/images/music/l-ombre.jpg'
 import tchimbeCover from '../assets/images/music/tchimbe.jpg'
+import womanKaLeadCover from '../assets/images/music/woman-ka-lead.jpg'
 
 // Contenu de la section "Musique" (voir components/sections/MusicSection).
 // Tout ce qui change selon le contenu du site est ici, jamais dans le composant :
@@ -50,6 +51,19 @@ export const musicTracks = [
     title: 'Tchimbé',
     cover: tchimbeCover,
     listen: 'https://social.tunecore.com/linkShare?linkid=GflnKsWRUbUejr5p-yg3FA',
+    links: { spotify: null, appleMusic: null, youtube: null },
+  },
+  // Le nouveau single. `listen` est la page de pré-sauvegarde (la même adresse que le bouton STREAM, voir
+  // data/home.js, et que le bouton de la section News) : à remplacer par le lien d'écoute définitif à la
+  // sortie. Les liens par plateforme (`links`) restent à renseigner. Un morceau dont `title` serait `null`
+  // afficherait « Nouveau titre à venir » (texte traduit : voir `music.newTitle`), et une `cover` à `null` la
+  // carte « Pochette à venir » : c'est l'état d'un emplacement vide. Il est placé en dernier pour que la
+  // roue démarre sur un morceau déjà sorti ; pour le mettre en tête, le déplacer au début du tableau.
+  {
+    id: 'woman-ka-lead',
+    title: 'Woman Ka Lead',
+    cover: womanKaLeadCover,
+    listen: 'https://bfan.link/woman-ka-lead',
     links: { spotify: null, appleMusic: null, youtube: null },
   },
 ]
